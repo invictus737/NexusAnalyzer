@@ -1,0 +1,13 @@
+Nexus Analyzer — modificare mobilă independentă a SDR++ Air Interface Analyzer.
+Bază: UnImAtrIXzEr0/sdrpp-air-interface-analyzer, commit 4930b0deb7849c6af4eb0cca4b71a48c96e879aa.
+SDR++: Alexandre Rouma și contributors, GPL-3.0. SDR++Brown: sannysanoff și contributors, GPL-3.0.
+Plugin TETRA: cropinghigh, GPL-3.0. Modificările AIA: © 2026 UnImAtrIXzEr0, GPL-3.0.
+osmo-tetra: Harald Welte, Sylvain Munaut, Holger Hans Peter Freyther și contributors, AGPL-3.0-or-later.
+Adaptoare NexusMobile: GPL-2.0-or-later, revizia exactă și fișierele în docs/PROVENANCE.json.
+Codecul vocal: © ETSI, cod de referință EN 300 395-2 v1.3.1, termeni ETSI; nu este relicențiat.
+Arhiva ETSI și patch-urile originale sunt identificate în docs/PROVENANCE.json.
+Biblioteca nlohmann/json păstrează licența MIT în antetul vendor/sdrpp/json.hpp.
+Codul nou al aplicației: AGPL-3.0-or-later, cu excepția componentelor terțe și a termenilor lor existenți.
+Modificări: integrare Android/iPhone, JNI/C ABI, DSP sincron cu buffere limitate, kerneluri portabile,
+validare N2IQ, spectru/waterfall, Tracer MAC/L3, audio necriptat și UI mobilă.
+Nicio afiliere sau susținere oficială din partea autorilor upstream.

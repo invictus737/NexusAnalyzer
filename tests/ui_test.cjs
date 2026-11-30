@@ -1,0 +1,33 @@
+const assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm'),path=require('path');
+const {parseHTML}=require('linkedom');
+const root=path.resolve(__dirname,'..'),{window}=parseHTML(fs.readFileSync(path.join(root,'ui/index.html'),'utf8'));
+const document=window.document,commands=[];
+for(const canvas of document.querySelectorAll('canvas')){Object.defineProperty(canvas,'clientWidth',{value:0});Object.defineProperty(canvas,'clientHeight',{value:0});}
+for(const select of document.querySelectorAll('select')){const option=select.querySelector('[selected]')||select.querySelector('option');Object.defineProperty(select,'value',{value:option.getAttribute('value')||option.textContent,writable:true});}
+for(const input of document.querySelectorAll('input[type="checkbox"]'))input.checked=input.hasAttribute('checked');
+const storage=new Map();
+const bridge={settings:()=> '{}',saveSettings:c=>commands.push(['save',JSON.parse(c)]),start:c=>commands.push(['start',JSON.parse(c)]),stop:()=>commands.push(['stop']),exportTrace:c=>commands.push(['export',JSON.parse(c)]),snapshot:()=> '{}'};
+window.Nexus=bridge;window.devicePixelRatio=1;
+const context=vm.createContext({window,document,Nexus:bridge,innerWidth:390,innerHeight:844,console,Number,Date,Math,JSON,Object,Array,String,isFinite,setInterval:()=>0,setTimeout:()=>0,clearTimeout:()=>{},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)}});
+vm.runInContext(fs.readFileSync(path.join(root,'ui/i18n.js'),'utf8'),context);
+vm.runInContext(fs.readFileSync(path.join(root,'ui/app.js'),'utf8'),context);
+const $=id=>document.getElementById(id);
+window.nexusReceive({running:false,state:'USB absent'});assert.equal($('start').disabled,false);assert.equal($('mer').textContent,'—');assert.equal($('state').textContent,'USB absent');
+$('settingsButton').onclick();assert.equal($('settings').hidden,false);$('closeSettings').onclick();assert.equal($('settings').hidden,true);assert.equal(commands.at(-1)[0],'save');
+$('start').onclick();assert.equal(commands.at(-1)[0],'start');assert.equal(commands.at(-1)[1].slot,1);assert.equal(commands.at(-1)[1].audio,true);
+const event={id:1,sample:250000,seconds:1,tn:1,pdu:'D-SETUP',address:91,party:10000001,text:'<img src=x onerror=alert(1)>',encrypted:0,call:12};
+const live={state:'QA synthetic snapshot',running:true,locked:true,sampleRate:250000,centerHz:435050000,channelHz:435000000,fftSize:2048,spectrumValid:false,samples:250000,merDb:25.4,evmPct:5.1,berPct:0.1,mcc:901,mnc:9999,cc:1,la:1,crcOK:12,crcFail:0,slots:[4,1,2,3],trace:[event],traceCount:1,channelPowerDbfs:-42,peakDbfs:-12,ppm:0};
+window.nexusReceive(live);assert.equal($('start').disabled,true);assert.equal($('frequency').disabled,true);assert.equal($('mer').textContent,'25.4');assert.equal($('network').textContent,'901 / 9999');assert.equal($('slots').children[0].textContent,'TS1 TCH');
+document.querySelector('[data-tab="tracer"]').onclick();assert.equal($('traceRows').children.length,1);assert.equal($('traceRows').querySelector('img'),null);assert.match($('traceRows').textContent,/<img/);
+window.nexusReceive(live);$('traceFilter').value='D-SETUP';$('traceFilter').oninput();assert.equal($('traceRows').children.length,1);
+$('traceExport').onclick();assert.equal(commands.at(-1)[0],'export');assert.equal(commands.at(-1)[1].events.length,1);
+$('traceFilter').value='not present';$('traceFilter').oninput();assert.equal($('traceRows').children.length,0);
+$('stop').onclick();assert.equal(commands.at(-1)[0],'stop');window.nexusReceive({running:false,state:'N2IQ fault',fault:true});assert.equal($('sync').textContent,'NOT SYNCHRONIZED');assert.equal($('mer').textContent,'—');assert.equal($('frequency').disabled,false);
+console.log('PASS UI: settings, native commands, live/stopped validity, TETRA fields, Tracer dedup/filter/export, safe text rendering. Rendering and device WebViews are not simulated by this test.');
+
+assert.equal(document.documentElement.lang,'en');assert.equal($('start').textContent,'Start RX');
+$('language').value='ro';$('language').onchange();assert.equal(document.documentElement.lang,'ro');assert.equal($('start').textContent,'Pornește RX');
+$('language').value='en';$('language').onchange();assert.equal(document.documentElement.lang,'en');assert.equal($('start').textContent,'Start RX');assert.equal(commands.at(-1)[1].language,'en');
+console.log('PASS locale: English default, Romanian option, live switching and persisted preference.');
+
+$('aboutButton').onclick();assert.equal($('about').hidden,false);assert.match($('about').textContent,/Chris YO3TCO/);assert.equal($('about').querySelector('a').textContent,'Dennis DB2OE');assert.equal($('about').querySelector('a').getAttribute('href'),'https://github.com/UnImAtrIXzEr0/sdrpp-air-interface-analyzer');$('closeAbout').onclick();assert.equal($('about').hidden,true);console.log('PASS About: author, credits and exact upstream hyperlink.');

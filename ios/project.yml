@@ -1,0 +1,37 @@
+name: NexusAnalyzer
+options:
+  deploymentTarget:
+    iOS: '16.0'
+packages:
+  NexusUSBNetwork:
+    path: .
+targets:
+  NexusAnalyzer:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: ../.build-resources/ui
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: NexusUSBNetwork
+      - framework: ../.build-ios/libnexus_analyzer.a
+        embed: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.nexusanalyzer.iphone
+        SWIFT_VERSION: '5.0'
+        TARGETED_DEVICE_FAMILY: '1'
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_OBJC_BRIDGING_HEADER: App/Bridge.h
+        HEADER_SEARCH_PATHS: '$(SRCROOT)/../native'
+        OTHER_LDFLAGS: '$(inherited) -lc++'
+        INFOPLIST_KEY_CFBundleDisplayName: Nexus Analyzer
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: 'Receive IQ and control NexusSDR connected locally through USB Ethernet.'
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: 'UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight'
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        MARKETING_VERSION: '0.1.0'
+        CURRENT_PROJECT_VERSION: '1'
+        CODE_SIGNING_ALLOWED: NO

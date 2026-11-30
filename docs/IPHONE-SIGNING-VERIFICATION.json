@@ -1,0 +1,12 @@
+{
+  "ipa": "artifacts/NexusAnalyzer-iphone-resignable.ipa",
+  "ipaSha256": "064dc4eda70f9b0a90eb829518c7fb8ceb733f45719fa8dbf12ddb5ebfc5a69a",
+  "signingKit": "artifacts/NexusAnalyzer-iphone-personal-signing-kit.zip",
+  "kitSha256": "dd672cde24758aeb904017ae4f247c26de61405b063a696c77b27b7817ed0bfa",
+  "certificateIncluded": false,
+  "provisioningProfileIncluded": false,
+  "personalTeamIncluded": false,
+  "fairPlayEncrypted": false,
+  "source": "Same compiled application as the unsigned IPA; no personal signing credentials used.",
+  "actualPersonalCertificateSigning": "Requires recipient certificate/private key/profile; not performed by packaging."
+}

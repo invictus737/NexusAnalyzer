@@ -1,0 +1,1436 @@
+{
+  "upstream": {
+    "url": "https://github.com/UnImAtrIXzEr0/sdrpp-air-interface-analyzer",
+    "commit": "4930b0deb7849c6af4eb0cca4b71a48c96e879aa"
+  },
+  "files": [
+    {
+      "source": "upstream/core/src/dsp/chain.h",
+      "destination": "vendor/sdrpp/dsp/chain.h",
+      "sourceSha256": "a9c7797ebfdd2f567bc1d976051108bc4bba3de214ff0cc197f43c395ce13d7d",
+      "importedSha256": "a9c7797ebfdd2f567bc1d976051108bc4bba3de214ff0cc197f43c395ce13d7d",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/processor.h",
+      "destination": "vendor/sdrpp/dsp/processor.h",
+      "sourceSha256": "5fa4150a5fa278f7bb88016151d300e7908f37908eb6f41abe9d903aba17e9e9",
+      "importedSha256": "5fa4150a5fa278f7bb88016151d300e7908f37908eb6f41abe9d903aba17e9e9",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/types.h",
+      "destination": "vendor/sdrpp/dsp/types.h",
+      "sourceSha256": "ab3b089da384d34751e85139846f27aafb34a7dbcd4cf66198d37bef379ecb25",
+      "importedSha256": "ab3b089da384d34751e85139846f27aafb34a7dbcd4cf66198d37bef379ecb25",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/operator.h",
+      "destination": "vendor/sdrpp/dsp/operator.h",
+      "sourceSha256": "e6ab6d2b4273bc4894c0131c3b1d89ecbaad99c3cd71d96b4f41de510f131cbe",
+      "importedSha256": "e6ab6d2b4273bc4894c0131c3b1d89ecbaad99c3cd71d96b4f41de510f131cbe",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/source.h",
+      "destination": "vendor/sdrpp/dsp/source.h",
+      "sourceSha256": "3b9b231bd1e20405cbe86e034b3c641dd4bca35754b9cde0453faacba5ec7c86",
+      "importedSha256": "3b9b231bd1e20405cbe86e034b3c641dd4bca35754b9cde0453faacba5ec7c86",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/stream.h",
+      "destination": "vendor/sdrpp/dsp/stream.h",
+      "sourceSha256": "6a78c6599c6815b63795850c14085b9be3656493644fb7d6178f310a5d21baeb",
+      "importedSha256": "6e1282e0ff40e031e10150d9a9dd3ad0cc59c8b7babcdde02e2009eb622ca7aa",
+      "modified": true
+    },
+    {
+      "source": "upstream/core/src/dsp/sink.h",
+      "destination": "vendor/sdrpp/dsp/sink.h",
+      "sourceSha256": "6ed2764228d20514d5829be3d674bae4e9cc089c8f8494e121bf304cd4bc5e5e",
+      "importedSha256": "6ed2764228d20514d5829be3d674bae4e9cc089c8f8494e121bf304cd4bc5e5e",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/hier_block.h",
+      "destination": "vendor/sdrpp/dsp/hier_block.h",
+      "sourceSha256": "ec43c30db2156cb77cd44df9c21239bcdf1ca56216513791023c369a6c482aa5",
+      "importedSha256": "ec43c30db2156cb77cd44df9c21239bcdf1ca56216513791023c369a6c482aa5",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/block.h",
+      "destination": "vendor/sdrpp/dsp/block.h",
+      "sourceSha256": "63d627f4f772e2c3a7aac5d566b01c5ca0f7b1884a2b878a89bec30ccbd87421",
+      "importedSha256": "63d627f4f772e2c3a7aac5d566b01c5ca0f7b1884a2b878a89bec30ccbd87421",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/bench/speed_tester.h",
+      "destination": "vendor/sdrpp/dsp/bench/speed_tester.h",
+      "sourceSha256": "1312804e6da91343732b002658a7d1d309206098a5e6d9a70ca5ddc3ab78c3dc",
+      "importedSha256": "1312804e6da91343732b002658a7d1d309206098a5e6d9a70ca5ddc3ab78c3dc",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/bench/peak_level_meter.h",
+      "destination": "vendor/sdrpp/dsp/bench/peak_level_meter.h",
+      "sourceSha256": "d6e665e504ad8cf1024d2350286dab242bc4fafdc3b94e8daf55d6340f8af080",
+      "importedSha256": "d6e665e504ad8cf1024d2350286dab242bc4fafdc3b94e8daf55d6340f8af080",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/correction/dc_blocker.h",
+      "destination": "vendor/sdrpp/dsp/correction/dc_blocker.h",
+      "sourceSha256": "f085276c49e983448d655e77eff35939d98de84c82a6c4b52873866bec7517ed",
+      "importedSha256": "f085276c49e983448d655e77eff35939d98de84c82a6c4b52873866bec7517ed",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/taps/low_pass.h",
+      "destination": "vendor/sdrpp/dsp/taps/low_pass.h",
+      "sourceSha256": "5d9d3eb642761da07bf235891550673003181783489f75232ae74d7858972da4",
+      "importedSha256": "5d9d3eb642761da07bf235891550673003181783489f75232ae74d7858972da4",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/taps/raised_cosine.h",
+      "destination": "vendor/sdrpp/dsp/taps/raised_cosine.h",
+      "sourceSha256": "76d6c245d61978ad35639b66fcaa1f6c94760d3e71e55db986cff02272465137",
+      "importedSha256": "76d6c245d61978ad35639b66fcaa1f6c94760d3e71e55db986cff02272465137",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/taps/high_pass.h",
+      "destination": "vendor/sdrpp/dsp/taps/high_pass.h",
+      "sourceSha256": "5244bcee445b0f979f1e096bae06d50fa745905758aea56ee145b2f5528ecbef",
+      "importedSha256": "5244bcee445b0f979f1e096bae06d50fa745905758aea56ee145b2f5528ecbef",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/taps/windowed_sinc.h",
+      "destination": "vendor/sdrpp/dsp/taps/windowed_sinc.h",
+      "sourceSha256": "a50f63143a82a9333c83c3b6eaffa4a79dea8e068a67859b0320eaded0595576",
+      "importedSha256": "a50f63143a82a9333c83c3b6eaffa4a79dea8e068a67859b0320eaded0595576",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/taps/estimate_tap_count.h",
+      "destination": "vendor/sdrpp/dsp/taps/estimate_tap_count.h",
+      "sourceSha256": "0b3db2545c7ff51918c0522e020f2a776724aaa903b96341af06465e6d1e00a3",
+      "importedSha256": "0b3db2545c7ff51918c0522e020f2a776724aaa903b96341af06465e6d1e00a3",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/taps/band_pass.h",
+      "destination": "vendor/sdrpp/dsp/taps/band_pass.h",
+      "sourceSha256": "a7d72788865dbdaa6ee8ec9fdbe9f4698a45ccf961a1f44a87d01a91f477c97b",
+      "importedSha256": "a7d72788865dbdaa6ee8ec9fdbe9f4698a45ccf961a1f44a87d01a91f477c97b",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/taps/from_array.h",
+      "destination": "vendor/sdrpp/dsp/taps/from_array.h",
+      "sourceSha256": "23817933a74190e2aa7a5fbf3a27fea808782ed6637372a0d003e852dd54523d",
+      "importedSha256": "23817933a74190e2aa7a5fbf3a27fea808782ed6637372a0d003e852dd54523d",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/taps/root_raised_cosine.h",
+      "destination": "vendor/sdrpp/dsp/taps/root_raised_cosine.h",
+      "sourceSha256": "6d61281df1b2a88f5be97ac01d4ec740064faa1aacc749ba0c371660923fd911",
+      "importedSha256": "6d61281df1b2a88f5be97ac01d4ec740064faa1aacc749ba0c371660923fd911",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/taps/tap.h",
+      "destination": "vendor/sdrpp/dsp/taps/tap.h",
+      "sourceSha256": "002f78aa3c068cf4a1a66decbefb64a3cf658157154fc864b614de47795a4a05",
+      "importedSha256": "002f78aa3c068cf4a1a66decbefb64a3cf658157154fc864b614de47795a4a05",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/multirate/power_decimator.h",
+      "destination": "vendor/sdrpp/dsp/multirate/power_decimator.h",
+      "sourceSha256": "be3adc414b43b041e99f45f7713a6223d059f2130e592e2ccff459fe9bcd4888",
+      "importedSha256": "be3adc414b43b041e99f45f7713a6223d059f2130e592e2ccff459fe9bcd4888",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/multirate/rrc_interpolator.h",
+      "destination": "vendor/sdrpp/dsp/multirate/rrc_interpolator.h",
+      "sourceSha256": "91ae1daaf2be89d94cde943ecc5221e9006028697c3318060905a606755b311b",
+      "importedSha256": "91ae1daaf2be89d94cde943ecc5221e9006028697c3318060905a606755b311b",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/multirate/polyphase_resampler.h",
+      "destination": "vendor/sdrpp/dsp/multirate/polyphase_resampler.h",
+      "sourceSha256": "c6eb114aff608569f775ca0696ba07cedb65d25e96ea52eb55551f490a07954e",
+      "importedSha256": "c6eb114aff608569f775ca0696ba07cedb65d25e96ea52eb55551f490a07954e",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/multirate/rational_resampler.h",
+      "destination": "vendor/sdrpp/dsp/multirate/rational_resampler.h",
+      "sourceSha256": "c2f096830e1528de963b934a18cb745696851459f043a7c0f78ebc72434736b6",
+      "importedSha256": "c2f096830e1528de963b934a18cb745696851459f043a7c0f78ebc72434736b6",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/multirate/polyphase_bank.h",
+      "destination": "vendor/sdrpp/dsp/multirate/polyphase_bank.h",
+      "sourceSha256": "82f9253ff70c24c0abbfb2e75160655591f9fe1e33ab7dce50be25fd732615a7",
+      "importedSha256": "82f9253ff70c24c0abbfb2e75160655591f9fe1e33ab7dce50be25fd732615a7",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/sink/ring_buffer.h",
+      "destination": "vendor/sdrpp/dsp/sink/ring_buffer.h",
+      "sourceSha256": "5745d4edb456bfc8170ba743c99a62a543a9a894cec41ed7c46ee8dbf81ea407",
+      "importedSha256": "5745d4edb456bfc8170ba743c99a62a543a9a894cec41ed7c46ee8dbf81ea407",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/sink/handler_sink.h",
+      "destination": "vendor/sdrpp/dsp/sink/handler_sink.h",
+      "sourceSha256": "aac05e908e1170d1f30e70f1d1047b4698c827a7649a59cf500c4572eb694762",
+      "importedSha256": "aac05e908e1170d1f30e70f1d1047b4698c827a7649a59cf500c4572eb694762",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/sink/null_sink.h",
+      "destination": "vendor/sdrpp/dsp/sink/null_sink.h",
+      "sourceSha256": "b21f50f315cdb25d9bf8ea9a48d95fcd38318b009d38e254a25a4dbdde578da5",
+      "importedSha256": "b21f50f315cdb25d9bf8ea9a48d95fcd38318b009d38e254a25a4dbdde578da5",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/demod/quadrature.h",
+      "destination": "vendor/sdrpp/dsp/demod/quadrature.h",
+      "sourceSha256": "b4e3b29bd930152a50a51cbf611cf00aa068e2670aad3a59d1b3fdd49b3dd871",
+      "importedSha256": "b4e3b29bd930152a50a51cbf611cf00aa068e2670aad3a59d1b3fdd49b3dd871",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/demod/fm.h",
+      "destination": "vendor/sdrpp/dsp/demod/fm.h",
+      "sourceSha256": "6bcc38bb25218b9a28e2a633858bf88528f80680e90fef487dec843a00a5f1da",
+      "importedSha256": "6bcc38bb25218b9a28e2a633858bf88528f80680e90fef487dec843a00a5f1da",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/demod/gfsk.h",
+      "destination": "vendor/sdrpp/dsp/demod/gfsk.h",
+      "sourceSha256": "729b072ae984217df87ce6c09a4c4442dc3b7bb16bd56b423e8ae5eb133d797b",
+      "importedSha256": "729b072ae984217df87ce6c09a4c4442dc3b7bb16bd56b423e8ae5eb133d797b",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/demod/ssb.h",
+      "destination": "vendor/sdrpp/dsp/demod/ssb.h",
+      "sourceSha256": "d3880db40cf63d9c95c3b37b2b434dc3a83f2178a1e8ee4a7ad61ccf08ea1b5f",
+      "importedSha256": "d3880db40cf63d9c95c3b37b2b434dc3a83f2178a1e8ee4a7ad61ccf08ea1b5f",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/demod/broadcast_fm.h",
+      "destination": "vendor/sdrpp/dsp/demod/broadcast_fm.h",
+      "sourceSha256": "3ff0847680e09850d787f851f37dca03df6322733f2ed85af0295362e74cd556",
+      "importedSha256": "3ff0847680e09850d787f851f37dca03df6322733f2ed85af0295362e74cd556",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/demod/am.h",
+      "destination": "vendor/sdrpp/dsp/demod/am.h",
+      "sourceSha256": "94c8361e3b7f71853815dab995b4747663b0a3705bff3798cbdd9b53afd44a02",
+      "importedSha256": "94c8361e3b7f71853815dab995b4747663b0a3705bff3798cbdd9b53afd44a02",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/demod/psk.h",
+      "destination": "vendor/sdrpp/dsp/demod/psk.h",
+      "sourceSha256": "0dae1bf45172d4407b225b5a8b828c0ff0d7dbad38fcc4d9ac5fc8aa01fd03db",
+      "importedSha256": "0dae1bf45172d4407b225b5a8b828c0ff0d7dbad38fcc4d9ac5fc8aa01fd03db",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/demod/cw.h",
+      "destination": "vendor/sdrpp/dsp/demod/cw.h",
+      "sourceSha256": "b91798f972013440a6ae4f807b435f9ee19cd82636c75f93185644db18aa638d",
+      "importedSha256": "b91798f972013440a6ae4f807b435f9ee19cd82636c75f93185644db18aa638d",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/math/sinc.h",
+      "destination": "vendor/sdrpp/dsp/math/sinc.h",
+      "sourceSha256": "4a63da4959283b50f7612e62192bba420e886409a11f3b8fd41325fbc0b18933",
+      "importedSha256": "4a63da4959283b50f7612e62192bba420e886409a11f3b8fd41325fbc0b18933",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/math/normalize_phase.h",
+      "destination": "vendor/sdrpp/dsp/math/normalize_phase.h",
+      "sourceSha256": "b52ae27026a942e2248df957e7bcae62747cfbadd1b44416e783d9409ce008c9",
+      "importedSha256": "b52ae27026a942e2248df957e7bcae62747cfbadd1b44416e783d9409ce008c9",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/math/multiply.h",
+      "destination": "vendor/sdrpp/dsp/math/multiply.h",
+      "sourceSha256": "eb93a4703b8c3defc82cd8864d990985422c227a9903549a3eb6613c5bd145aa",
+      "importedSha256": "eb93a4703b8c3defc82cd8864d990985422c227a9903549a3eb6613c5bd145aa",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/math/step.h",
+      "destination": "vendor/sdrpp/dsp/math/step.h",
+      "sourceSha256": "bdb2e72420a820ace33dad251416a2d71de036dff3a421df32f163d16e4e0601",
+      "importedSha256": "bdb2e72420a820ace33dad251416a2d71de036dff3a421df32f163d16e4e0601",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/math/add.h",
+      "destination": "vendor/sdrpp/dsp/math/add.h",
+      "sourceSha256": "765ddb4f89972814619bfa707cab984ca27c6ad634b876978b913aef141fb800",
+      "importedSha256": "765ddb4f89972814619bfa707cab984ca27c6ad634b876978b913aef141fb800",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/math/subtract.h",
+      "destination": "vendor/sdrpp/dsp/math/subtract.h",
+      "sourceSha256": "08329d1e582f081ed0317cf5db4ae05a9fb2eeb506f5a8d3b2b4b1fde05337ec",
+      "importedSha256": "08329d1e582f081ed0317cf5db4ae05a9fb2eeb506f5a8d3b2b4b1fde05337ec",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/math/constants.h",
+      "destination": "vendor/sdrpp/dsp/math/constants.h",
+      "sourceSha256": "537dbb29391ff6c6cb06d3ee55f6feacc1a6a80e2d9d79043582231b20a9794c",
+      "importedSha256": "537dbb29391ff6c6cb06d3ee55f6feacc1a6a80e2d9d79043582231b20a9794c",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/math/delay.h",
+      "destination": "vendor/sdrpp/dsp/math/delay.h",
+      "sourceSha256": "8ec7cb1ee933a3fa50543a74dc84c8c79428bf56fc3b882fe2f9ab042feb33cc",
+      "importedSha256": "8ec7cb1ee933a3fa50543a74dc84c8c79428bf56fc3b882fe2f9ab042feb33cc",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/math/phasor.h",
+      "destination": "vendor/sdrpp/dsp/math/phasor.h",
+      "sourceSha256": "cb050caae3ff77b8ca9f3e63742d5442e9f287a17da4d854106f3f022299d004",
+      "importedSha256": "cb050caae3ff77b8ca9f3e63742d5442e9f287a17da4d854106f3f022299d004",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/math/conjugate.h",
+      "destination": "vendor/sdrpp/dsp/math/conjugate.h",
+      "sourceSha256": "7c0212b46ef91a378e2daa463443f004b3e34396ce41505111b72f51b3711e22",
+      "importedSha256": "7c0212b46ef91a378e2daa463443f004b3e34396ce41505111b72f51b3711e22",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/math/fast_atan2.h",
+      "destination": "vendor/sdrpp/dsp/math/fast_atan2.h",
+      "sourceSha256": "8ed83746e5e600907c3c63d68b99a41cec9c0811a11c3c1d5e90b1c7af8414ae",
+      "importedSha256": "8ed83746e5e600907c3c63d68b99a41cec9c0811a11c3c1d5e90b1c7af8414ae",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/math/hz_to_rads.h",
+      "destination": "vendor/sdrpp/dsp/math/hz_to_rads.h",
+      "sourceSha256": "6828228089ff2e96fd6244c357e1bb88238bf9c4ba0e8b067ed27143c8dced4d",
+      "importedSha256": "6828228089ff2e96fd6244c357e1bb88238bf9c4ba0e8b067ed27143c8dced4d",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/channel/frequency_xlator.h",
+      "destination": "vendor/sdrpp/dsp/channel/frequency_xlator.h",
+      "sourceSha256": "3b7a67414e6e5b34409e54f589f3888442f441a91f7c7cd2d816256b339fa922",
+      "importedSha256": "3b7a67414e6e5b34409e54f589f3888442f441a91f7c7cd2d816256b339fa922",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/channel/rx_vfo.h",
+      "destination": "vendor/sdrpp/dsp/channel/rx_vfo.h",
+      "sourceSha256": "511ca1adaa772f2fff5728c9861de099870bdbbbb507e49b79b20c032fea70b1",
+      "importedSha256": "511ca1adaa772f2fff5728c9861de099870bdbbbb507e49b79b20c032fea70b1",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/audio/volume.h",
+      "destination": "vendor/sdrpp/dsp/audio/volume.h",
+      "sourceSha256": "54103f8a87494e15eb1d5ebbad48cb9e714e10792b5b631c9b81b0382de5e2bd",
+      "importedSha256": "54103f8a87494e15eb1d5ebbad48cb9e714e10792b5b631c9b81b0382de5e2bd",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/detector/signal_detector.h",
+      "destination": "vendor/sdrpp/dsp/detector/signal_detector.h",
+      "sourceSha256": "d6734d76b0aaa56a0e8093073edf7140839f2b59b192d33f4aa4706873891ecb",
+      "importedSha256": "d6734d76b0aaa56a0e8093073edf7140839f2b59b192d33f4aa4706873891ecb",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/detector/playground1.py",
+      "destination": "vendor/sdrpp/dsp/detector/playground1.py",
+      "sourceSha256": "d148d8e52e2c5e3bbe4d11ff9bf36ed0a948e5fe01f2bc07aa1e4c1320e2005a",
+      "importedSha256": "d148d8e52e2c5e3bbe4d11ff9bf36ed0a948e5fe01f2bc07aa1e4c1320e2005a",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/detector/playground1.jl",
+      "destination": "vendor/sdrpp/dsp/detector/playground1.jl",
+      "sourceSha256": "ee16172a85393fe3e711174be8ec1a64ec2c1bb43c6ae374af2eb100ad7b0432",
+      "importedSha256": "ee16172a85393fe3e711174be8ec1a64ec2c1bb43c6ae374af2eb100ad7b0432",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/detector/signal_detector.cpp",
+      "destination": "vendor/sdrpp/dsp/detector/signal_detector.cpp",
+      "sourceSha256": "fc7092ba2980d00ca865632dab449e8d544d50e224c4e053c5e2ffac78d169e0",
+      "importedSha256": "fc7092ba2980d00ca865632dab449e8d544d50e224c4e053c5e2ffac78d169e0",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/detector/detect.py",
+      "destination": "vendor/sdrpp/dsp/detector/detect.py",
+      "sourceSha256": "bcf34fda12b8019bb5265e6cb4f1e7c8786c7f1ffe24204f1d476cca73e95159",
+      "importedSha256": "bcf34fda12b8019bb5265e6cb4f1e7c8786c7f1ffe24204f1d476cca73e95159",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/clock_recovery/fd.h",
+      "destination": "vendor/sdrpp/dsp/clock_recovery/fd.h",
+      "sourceSha256": "5f26aa08a62ffcae5a8b32679407041edb2c5c158f21b3c236bc65829f04aed1",
+      "importedSha256": "5f26aa08a62ffcae5a8b32679407041edb2c5c158f21b3c236bc65829f04aed1",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/clock_recovery/mm.h",
+      "destination": "vendor/sdrpp/dsp/clock_recovery/mm.h",
+      "sourceSha256": "3049c59185d701a65896c95ea55a8579ac046deb575d8c79fbbdb6e433861939",
+      "importedSha256": "3049c59185d701a65896c95ea55a8579ac046deb575d8c79fbbdb6e433861939",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/window/hamming.h",
+      "destination": "vendor/sdrpp/dsp/window/hamming.h",
+      "sourceSha256": "7da62ec75a997c6b81e4614693fb27fea6167a2326c2b265ef41d79d9b61ccca",
+      "importedSha256": "7da62ec75a997c6b81e4614693fb27fea6167a2326c2b265ef41d79d9b61ccca",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/window/blackman_nuttall.h",
+      "destination": "vendor/sdrpp/dsp/window/blackman_nuttall.h",
+      "sourceSha256": "ee5dae8b8254991856598df1fda97a9845b85ab666330f4e3cfbf27d5bc25b7a",
+      "importedSha256": "ee5dae8b8254991856598df1fda97a9845b85ab666330f4e3cfbf27d5bc25b7a",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/window/rectangular.h",
+      "destination": "vendor/sdrpp/dsp/window/rectangular.h",
+      "sourceSha256": "726a0ecee6eae8e6cba23cf3ed789768e22e43d36bd8bd16e18ddf3162f37333",
+      "importedSha256": "726a0ecee6eae8e6cba23cf3ed789768e22e43d36bd8bd16e18ddf3162f37333",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/window/cosine.h",
+      "destination": "vendor/sdrpp/dsp/window/cosine.h",
+      "sourceSha256": "82b0c6d9562ef20f90acb55f6ad7cfb91b114b5943a2c7a960370685fa45884d",
+      "importedSha256": "82b0c6d9562ef20f90acb55f6ad7cfb91b114b5943a2c7a960370685fa45884d",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/window/hann.h",
+      "destination": "vendor/sdrpp/dsp/window/hann.h",
+      "sourceSha256": "e90442b30c04e6af95680b22d7f155401adafa5ab3756b5ec36d3323264499d1",
+      "importedSha256": "e90442b30c04e6af95680b22d7f155401adafa5ab3756b5ec36d3323264499d1",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/window/blackman.h",
+      "destination": "vendor/sdrpp/dsp/window/blackman.h",
+      "sourceSha256": "d814e4de47100614d6b4d13cdc7a96e672a15fadbc8abbe0bd2b0cee9580afae",
+      "importedSha256": "d814e4de47100614d6b4d13cdc7a96e672a15fadbc8abbe0bd2b0cee9580afae",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/window/nuttall.h",
+      "destination": "vendor/sdrpp/dsp/window/nuttall.h",
+      "sourceSha256": "68ec8c911972135d77b3741a2f9dc12c10ffb462e99668b3cdd4cafa5419155d",
+      "importedSha256": "68ec8c911972135d77b3741a2f9dc12c10ffb462e99668b3cdd4cafa5419155d",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/window/blackman_harris.h",
+      "destination": "vendor/sdrpp/dsp/window/blackman_harris.h",
+      "sourceSha256": "41ce39b4b799c6d18bf322fa1c6b54ff907ae2d4fb7daebe3ab18e6d580666d7",
+      "importedSha256": "41ce39b4b799c6d18bf322fa1c6b54ff907ae2d4fb7daebe3ab18e6d580666d7",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/compression/sample_stream_compressor.h",
+      "destination": "vendor/sdrpp/dsp/compression/sample_stream_compressor.h",
+      "sourceSha256": "2a54a6fedeb8edad7b8a7f98c9edb98fa0ab3c7212b762417df108136f8be1c2",
+      "importedSha256": "2a54a6fedeb8edad7b8a7f98c9edb98fa0ab3c7212b762417df108136f8be1c2",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/compression/sample_stream_decompressor.h",
+      "destination": "vendor/sdrpp/dsp/compression/sample_stream_decompressor.h",
+      "sourceSha256": "f7c6c6c1fe3d498696e87b44e167b72c9a079f934860015f707ef9810c617b80",
+      "importedSha256": "f7c6c6c1fe3d498696e87b44e167b72c9a079f934860015f707ef9810c617b80",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/compression/experimental_fft_decompressor.h",
+      "destination": "vendor/sdrpp/dsp/compression/experimental_fft_decompressor.h",
+      "sourceSha256": "02b90ffd903395c4256a04ce57196a9e1c8bccf71d2058d7edfd9d6c114ec084",
+      "importedSha256": "02b90ffd903395c4256a04ce57196a9e1c8bccf71d2058d7edfd9d6c114ec084",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/compression/experimental_fft_compressor.h",
+      "destination": "vendor/sdrpp/dsp/compression/experimental_fft_compressor.h",
+      "sourceSha256": "c98dbdd41f448dde9d5c138ca2e0a5afd24fd50babdd7e9dc542488cb9acadcb",
+      "importedSha256": "c98dbdd41f448dde9d5c138ca2e0a5afd24fd50babdd7e9dc542488cb9acadcb",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/compression/pcm_type.h",
+      "destination": "vendor/sdrpp/dsp/compression/pcm_type.h",
+      "sourceSha256": "b8a0f476104e36587d1f53cddf32eae441eb12554ad63fee93039607e961e253",
+      "importedSha256": "b8a0f476104e36587d1f53cddf32eae441eb12554ad63fee93039607e961e253",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/noise_reduction/squelch.h",
+      "destination": "vendor/sdrpp/dsp/noise_reduction/squelch.h",
+      "sourceSha256": "5a7d754e8eba16fd5c1cda779c7a9bea028bcec899ac5622c1a1c0f050924b88",
+      "importedSha256": "5a7d754e8eba16fd5c1cda779c7a9bea028bcec899ac5622c1a1c0f050924b88",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/noise_reduction/fm_if.h",
+      "destination": "vendor/sdrpp/dsp/noise_reduction/fm_if.h",
+      "sourceSha256": "fdeabb5ca8547249f83b2986969401b2042255cad5e1008d33f4014bf1d3abe9",
+      "importedSha256": "fdeabb5ca8547249f83b2986969401b2042255cad5e1008d33f4014bf1d3abe9",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/noise_reduction/noise_blanker.h",
+      "destination": "vendor/sdrpp/dsp/noise_reduction/noise_blanker.h",
+      "sourceSha256": "dddc648ca70eedb4bc67285df308947202c46b9c2480bbeb72e8406bf3ba8a5b",
+      "importedSha256": "dddc648ca70eedb4bc67285df308947202c46b9c2480bbeb72e8406bf3ba8a5b",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/routing/doubler.h",
+      "destination": "vendor/sdrpp/dsp/routing/doubler.h",
+      "sourceSha256": "6f2a0d4898e83748cfd8f28d0b7eca2211cb053f8571bc115d6a9de973c0ad31",
+      "importedSha256": "6f2a0d4898e83748cfd8f28d0b7eca2211cb053f8571bc115d6a9de973c0ad31",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/routing/splitter.h",
+      "destination": "vendor/sdrpp/dsp/routing/splitter.h",
+      "sourceSha256": "8c7c282cc788ef7f115c4fe35bbe1021d21e1004ab7bbdbb79d58a5ceb574154",
+      "importedSha256": "8c7c282cc788ef7f115c4fe35bbe1021d21e1004ab7bbdbb79d58a5ceb574154",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/routing/merger.h",
+      "destination": "vendor/sdrpp/dsp/routing/merger.h",
+      "sourceSha256": "5a9b1b1850e0b9d5062385cf9069c85a4e61da93954356c682fbc275bab61000",
+      "importedSha256": "5a9b1b1850e0b9d5062385cf9069c85a4e61da93954356c682fbc275bab61000",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/routing/stream_link.h",
+      "destination": "vendor/sdrpp/dsp/routing/stream_link.h",
+      "sourceSha256": "4b897e6993bd81aea8139846cdce003e41f273f0999b2dcc5e6c4872efc41fc6",
+      "importedSha256": "4b897e6993bd81aea8139846cdce003e41f273f0999b2dcc5e6c4872efc41fc6",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/digital/manchester_decoder.h",
+      "destination": "vendor/sdrpp/dsp/digital/manchester_decoder.h",
+      "sourceSha256": "b0a64f2a8b729667d9557a8949cf20d7645da02d6b6a87cd7a84b055a8aa4a56",
+      "importedSha256": "b0a64f2a8b729667d9557a8949cf20d7645da02d6b6a87cd7a84b055a8aa4a56",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/digital/differential_decoder.h",
+      "destination": "vendor/sdrpp/dsp/digital/differential_decoder.h",
+      "sourceSha256": "2ac7770dc5b757bdb08d5cb96b9d7d49c992f9b48ec0f837534f03c63aecefac",
+      "importedSha256": "2ac7770dc5b757bdb08d5cb96b9d7d49c992f9b48ec0f837534f03c63aecefac",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/digital/binary_slicer.h",
+      "destination": "vendor/sdrpp/dsp/digital/binary_slicer.h",
+      "sourceSha256": "8c4519f1e815e098dc69973a183a12e5c707aa8f252db08fba8962115c112f27",
+      "importedSha256": "8c4519f1e815e098dc69973a183a12e5c707aa8f252db08fba8962115c112f27",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/filter/deephasis.h",
+      "destination": "vendor/sdrpp/dsp/filter/deephasis.h",
+      "sourceSha256": "06f3ae12c90357d30918d4eabfac4ef466359d0d0e472d23d524e15df371f28f",
+      "importedSha256": "06f3ae12c90357d30918d4eabfac4ef466359d0d0e472d23d524e15df371f28f",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/filter/decimating_fir.h",
+      "destination": "vendor/sdrpp/dsp/filter/decimating_fir.h",
+      "sourceSha256": "8817554af6c24fc0f2cbf6d24e2f577a2f78cb6ca43743e7334ce691a6b70ee9",
+      "importedSha256": "8817554af6c24fc0f2cbf6d24e2f577a2f78cb6ca43743e7334ce691a6b70ee9",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/filter/fir.h",
+      "destination": "vendor/sdrpp/dsp/filter/fir.h",
+      "sourceSha256": "ba0e90a71ca8fafeab30167ce62f4aafb8aba7691c417cd80595d83c70348c56",
+      "importedSha256": "ba0e90a71ca8fafeab30167ce62f4aafb8aba7691c417cd80595d83c70348c56",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/mod/quadrature.h",
+      "destination": "vendor/sdrpp/dsp/mod/quadrature.h",
+      "sourceSha256": "8fbaded1c0d1132f8fd650136eea647465cdf925b4c9ef4ece94860a5aeff34f",
+      "importedSha256": "8fbaded1c0d1132f8fd650136eea647465cdf925b4c9ef4ece94860a5aeff34f",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/mod/gfsk.h",
+      "destination": "vendor/sdrpp/dsp/mod/gfsk.h",
+      "sourceSha256": "97b759a02a54c51d61a6013dcb74e2ad68b2795a229125659868af4c17aa5640",
+      "importedSha256": "97b759a02a54c51d61a6013dcb74e2ad68b2795a229125659868af4c17aa5640",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/mod/psk.h",
+      "destination": "vendor/sdrpp/dsp/mod/psk.h",
+      "sourceSha256": "ffeff58bfe5ef399538939e27ef1b196e52006b4066211008c60d6841464430a",
+      "importedSha256": "ffeff58bfe5ef399538939e27ef1b196e52006b4066211008c60d6841464430a",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/loop/fast_agc.h",
+      "destination": "vendor/sdrpp/dsp/loop/fast_agc.h",
+      "sourceSha256": "df06c0a13ca51a57737f438b413d8020feecab3252c1772ed4f32fb608423dd4",
+      "importedSha256": "df06c0a13ca51a57737f438b413d8020feecab3252c1772ed4f32fb608423dd4",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/loop/phase_control_loop.h",
+      "destination": "vendor/sdrpp/dsp/loop/phase_control_loop.h",
+      "sourceSha256": "ab8b6da6fbe1e8833524515a3b2a3325123db3122fb1b27766fd93701b0b7d10",
+      "importedSha256": "ab8b6da6fbe1e8833524515a3b2a3325123db3122fb1b27766fd93701b0b7d10",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/loop/pll.h",
+      "destination": "vendor/sdrpp/dsp/loop/pll.h",
+      "sourceSha256": "582010219e867428bd55458fb530e42a53dbdfc3a5c1d4bc1d9bec22078bb292",
+      "importedSha256": "582010219e867428bd55458fb530e42a53dbdfc3a5c1d4bc1d9bec22078bb292",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/loop/carrier_tracking_pll.h",
+      "destination": "vendor/sdrpp/dsp/loop/carrier_tracking_pll.h",
+      "sourceSha256": "1900f927e4415a9bca9bf0b802356fbeaaf94b5cf4e8f14587beddc441984eda",
+      "importedSha256": "1900f927e4415a9bca9bf0b802356fbeaaf94b5cf4e8f14587beddc441984eda",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/loop/costas.h",
+      "destination": "vendor/sdrpp/dsp/loop/costas.h",
+      "sourceSha256": "b436a4d83516d0c7f518f2fada6a405b81c65c771b2319b0349c979a2dd8e3ea",
+      "importedSha256": "b436a4d83516d0c7f518f2fada6a405b81c65c771b2319b0349c979a2dd8e3ea",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/loop/agc.h",
+      "destination": "vendor/sdrpp/dsp/loop/agc.h",
+      "sourceSha256": "a9eb36a0688e5b3e0e0fc102745157b747937a87af2673ffdc60a98e3dfdc682",
+      "importedSha256": "a9eb36a0688e5b3e0e0fc102745157b747937a87af2673ffdc60a98e3dfdc682",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/convert/mono_to_stereo.h",
+      "destination": "vendor/sdrpp/dsp/convert/mono_to_stereo.h",
+      "sourceSha256": "c09e0c8af38ca9ae039ab728095e40051baed17d5896bf0ba22fe0c684d30154",
+      "importedSha256": "c09e0c8af38ca9ae039ab728095e40051baed17d5896bf0ba22fe0c684d30154",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/convert/real_to_complex.h",
+      "destination": "vendor/sdrpp/dsp/convert/real_to_complex.h",
+      "sourceSha256": "4a88ecaab7029fd4d577d6a938e11e3b30760f54affd4a537a154fed6a46a634",
+      "importedSha256": "4a88ecaab7029fd4d577d6a938e11e3b30760f54affd4a537a154fed6a46a634",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/convert/stereo_to_mono.h",
+      "destination": "vendor/sdrpp/dsp/convert/stereo_to_mono.h",
+      "sourceSha256": "ce6db3b28cd766f39e1ca3a90944c1a0a1278db00bd9f64c13e3158866ebd7e6",
+      "importedSha256": "ce6db3b28cd766f39e1ca3a90944c1a0a1278db00bd9f64c13e3158866ebd7e6",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/convert/complex_to_real.h",
+      "destination": "vendor/sdrpp/dsp/convert/complex_to_real.h",
+      "sourceSha256": "963fec48084ae9e7590e8aac80168ddf937ff968c544dd1a839d84f403e3367e",
+      "importedSha256": "963fec48084ae9e7590e8aac80168ddf937ff968c544dd1a839d84f403e3367e",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/convert/complex_to_stereo.h",
+      "destination": "vendor/sdrpp/dsp/convert/complex_to_stereo.h",
+      "sourceSha256": "ab117f7394a24fd9e57e37f446bc3b4cd4de6658546ec88a36c052c90f3e354d",
+      "importedSha256": "ab117f7394a24fd9e57e37f446bc3b4cd4de6658546ec88a36c052c90f3e354d",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/convert/l_r_to_stereo.h",
+      "destination": "vendor/sdrpp/dsp/convert/l_r_to_stereo.h",
+      "sourceSha256": "7efa2806ddac1dc3a18b3e93071c974ec1010daf8fffbdd0b4b7473fcf45142a",
+      "importedSha256": "7efa2806ddac1dc3a18b3e93071c974ec1010daf8fffbdd0b4b7473fcf45142a",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/buffer/packer.h",
+      "destination": "vendor/sdrpp/dsp/buffer/packer.h",
+      "sourceSha256": "97f6b25f2b76ca7ec80d8772a9047e18a2c4f01c55cf54808b679a7f6a2ac09a",
+      "importedSha256": "97f6b25f2b76ca7ec80d8772a9047e18a2c4f01c55cf54808b679a7f6a2ac09a",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/buffer/prebuffer.h",
+      "destination": "vendor/sdrpp/dsp/buffer/prebuffer.h",
+      "sourceSha256": "ae0e108360e03f7f5d3153b2641763c77aa50ae284f43a8c21aa4e6a523541c4",
+      "importedSha256": "ae0e108360e03f7f5d3153b2641763c77aa50ae284f43a8c21aa4e6a523541c4",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/buffer/ring_buffer.h",
+      "destination": "vendor/sdrpp/dsp/buffer/ring_buffer.h",
+      "sourceSha256": "45a1183875517730c19671bc1faa8999d778576664c18e2917ff753ac68068c6",
+      "importedSha256": "45a1183875517730c19671bc1faa8999d778576664c18e2917ff753ac68068c6",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/buffer/buffer.h",
+      "destination": "vendor/sdrpp/dsp/buffer/buffer.h",
+      "sourceSha256": "d1434a1320e359ce857e16a3b966e4ec8244a825006b6e02de47a5e40624862f",
+      "importedSha256": "d1434a1320e359ce857e16a3b966e4ec8244a825006b6e02de47a5e40624862f",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/buffer/reshaper.h",
+      "destination": "vendor/sdrpp/dsp/buffer/reshaper.h",
+      "sourceSha256": "a007c9b016e95d6e58046d26bf12f43a10ae8b116be61e1b8a3f9d9a9231e48a",
+      "importedSha256": "a007c9b016e95d6e58046d26bf12f43a10ae8b116be61e1b8a3f9d9a9231e48a",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/buffer/frame_buffer.h",
+      "destination": "vendor/sdrpp/dsp/buffer/frame_buffer.h",
+      "sourceSha256": "7e66c50c8461a144d894e52c54c6a6f7886423ddaf5a6cdbf337e5dec4fc0235",
+      "importedSha256": "7e66c50c8461a144d894e52c54c6a6f7886423ddaf5a6cdbf337e5dec4fc0235",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/multirate/decim/plans.h",
+      "destination": "vendor/sdrpp/dsp/multirate/decim/plans.h",
+      "sourceSha256": "b0bd2edbbb8b31b5f8ef4676e6859892f38ec2854767afdd30dce17b340c7033",
+      "importedSha256": "b0bd2edbbb8b31b5f8ef4676e6859892f38ec2854767afdd30dce17b340c7033",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/multirate/decim/taps/fir_512_32.h",
+      "destination": "vendor/sdrpp/dsp/multirate/decim/taps/fir_512_32.h",
+      "sourceSha256": "3f769cd7073e90c62e582fbe9479e63789551015ff42bae2be736e3633d82a27",
+      "importedSha256": "3f769cd7073e90c62e582fbe9479e63789551015ff42bae2be736e3633d82a27",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/multirate/decim/taps/fir_8192_128.h",
+      "destination": "vendor/sdrpp/dsp/multirate/decim/taps/fir_8192_128.h",
+      "sourceSha256": "3977bbf6408e55dbe2ee6b3a18011c653ab59540cfed9e87daf7782aab78d55a",
+      "importedSha256": "3977bbf6408e55dbe2ee6b3a18011c653ab59540cfed9e87daf7782aab78d55a",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/multirate/decim/taps/fir_64_8.h",
+      "destination": "vendor/sdrpp/dsp/multirate/decim/taps/fir_64_8.h",
+      "sourceSha256": "f5e57e8f1160a3259e83d069e917f8a93f172af72384f6fd5272dbfdd6c4d60d",
+      "importedSha256": "f5e57e8f1160a3259e83d069e917f8a93f172af72384f6fd5272dbfdd6c4d60d",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/multirate/decim/taps/fir_16_8.h",
+      "destination": "vendor/sdrpp/dsp/multirate/decim/taps/fir_16_8.h",
+      "sourceSha256": "6f0e9725b63dccc9a084249ec0c2bf30d79b76166e65929dcac336f03c3ae6af",
+      "importedSha256": "6f0e9725b63dccc9a084249ec0c2bf30d79b76166e65929dcac336f03c3ae6af",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/multirate/decim/taps/fir_4096_64.h",
+      "destination": "vendor/sdrpp/dsp/multirate/decim/taps/fir_4096_64.h",
+      "sourceSha256": "942c672b675e4917c26c2815f44c64de0652f242130d67f73df8a7e2523032ad",
+      "importedSha256": "942c672b675e4917c26c2815f44c64de0652f242130d67f73df8a7e2523032ad",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/multirate/decim/taps/fir_256_32.h",
+      "destination": "vendor/sdrpp/dsp/multirate/decim/taps/fir_256_32.h",
+      "sourceSha256": "c00d01ee52d52e002cecddde33ca9ca62b84798e3770db30744d5486b336baef",
+      "importedSha256": "c00d01ee52d52e002cecddde33ca9ca62b84798e3770db30744d5486b336baef",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/multirate/decim/taps/fir_128_16.h",
+      "destination": "vendor/sdrpp/dsp/multirate/decim/taps/fir_128_16.h",
+      "sourceSha256": "f9db8e3b666e38f3d1b5fd3384b3474689882b3e052f531467bb1df941036060",
+      "importedSha256": "f9db8e3b666e38f3d1b5fd3384b3474689882b3e052f531467bb1df941036060",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/multirate/decim/taps/fir_2048_64.h",
+      "destination": "vendor/sdrpp/dsp/multirate/decim/taps/fir_2048_64.h",
+      "sourceSha256": "a85b58673d4d9dfb4b0213ad5611caf1143aa022c155b6dd8b6a551eae1282fe",
+      "importedSha256": "a85b58673d4d9dfb4b0213ad5611caf1143aa022c155b6dd8b6a551eae1282fe",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/multirate/decim/taps/fir_8_4.h",
+      "destination": "vendor/sdrpp/dsp/multirate/decim/taps/fir_8_4.h",
+      "sourceSha256": "840c0b4dac24520b26a8062ed3437d7dcb96c865307d912b9dd19804664ae815",
+      "importedSha256": "840c0b4dac24520b26a8062ed3437d7dcb96c865307d912b9dd19804664ae815",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/multirate/decim/taps/fir_32_8.h",
+      "destination": "vendor/sdrpp/dsp/multirate/decim/taps/fir_32_8.h",
+      "sourceSha256": "1ea5b05e68af17aea1f4a956b74bdab2abf424c9ffe21146034257c81d6795bb",
+      "importedSha256": "1ea5b05e68af17aea1f4a956b74bdab2abf424c9ffe21146034257c81d6795bb",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/multirate/decim/taps/fir_2_2.h",
+      "destination": "vendor/sdrpp/dsp/multirate/decim/taps/fir_2_2.h",
+      "sourceSha256": "1f9f26846acac2a6348dcd968f910d6262239abaaa621262765d599c271a4588",
+      "importedSha256": "1f9f26846acac2a6348dcd968f910d6262239abaaa621262765d599c271a4588",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/multirate/decim/taps/fir_4_2.h",
+      "destination": "vendor/sdrpp/dsp/multirate/decim/taps/fir_4_2.h",
+      "sourceSha256": "cb0734fa6dd8f27537b71d3f03491390ace2aefc333d4484db9118bd8232a737",
+      "importedSha256": "cb0734fa6dd8f27537b71d3f03491390ace2aefc333d4484db9118bd8232a737",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/dsp/multirate/decim/taps/fir_1024_64.h",
+      "destination": "vendor/sdrpp/dsp/multirate/decim/taps/fir_1024_64.h",
+      "sourceSha256": "30074a163bdd9a05cb85cc62a3ea1a2e039a7f011a890a2ab34b876e74fcb777",
+      "importedSha256": "30074a163bdd9a05cb85cc62a3ea1a2e039a7f011a890a2ab34b876e74fcb777",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/json.hpp",
+      "destination": "vendor/sdrpp/json.hpp",
+      "sourceSha256": "d8089d52d285ef2c5368eb39ae665b39ea464206b1ca674a88a915c0245ff4f0",
+      "importedSha256": "d8089d52d285ef2c5368eb39ae665b39ea464206b1ca674a88a915c0245ff4f0",
+      "modified": false
+    },
+    {
+      "source": "upstream/core/src/utils/usleep.h",
+      "destination": "vendor/sdrpp/utils/usleep.h",
+      "sourceSha256": "6487d2499880382c5a710bfcf192363502ba3fdf420f4dd9ef1e5504e4f652c0",
+      "importedSha256": "6487d2499880382c5a710bfcf192363502ba3fdf420f4dd9ef1e5504e4f652c0",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/dsp/audio_decoupler.h",
+      "destination": "vendor/tetra/dsp/audio_decoupler.h",
+      "sourceSha256": "0aa249bb8b4f22d7459126de29fc5ee3eef4df56b0694d29cef7417aa632bb53",
+      "importedSha256": "0aa249bb8b4f22d7459126de29fc5ee3eef4df56b0694d29cef7417aa632bb53",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/dsp/bit_unpacker.cpp",
+      "destination": "vendor/tetra/dsp/bit_unpacker.cpp",
+      "sourceSha256": "e3467ddda17f9ed668873f70bd6a6b9289f2e42b1b35e3045f58fa79bf2a9bb6",
+      "importedSha256": "e3467ddda17f9ed668873f70bd6a6b9289f2e42b1b35e3045f58fa79bf2a9bb6",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/dsp/pi4dqpsk.cpp",
+      "destination": "vendor/tetra/dsp/pi4dqpsk.cpp",
+      "sourceSha256": "e1af4bd9695adb9477868d3d6cd8a9986ac28e219051d405517ac924a289175f",
+      "importedSha256": "e1af4bd9695adb9477868d3d6cd8a9986ac28e219051d405517ac924a289175f",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/dsp/dqpsk_sym_extr.cpp",
+      "destination": "vendor/tetra/dsp/dqpsk_sym_extr.cpp",
+      "sourceSha256": "4b7dea055c388e15ced5de0fd7abda424b160e882b9b2e0803b3163cf9847309",
+      "importedSha256": "4b7dea055c388e15ced5de0fd7abda424b160e882b9b2e0803b3163cf9847309",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/dsp/pi4dqpsk_costas.h",
+      "destination": "vendor/tetra/dsp/pi4dqpsk_costas.h",
+      "sourceSha256": "2783348a320c3e80f41bf6a6981c4329b84f3c21dfe82e813425d7ed30544681",
+      "importedSha256": "c99e0da38236edc8abd47da400b6e85984b75ceb9493eaa64f48354fb240bba3",
+      "modified": true
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/dsp/pi4dqpsk_costas.cpp",
+      "destination": "vendor/tetra/dsp/pi4dqpsk_costas.cpp",
+      "sourceSha256": "3e8b1884ea33790df84ba3e8b4cec500d7fbbfa07fbf6d6ff55fe75592021cbb",
+      "importedSha256": "484f70ed62465931e001cdac94a4019166eba4255ecce1a15adface0a6272a42",
+      "modified": true
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/dsp/fll.h",
+      "destination": "vendor/tetra/dsp/fll.h",
+      "sourceSha256": "9a573bd15712e6ab5183b68837b71bfc27a4524e4eb53a4c646249f2350a7501",
+      "importedSha256": "9a573bd15712e6ab5183b68837b71bfc27a4524e4eb53a4c646249f2350a7501",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/dsp/dqpsk_sym_extr.h",
+      "destination": "vendor/tetra/dsp/dqpsk_sym_extr.h",
+      "sourceSha256": "1447807cfbb2671937ab1d2f950f73f43c1ddc3b4b52717614cbf0e7aebf745d",
+      "importedSha256": "6919684a71f2f9c6cde708b24f7436bd185f593afe285d8a72216d37998690a0",
+      "modified": true
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/dsp/bit_unpacker.h",
+      "destination": "vendor/tetra/dsp/bit_unpacker.h",
+      "sourceSha256": "cbd8615bd548a014b1a30e1e31968ac957157622c2f4182907f2a5146ca3c7a9",
+      "importedSha256": "cbd8615bd548a014b1a30e1e31968ac957157622c2f4182907f2a5146ca3c7a9",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/dsp/complex_fd.cpp",
+      "destination": "vendor/tetra/dsp/complex_fd.cpp",
+      "sourceSha256": "4b54f61fc92b3dc1f12cdee43db972557abd47b50e469a30a623a87c3bbaf390",
+      "importedSha256": "ba09edd37c71a8b9b90d8b707f425a412b91ddfe088919b1b875427f0ea2c749",
+      "modified": true
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/dsp/pi4dqpsk.h",
+      "destination": "vendor/tetra/dsp/pi4dqpsk.h",
+      "sourceSha256": "6e8f7e6697ddb38557441b8fd9e7bc3c9f4698a1aab2a88f8ad5e5351732c93d",
+      "importedSha256": "537beea43af7f469f9b418a67aeba2c577a6b4f555b6927520e53fcf92ed94a4",
+      "modified": true
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/dsp/fll.cpp",
+      "destination": "vendor/tetra/dsp/fll.cpp",
+      "sourceSha256": "392dcbe10c3b1721a9eb950c814b81b4f6b3a7e896612773622926bde016c744",
+      "importedSha256": "392dcbe10c3b1721a9eb950c814b81b4f6b3a7e896612773622926bde016c744",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/dsp/complex_fd.h",
+      "destination": "vendor/tetra/dsp/complex_fd.h",
+      "sourceSha256": "04341f36f8ed7620a2e09eff625b1cf1107e42d7de02934a18c147ca18b4f5f5",
+      "importedSha256": "04341f36f8ed7620a2e09eff625b1cf1107e42d7de02934a18c147ca18b4f5f5",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/tetra_mac_pdu.h",
+      "destination": "vendor/tetra/decoder/tetra_mac_pdu.h",
+      "sourceSha256": "f4e42e96c5be44e67c4b1a4239c5728851251b34cf44c98ea26b8905f9886af4",
+      "importedSha256": "f4e42e96c5be44e67c4b1a4239c5728851251b34cf44c98ea26b8905f9886af4",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/tetra_upper_mac.h",
+      "destination": "vendor/tetra/decoder/tetra_upper_mac.h",
+      "sourceSha256": "87b7b95206d33628f7b6761300836050a708a740c8a8e1d9f7acc28bc4641185",
+      "importedSha256": "87b7b95206d33628f7b6761300836050a708a740c8a8e1d9f7acc28bc4641185",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/tetra_mle_pdu.c",
+      "destination": "vendor/tetra/decoder/tetra_mle_pdu.c",
+      "sourceSha256": "48ffb54d42aee426640ebdd06ab84994a3ca7ee97e8dbcd0d58f12d2a5addb47",
+      "importedSha256": "48ffb54d42aee426640ebdd06ab84994a3ca7ee97e8dbcd0d58f12d2a5addb47",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/tetra_sndcp_pdu.c",
+      "destination": "vendor/tetra/decoder/tetra_sndcp_pdu.c",
+      "sourceSha256": "a0ff1cc48ceb59379c038c7bc95ee9bf83f0762b53fbe9dd757c6ab1cd74745c",
+      "importedSha256": "a0ff1cc48ceb59379c038c7bc95ee9bf83f0762b53fbe9dd757c6ab1cd74745c",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/tetra_mm_pdu.h",
+      "destination": "vendor/tetra/decoder/tetra_mm_pdu.h",
+      "sourceSha256": "c57fc744191c118f689fe0ce4176eeac32c24aa5a37c0af1343b3269a519e518",
+      "importedSha256": "c57fc744191c118f689fe0ce4176eeac32c24aa5a37c0af1343b3269a519e518",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/tetra_fragslot.h",
+      "destination": "vendor/tetra/decoder/tetra_fragslot.h",
+      "sourceSha256": "e29ab45cf47fc8d7575c9b07cf9c8f96b8939293e74ff8f43bdf26cbcbb92151",
+      "importedSha256": "e29ab45cf47fc8d7575c9b07cf9c8f96b8939293e74ff8f43bdf26cbcbb92151",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/tetra_common.h",
+      "destination": "vendor/tetra/decoder/tetra_common.h",
+      "sourceSha256": "6b3cc6b479b7621afd4d26c99fa10c10e1aa3cb1236f0df473bc89f75d801ac5",
+      "importedSha256": "c4e47c7e0884cb971edf3b7e26cc02b6b5c6a84e2433deff8a587a9e1819a0dc",
+      "modified": true
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/tetra_tdma.c",
+      "destination": "vendor/tetra/decoder/tetra_tdma.c",
+      "sourceSha256": "12cb917f5bdc4f3643f17431c605ad6920ac1d9e9416dbf3e98167cf2bbccbd8",
+      "importedSha256": "12cb917f5bdc4f3643f17431c605ad6920ac1d9e9416dbf3e98167cf2bbccbd8",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/tetra_l3.h",
+      "destination": "vendor/tetra/decoder/tetra_l3.h",
+      "sourceSha256": "eb842c2f6f882a189d61243d80ba7559c2b597c76921d6fcafde874cd81340b6",
+      "importedSha256": "eb842c2f6f882a189d61243d80ba7559c2b597c76921d6fcafde874cd81340b6",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/tetra_mle.h",
+      "destination": "vendor/tetra/decoder/tetra_mle.h",
+      "sourceSha256": "1119535315d397b7f4536eba4e52815319d5dfa1b07e1db9d84f8cecb5dbc4b6",
+      "importedSha256": "1119535315d397b7f4536eba4e52815319d5dfa1b07e1db9d84f8cecb5dbc4b6",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/tetra_cmce_pdu.h",
+      "destination": "vendor/tetra/decoder/tetra_cmce_pdu.h",
+      "sourceSha256": "52f68fa81528515ba388f0db6046f49f4fe70cb0abdb6eb29e144f7c13e0f444",
+      "importedSha256": "52f68fa81528515ba388f0db6046f49f4fe70cb0abdb6eb29e144f7c13e0f444",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/tetra_mac_pdu.c",
+      "destination": "vendor/tetra/decoder/tetra_mac_pdu.c",
+      "sourceSha256": "3c798479b95a8b69148973c34546fcb5493e475091359b23faa3b55c19de67c5",
+      "importedSha256": "3c798479b95a8b69148973c34546fcb5493e475091359b23faa3b55c19de67c5",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/tetra_upper_mac.c",
+      "destination": "vendor/tetra/decoder/tetra_upper_mac.c",
+      "sourceSha256": "fa37d696885ee5f22d1c0e96215e1766d53cdc41d6b8f7f94610fdad5b79630d",
+      "importedSha256": "fa37d696885ee5f22d1c0e96215e1766d53cdc41d6b8f7f94610fdad5b79630d",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/tetra_mm_pdu.c",
+      "destination": "vendor/tetra/decoder/tetra_mm_pdu.c",
+      "sourceSha256": "86171310558a32a4fdc875ca7c3f0281647f15828cbb8aab36f24716097211e8",
+      "importedSha256": "86171310558a32a4fdc875ca7c3f0281647f15828cbb8aab36f24716097211e8",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/tetra_sndcp_pdu.h",
+      "destination": "vendor/tetra/decoder/tetra_sndcp_pdu.h",
+      "sourceSha256": "7ba918893359e8086b2ec0a83b738a85ff793639b28dcc6a33aeb6df3e35519a",
+      "importedSha256": "7ba918893359e8086b2ec0a83b738a85ff793639b28dcc6a33aeb6df3e35519a",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/tetra_mle_pdu.h",
+      "destination": "vendor/tetra/decoder/tetra_mle_pdu.h",
+      "sourceSha256": "3bf33112faa0d63f3f84087480d752a8fe0c907bcbce4862c3ec69f8b2564a31",
+      "importedSha256": "3bf33112faa0d63f3f84087480d752a8fe0c907bcbce4862c3ec69f8b2564a31",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/tetra_common.c",
+      "destination": "vendor/tetra/decoder/tetra_common.c",
+      "sourceSha256": "b432e18b43efdabc5b9d90cec748121998992d9f93078ca17251c92c5d12c256",
+      "importedSha256": "b432e18b43efdabc5b9d90cec748121998992d9f93078ca17251c92c5d12c256",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/tetra_cmce_pdu.c",
+      "destination": "vendor/tetra/decoder/tetra_cmce_pdu.c",
+      "sourceSha256": "638b8f5597a79490d172f5946706e00be2291755c936d31c5ba5afaf59b74cc3",
+      "importedSha256": "638b8f5597a79490d172f5946706e00be2291755c936d31c5ba5afaf59b74cc3",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/tetra_prim.h",
+      "destination": "vendor/tetra/decoder/tetra_prim.h",
+      "sourceSha256": "567b01f85212530e8a5f68f13bbf98bf5008ba6f1bd8bb60043e3b7d72d1b5db",
+      "importedSha256": "567b01f85212530e8a5f68f13bbf98bf5008ba6f1bd8bb60043e3b7d72d1b5db",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/tetra_mle.c",
+      "destination": "vendor/tetra/decoder/tetra_mle.c",
+      "sourceSha256": "a210b1c8c0b7d069c237d31a7a4c0714cdc9a3574bbb018b6b4472a1a7de431f",
+      "importedSha256": "a210b1c8c0b7d069c237d31a7a4c0714cdc9a3574bbb018b6b4472a1a7de431f",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/tetra_l3.c",
+      "destination": "vendor/tetra/decoder/tetra_l3.c",
+      "sourceSha256": "bb6990245ebbf30e966de0155adfe11a43328e712db1e5a5f39fc91100a73e5b",
+      "importedSha256": "bb6990245ebbf30e966de0155adfe11a43328e712db1e5a5f39fc91100a73e5b",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/tetra_tdma.h",
+      "destination": "vendor/tetra/decoder/tetra_tdma.h",
+      "sourceSha256": "e8dbf6de3f8a08bf9894495e37854117b914ea6c7838cd3c125037cc8a2cc7a2",
+      "importedSha256": "e8dbf6de3f8a08bf9894495e37854117b914ea6c7838cd3c125037cc8a2cc7a2",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/lower_mac/viterbi_cch.h",
+      "destination": "vendor/tetra/decoder/lower_mac/viterbi_cch.h",
+      "sourceSha256": "f7341584f751ee8c54cc3a7836f89589879b7c3d62ac67cc6752b8381ba30d6f",
+      "importedSha256": "f7341584f751ee8c54cc3a7836f89589879b7c3d62ac67cc6752b8381ba30d6f",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/lower_mac/crc_simple.c",
+      "destination": "vendor/tetra/decoder/lower_mac/crc_simple.c",
+      "sourceSha256": "325b74bba3499e73c9a94af58054df7195c8dd2f82ac21f0149a7c936459a1d1",
+      "importedSha256": "325b74bba3499e73c9a94af58054df7195c8dd2f82ac21f0149a7c936459a1d1",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/lower_mac/viterbi_tch.h",
+      "destination": "vendor/tetra/decoder/lower_mac/viterbi_tch.h",
+      "sourceSha256": "64f9287f8909ec2bdd497e41e4b5f177d71bb61cac2fcc6fe8f0683a7460b22e",
+      "importedSha256": "64f9287f8909ec2bdd497e41e4b5f177d71bb61cac2fcc6fe8f0683a7460b22e",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/lower_mac/tetra_conv_enc.h",
+      "destination": "vendor/tetra/decoder/lower_mac/tetra_conv_enc.h",
+      "sourceSha256": "f69264069e23b8142ac12f5892839ab5279400e6c8ac08279dce7e1f52c7a78e",
+      "importedSha256": "f69264069e23b8142ac12f5892839ab5279400e6c8ac08279dce7e1f52c7a78e",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/lower_mac/osmo_conv.h",
+      "destination": "vendor/tetra/decoder/lower_mac/osmo_conv.h",
+      "sourceSha256": "8e464f3a3bd561d71aee761e7224f0353890ffe103fba443b3b15cef3c003be4",
+      "importedSha256": "8e464f3a3bd561d71aee761e7224f0353890ffe103fba443b3b15cef3c003be4",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/lower_mac/tetra_scramb.h",
+      "destination": "vendor/tetra/decoder/lower_mac/tetra_scramb.h",
+      "sourceSha256": "5e2ecf02a7f15229121cb47fb1c4ff687231921d93a04ea154bdf8ce031fdd7e",
+      "importedSha256": "5e2ecf02a7f15229121cb47fb1c4ff687231921d93a04ea154bdf8ce031fdd7e",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/lower_mac/tch_reordering.c",
+      "destination": "vendor/tetra/decoder/lower_mac/tch_reordering.c",
+      "sourceSha256": "670ec5ad640eab7cb63b593b702fdbef9b6bb8ea6d654498e62a7a094e35d9c5",
+      "importedSha256": "670ec5ad640eab7cb63b593b702fdbef9b6bb8ea6d654498e62a7a094e35d9c5",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/lower_mac/tetra_interleave.c",
+      "destination": "vendor/tetra/decoder/lower_mac/tetra_interleave.c",
+      "sourceSha256": "09f21e6b6e3c4a558a0e84b915c3516d946c00c235abc94a6aacffc016fdb48a",
+      "importedSha256": "09f21e6b6e3c4a558a0e84b915c3516d946c00c235abc94a6aacffc016fdb48a",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/lower_mac/tetra_rm3014.h",
+      "destination": "vendor/tetra/decoder/lower_mac/tetra_rm3014.h",
+      "sourceSha256": "367f76f6a8f45a1a3555857111f54056a5f7da890c2d53c777b6a67ba8a8b760",
+      "importedSha256": "367f76f6a8f45a1a3555857111f54056a5f7da890c2d53c777b6a67ba8a8b760",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/lower_mac/tetra_lower_mac.c",
+      "destination": "vendor/tetra/decoder/lower_mac/tetra_lower_mac.c",
+      "sourceSha256": "de237383da80f6215d64b4aeb2390b1be244e4dbc8fb2ac2a222348df73f499d",
+      "importedSha256": "ddc5277bf86f0c9af93e4b1754ea4eda520d413d9470b12d3c89008637e1ff46",
+      "modified": true
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/lower_mac/viterbi.c",
+      "destination": "vendor/tetra/decoder/lower_mac/viterbi.c",
+      "sourceSha256": "d98295d65e9219c11fc08c56302d8cf0fee2890827273f594d3267ca925c440a",
+      "importedSha256": "d98295d65e9219c11fc08c56302d8cf0fee2890827273f594d3267ca925c440a",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/lower_mac/viterbi_tch.c",
+      "destination": "vendor/tetra/decoder/lower_mac/viterbi_tch.c",
+      "sourceSha256": "f674e17b05300d913f9eea07e49264b55a8811b63e25969b7766972432e5f618",
+      "importedSha256": "f674e17b05300d913f9eea07e49264b55a8811b63e25969b7766972432e5f618",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/lower_mac/crc_simple.h",
+      "destination": "vendor/tetra/decoder/lower_mac/crc_simple.h",
+      "sourceSha256": "b2bd6123598de02ff9a7bcb67db307963634a3de4761bbd1e75a292de0dbb23a",
+      "importedSha256": "b2bd6123598de02ff9a7bcb67db307963634a3de4761bbd1e75a292de0dbb23a",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/lower_mac/viterbi_cch.c",
+      "destination": "vendor/tetra/decoder/lower_mac/viterbi_cch.c",
+      "sourceSha256": "f1e79c434eba1a544ca43e35c06f4b48bdd8bc86355875a8479a069a1359facc",
+      "importedSha256": "f1e79c434eba1a544ca43e35c06f4b48bdd8bc86355875a8479a069a1359facc",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/lower_mac/tetra_scramb.c",
+      "destination": "vendor/tetra/decoder/lower_mac/tetra_scramb.c",
+      "sourceSha256": "c7690467059d87d0a001fbb2650cc57628b80097cf2a2751265263628b9904d7",
+      "importedSha256": "c7690467059d87d0a001fbb2650cc57628b80097cf2a2751265263628b9904d7",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/lower_mac/osmo_conv.c",
+      "destination": "vendor/tetra/decoder/lower_mac/osmo_conv.c",
+      "sourceSha256": "35616cf81f7e7f76c2f1eb2b80eb52408bb4dac39a11c310bed1d023719a8242",
+      "importedSha256": "35616cf81f7e7f76c2f1eb2b80eb52408bb4dac39a11c310bed1d023719a8242",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/lower_mac/tetra_conv_enc.c",
+      "destination": "vendor/tetra/decoder/lower_mac/tetra_conv_enc.c",
+      "sourceSha256": "1b2154c8c6dcd04b790a71f74ffa3f633abe65956487ed12a3449373b49c356b",
+      "importedSha256": "1b2154c8c6dcd04b790a71f74ffa3f633abe65956487ed12a3449373b49c356b",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/lower_mac/tetra_rm3014.c",
+      "destination": "vendor/tetra/decoder/lower_mac/tetra_rm3014.c",
+      "sourceSha256": "b20e75ed342bf59e8f327bbe377c0e2db5b1ee80abe8c0d9041585bc9a42075d",
+      "importedSha256": "b20e75ed342bf59e8f327bbe377c0e2db5b1ee80abe8c0d9041585bc9a42075d",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/lower_mac/tetra_interleave.h",
+      "destination": "vendor/tetra/decoder/lower_mac/tetra_interleave.h",
+      "sourceSha256": "d611b22d936bb15892503c87aba2551658b6cacdcbd0617d5d21e046ba2bd6c2",
+      "importedSha256": "d611b22d936bb15892503c87aba2551658b6cacdcbd0617d5d21e046ba2bd6c2",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/lower_mac/viterbi.h",
+      "destination": "vendor/tetra/decoder/lower_mac/viterbi.h",
+      "sourceSha256": "fdeca0d4c57d7677e865ebb69b503d7f64c812f26582afaccd532a13630680da",
+      "importedSha256": "fdeca0d4c57d7677e865ebb69b503d7f64c812f26582afaccd532a13630680da",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/phy/tetra_burst_sync.c",
+      "destination": "vendor/tetra/decoder/phy/tetra_burst_sync.c",
+      "sourceSha256": "42bd7f956d625dbfd3245e684e416172200a496341fe2ac901862cd07e2d08b6",
+      "importedSha256": "42bd7f956d625dbfd3245e684e416172200a496341fe2ac901862cd07e2d08b6",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/phy/tetra_burst.h",
+      "destination": "vendor/tetra/decoder/phy/tetra_burst.h",
+      "sourceSha256": "e5110ee3e753693cd4232e7881ad4a067b30d5cc2aa1ec5e95c0e617bd0c09be",
+      "importedSha256": "e5110ee3e753693cd4232e7881ad4a067b30d5cc2aa1ec5e95c0e617bd0c09be",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/phy/tetra_burst.c",
+      "destination": "vendor/tetra/decoder/phy/tetra_burst.c",
+      "sourceSha256": "ea348ac184c66166c3a60591fec9611ea1aa6d85c95e9b9fee6e1df62419ee3e",
+      "importedSha256": "ea348ac184c66166c3a60591fec9611ea1aa6d85c95e9b9fee6e1df62419ee3e",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/phy/tetra_burst_sync.h",
+      "destination": "vendor/tetra/decoder/phy/tetra_burst_sync.h",
+      "sourceSha256": "3dd22759d2125a2c264bfaae9ea0ea0456788225de6dc886712d467c0e6af56e",
+      "importedSha256": "3dd22759d2125a2c264bfaae9ea0ea0456788225de6dc886712d467c0e6af56e",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/tetra_sigproc.h",
+      "destination": "vendor/tetra/tetra_sigproc.h",
+      "sourceSha256": "c8498f0bb141b8a49c3a03379cfbbc8f92caea1a2420c8f5bcf50e4a0794616f",
+      "importedSha256": "c8498f0bb141b8a49c3a03379cfbbc8f92caea1a2420c8f5bcf50e4a0794616f",
+      "modified": false
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/tx_analysis_math.h",
+      "destination": "vendor/tetra/tx_analysis_math.h",
+      "sourceSha256": "152ecd413de3413641faaa2e02b653d8284b5caaa5a4a9b5c881d3fff00d2854",
+      "importedSha256": "152ecd413de3413641faaa2e02b653d8284b5caaa5a4a9b5c881d3fff00d2854",
+      "modified": false
+    },
+    {
+      "source": "upstream/NOTICE.md",
+      "destination": "licenses/UPSTREAM-NOTICE.md",
+      "sourceSha256": "0b317c7cdcf951e48f15d021772bac14505ff71d5d50e56fa6875b9a4761a460",
+      "importedSha256": "0b317c7cdcf951e48f15d021772bac14505ff71d5d50e56fa6875b9a4761a460",
+      "modified": false
+    },
+    {
+      "source": "../NexusMobile/ios/Sources/NexusUSBNetwork/Wire.swift",
+      "destination": "ios/Sources/NexusUSBNetwork/Wire.swift",
+      "sourceSha256": "23fc854faf3ef4431b9a1c8c1b6fddace4939582ec8e2e1296872a810c507d28",
+      "importedSha256": "23fc854faf3ef4431b9a1c8c1b6fddace4939582ec8e2e1296872a810c507d28",
+      "modified": false
+    },
+    {
+      "source": "../NexusMobile/ios/Sources/NexusUSBNetwork/Admission.swift",
+      "destination": "ios/Sources/NexusUSBNetwork/Admission.swift",
+      "sourceSha256": "c7bb127766e2d3fbb6b18bbb3a2edd9d5852f7f9f62c77073725c96d8a32f136",
+      "importedSha256": "c7bb127766e2d3fbb6b18bbb3a2edd9d5852f7f9f62c77073725c96d8a32f136",
+      "modified": false
+    },
+    {
+      "source": "../NexusMobile/ios/Sources/NexusUSBNetwork/NetworkDiagnostics.swift",
+      "destination": "ios/Sources/NexusUSBNetwork/NetworkDiagnostics.swift",
+      "sourceSha256": "a01223d9eafac43318115140618afaab4a0feec9065f41845421b381bb7df39b",
+      "importedSha256": "a01223d9eafac43318115140618afaab4a0feec9065f41845421b381bb7df39b",
+      "modified": false
+    },
+    {
+      "source": "../NexusMobile/ios/Sources/NexusUSBNetwork/StatusHeartbeat.swift",
+      "destination": "ios/Sources/NexusUSBNetwork/StatusHeartbeat.swift",
+      "sourceSha256": "b8546330f5293ebab95676e6fe125e00db97c1ab05e59b69ff0cdafec188fbaf",
+      "importedSha256": "b8546330f5293ebab95676e6fe125e00db97c1ab05e59b69ff0cdafec188fbaf",
+      "modified": false
+    },
+    {
+      "source": "../NexusMobile/ios/Sources/NexusUSBNetwork/USBNetworkSession.swift",
+      "destination": "ios/Sources/NexusUSBNetwork/USBNetworkSession.swift",
+      "sourceSha256": "f76a7e96bcbcc9749fbd1ae69bd42c602eb6e07a6003909fee32ab6bcc7ac20d",
+      "importedSha256": "c1e1ffed2c4a2b56b25965ea0dfc702ff99b9fdd6c1d7f18ce2990f51b77d7fc",
+      "modified": true
+    },
+    {
+      "source": "../NexusMobile/android/app/src/main/java/org/nexusmobile/Sx1255.java",
+      "destination": "android/app/src/main/java/org/nexusanalyzer/Sx1255.java",
+      "sourceSha256": "15c4e506f824408953ef3cfeacc40a9eb1bce00d4a14194c96c4e14ae7f5924e",
+      "importedSha256": "449321a751e7d2c0e8d2e36a7c3455cfeb548c77b80f2b6af8abec83fc797560",
+      "modified": true
+    },
+    {
+      "source": "upstream/decoder_modules/ch_tetra_demodulator/src/etsi_vem.h",
+      "destination": "vendor/tetra/etsi_vem.h",
+      "sourceSha256": "970ea22f811c7afc12ea96ceec2e73ccfce0bcf1547fe3c254584f592577b228",
+      "importedSha256": "970ea22f811c7afc12ea96ceec2e73ccfce0bcf1547fe3c254584f592577b228",
+      "modified": false
+    },
+    {
+      "source": "upstream/e2e/gen/tetra_synth.cpp",
+      "destination": "tests/fixture_generator.cpp",
+      "sourceSha256": "ad5877b4cbdb2aff200722b06b288cc2a800bfda5bb98c87effe064d77d23783",
+      "importedSha256": "7f208b5e43f4eedd6d31f2c205bb98363ed2404d170cd0057257c770427ee541",
+      "modified": true
+    },
+    {
+      "source": "upstream/e2e/recordings/tetra_synthetic.wav",
+      "destination": "tests/fixtures/tetra_synthetic.wav",
+      "sourceSha256": "c8a15b4e4231b05fa28e2c480a36ecae116c71b4240766cd5ad8cad96b1f0ed7",
+      "importedSha256": "c8a15b4e4231b05fa28e2c480a36ecae116c71b4240766cd5ad8cad96b1f0ed7",
+      "modified": false
+    },
+    {
+      "source": "upstream/e2e/recordings/README.md",
+      "destination": "tests/fixtures/UPSTREAM-README.md",
+      "sourceSha256": "9f424ea00643ee4a93de44e7776202cdce29e784892b0ac2436f7ba0263f8dd1",
+      "importedSha256": "9f424ea00643ee4a93de44e7776202cdce29e784892b0ac2436f7ba0263f8dd1",
+      "modified": false
+    },
+    {
+      "source": "../NexusMobile/ios/Tests/NexusUSBNetworkTests/WireTests.swift",
+      "destination": "ios/Tests/NexusUSBNetworkTests/WireTests.swift",
+      "sourceSha256": "6122411f42c6e069e7abfb965b486638e1f78e1ac70d440e0853bcdeea871f91",
+      "importedSha256": "6122411f42c6e069e7abfb965b486638e1f78e1ac70d440e0853bcdeea871f91",
+      "modified": false
+    },
+    {
+      "source": "../NexusMobile/ios/Tests/NexusUSBNetworkTests/StatusHeartbeatTests.swift",
+      "destination": "ios/Tests/NexusUSBNetworkTests/StatusHeartbeatTests.swift",
+      "sourceSha256": "2ddbd3e224bdedbc30f34da5b81ae645e88f4dbaa3fb24b2972ba5e79d7491e7",
+      "importedSha256": "2ddbd3e224bdedbc30f34da5b81ae645e88f4dbaa3fb24b2972ba5e79d7491e7",
+      "modified": false
+    },
+    {
+      "source": "../NexusMobile/android/gradlew",
+      "destination": "android/gradlew",
+      "sourceSha256": "734b3879d3501dce471cf0522d3bcbafe76873d9fc5129345b67fb43bd15e933",
+      "importedSha256": "734b3879d3501dce471cf0522d3bcbafe76873d9fc5129345b67fb43bd15e933",
+      "modified": false
+    },
+    {
+      "source": "../NexusMobile/android/gradle/wrapper/gradle-wrapper.jar",
+      "destination": "android/gradle/wrapper/gradle-wrapper.jar",
+      "sourceSha256": "81a82aaea5abcc8ff68b3dfcb58b3c3c429378efd98e7433460610fecd7ae45f",
+      "importedSha256": "81a82aaea5abcc8ff68b3dfcb58b3c3c429378efd98e7433460610fecd7ae45f",
+      "modified": false
+    },
+    {
+      "source": "../NexusMobile/android/gradle/wrapper/gradle-wrapper.properties",
+      "destination": "android/gradle/wrapper/gradle-wrapper.properties",
+      "sourceSha256": "1b9cd6961ee86eea17b2f912bddb22030492db23fc6dff07da6c30eccaaab0c4",
+      "importedSha256": "1b9cd6961ee86eea17b2f912bddb22030492db23fc6dff07da6c30eccaaab0c4",
+      "modified": false
+    }
+  ],
+  "modifications": [
+    "vendor/sdrpp/dsp/stream.h: stream buffers 1000000 ->8192; entry points limit input to4096 samples.",
+    "vendor/tetra/dsp/complex_fd.cpp: initialize/reset interpolation history; removes nondeterministic startup state.",
+    "vendor/tetra/dsp/dqpsk_sym_extr.h: initialize measurement history.",
+    "vendor/tetra/decoder/tetra_common.h: add per-session speech concealment storage and audio permission callback.",
+    "vendor/tetra/decoder/lower_mac/tetra_lower_mac.c: add decoder-session reset, guard voice selection by clear-traffic callback, make concealment buffer per-session; analyzer-only exclusion retained as optional macro but NOT enabled in mobile builds.",
+    "android Sx1255.java: namespace changed; removed TX enable APIs; retained RX setup/readback.",
+    "ios USBNetworkSession.swift: namespace/messages changed, removed transmit APIs.",
+    "No upstream/reference checkout was modified.",
+    "PI4DQPSK_COSTAS stores a bounded256-symbol observation before pi/4 symbol derotation for the eight-state constellation view; demodulated symbols and decision-directed metrics remain on the original four-state decision path."
+  ],
+  "references": {
+    "../NexusMobile": "e498ce12144090da77fded26ef305c00457d4dcc",
+    "../NexusSDR": "ddf8af8b87800b51a92f60c35ebf743131115552"
+  },
+  "etsi": {
+    "url": "https://www.etsi.org/deliver/etsi_en/300300_300399/30039502/01.03.01_60/en_30039502v010301p0.zip",
+    "sha256": "1fe18c4773c8ccb52ef23ca5b4a0b0841b38d54ddd5d9c7d86eb8b060f132f39",
+    "md5Upstream": "a8115fe68ef8f8cc466f4192572a1e3e",
+    "destination": "vendor/etsi",
+    "patches": "vendor/etsi-patches/series",
+    "modifications": "Extracted lowercase paths; applied the five upstream patches in series order; original ETSI terms and notices retained."
+  },
+  "fixtures": {
+    "tetra_synthetic.wav": "Unmodified upstream synthetic signaling-only recording.",
+    "tetra_voice_synthetic.wav": "Generated with tests/fixture_generator.cpp from ETSI-encoded synthetic1kHz PCM; no real network content.",
+    "tetra_encrypted_flag_synthetic.wav": "Synthetic encryption-indication negative test; no encryption or decryption implementation."
+  },
+  "uiReference": {
+    "repository": "https://github.com/invictus737/nexus-bs",
+    "localRevision": "fdc2c36f11597637340c43d76c485423a3f904e9",
+    "file": "dashboard/assets/styles.css",
+    "paletteSectionLine": 2230,
+    "usage": "Color palette reference only. No PolyForm CSS or logo imported. Original mobile layout."
+  }
+}

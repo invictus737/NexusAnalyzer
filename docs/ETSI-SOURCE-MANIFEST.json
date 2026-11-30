@@ -1,0 +1,234 @@
+[
+  {
+    "path": "vendor/etsi/amr-code/arrays.h",
+    "sha256": "9a067e4a67f6e979361b5c716d3758f7704773c97055bc2138dcf5051fcd166a"
+  },
+  {
+    "path": "vendor/etsi/amr-code/arrays.tab",
+    "sha256": "7c95e39abd5805a2b56c53be3c14a935292288545e9ad001699a300eee450f58"
+  },
+  {
+    "path": "vendor/etsi/amr-code/arrays_amr475.tab",
+    "sha256": "a763800d980580e6b03ab53b5a1fa93d9ee1cca6dc4142aa2e063741e49b2d4a"
+  },
+  {
+    "path": "vendor/etsi/amr-code/arrays_tetra.tab",
+    "sha256": "add613963b3d9b50e0a679641187ab4f06bbd3d9d9ddc2eb333936c7a22bf5cc"
+  },
+  {
+    "path": "vendor/etsi/amr-code/ccod_tet.c",
+    "sha256": "f69189ce3da61c4c04de9d18c24e2f00ad97287d6bb86047997508f264f1d3c8"
+  },
+  {
+    "path": "vendor/etsi/amr-code/ccoder.c",
+    "sha256": "3e68f044d4e59fd3dce292718d6b9e2449e06302c129a3064528bd7ceaa2c58b"
+  },
+  {
+    "path": "vendor/etsi/amr-code/cdec_tet.c",
+    "sha256": "5549ce80594cdbeee8cfe73caad6638d2c996bc19ad56f943bc92c20664c94ca"
+  },
+  {
+    "path": "vendor/etsi/amr-code/cdecoder.c",
+    "sha256": "81b3d56fc826c41e2db3c128924dbe934e2761b79c540b35d171e6e83805d01e"
+  },
+  {
+    "path": "vendor/etsi/amr-code/channel.h",
+    "sha256": "db1564ed157ded0b4f12e4a715029b3472ec96b2b58a230bd586c27d25cf34ba"
+  },
+  {
+    "path": "vendor/etsi/amr-code/const.tab",
+    "sha256": "33cedadc0e861c423285bc51cd0dd6243b474ea5c07fe080e129b1b82f49a260"
+  },
+  {
+    "path": "vendor/etsi/amr-code/const_amr475.tab",
+    "sha256": "02fa78554c339cb692da27a80c3572df517913c44e1105eb0df2eb2544f6fa20"
+  },
+  {
+    "path": "vendor/etsi/amr-code/const_tetra.tab",
+    "sha256": "6d46ce3d1f25c748c649539feef57dfa4247db65b3ac0d249f9b1f5bf599c973"
+  },
+  {
+    "path": "vendor/etsi/amr-code/globals.c",
+    "sha256": "62c371dcddd06188d2a34e3f80bf5b6dd604c9da10d7e3e9d04eaaaac2b21287"
+  },
+  {
+    "path": "vendor/etsi/amr-code/globals.h",
+    "sha256": "5f0c85103eeacf124b556ad136f991414e1c6c6dc01d76c0422373b4e164970c"
+  },
+  {
+    "path": "vendor/etsi/amr-code/init_params.c",
+    "sha256": "e9ae76b32f7d76fa6c292e8b2a0110d55a423399dfd80018cbb9fcaf1576c8f7"
+  },
+  {
+    "path": "vendor/etsi/amr-code/makefile",
+    "sha256": "6adbdf79f74790c60f5317f0678391130eb538ed012247005d604accf29109d9"
+  },
+  {
+    "path": "vendor/etsi/amr-code/source.h",
+    "sha256": "17d08de603cf96522ed018f8a0be33435b515eb495f673c13754d9d27f9eb3ae"
+  },
+  {
+    "path": "vendor/etsi/amr-code/source.h.orig",
+    "sha256": "175e6e25074c87dedf8894eeca164500b5544858529ec7629fef91e631f51237"
+  },
+  {
+    "path": "vendor/etsi/amr-code/sub_cc.c",
+    "sha256": "4d76e3644442a27e75a8b9cc4c66f2fae650430472ad05ee11d2e7f40c9d648a"
+  },
+  {
+    "path": "vendor/etsi/amr-code/sub_cd.c",
+    "sha256": "de4376fbed266c3f0be6f15a0207e99fb5132145e3d60d6cf08a3e1fa2060d92"
+  },
+  {
+    "path": "vendor/etsi/amr-code/tetra_op.c",
+    "sha256": "80c74d5fb70bb30946d1dc4944ea6a13c7bc4ece9bbc603136a61ce595f59b72"
+  },
+  {
+    "path": "vendor/etsi/c-code/arrays.tab",
+    "sha256": "c335c54e2bf22a448ed7270ab7229f2767726e797654021df9e4cab4929a047b"
+  },
+  {
+    "path": "vendor/etsi/c-code/ccod_tet.c",
+    "sha256": "656ded713a9a83f884194a8063c0bb9f11754b34419b0bae3305400883bd6b89"
+  },
+  {
+    "path": "vendor/etsi/c-code/ccoder.c",
+    "sha256": "9dbee02a60dc5540cf40999913caf2e78837cebdd8ecddaa0870bfe1eb0b4b0c"
+  },
+  {
+    "path": "vendor/etsi/c-code/cdec_tet.c",
+    "sha256": "968131b36f7caf73f26fcc17600e6a0caaed1b224987f27dc048659558ebdef7"
+  },
+  {
+    "path": "vendor/etsi/c-code/cdecoder.c",
+    "sha256": "5e91e128cd07efc7a815cdf3840af16a0d23c69f153d2642235a70cb622800b8"
+  },
+  {
+    "path": "vendor/etsi/c-code/channel.h",
+    "sha256": "d2481b1b55af660da54c9b6f0ad517d616b19efd49a65e386d9d2f0300d45ff0"
+  },
+  {
+    "path": "vendor/etsi/c-code/clsp_334.tab",
+    "sha256": "4be7c08d4c10a2bba22111f5dc40f3449e04d200258b37955a29ab005d0f726b"
+  },
+  {
+    "path": "vendor/etsi/c-code/const.tab",
+    "sha256": "ae5d78bb9c94d500b88a7a667b257b2158c5ca405bd2250df131ecfe47177c23"
+  },
+  {
+    "path": "vendor/etsi/c-code/ener_qua.tab",
+    "sha256": "b355633654554930cb690375b898e19e8198dddb1563cdbde3ad46be638a9a8a"
+  },
+  {
+    "path": "vendor/etsi/c-code/fbas_tet.c",
+    "sha256": "4a637b4f86b357b358799ff2fb7db8dd74c5f537c57f79d4978236d0900482f3"
+  },
+  {
+    "path": "vendor/etsi/c-code/fexp_tet.c",
+    "sha256": "72a5f0fcad229f57b04831b2598d153fe84d5839b7005b044c480fed7b513cc6"
+  },
+  {
+    "path": "vendor/etsi/c-code/fmat_tet.c",
+    "sha256": "d60f1c321e5d9ae99f322f54399c04d7b549f9d4202943acf9e5767f766456b4"
+  },
+  {
+    "path": "vendor/etsi/c-code/grid.tab",
+    "sha256": "67677336b02c4f7cd81c994988cb3c2964b432148b807e2f5cf0712ee86f7831"
+  },
+  {
+    "path": "vendor/etsi/c-code/inv_sqrt.tab",
+    "sha256": "ccd0389e96bf275234ed2ed4df20447d4202f3e4bde830c9a8d824a00aab6ef6"
+  },
+  {
+    "path": "vendor/etsi/c-code/lag_wind.tab",
+    "sha256": "bd6d4fb152f97a31b0f3a0db0c4adbb088b7064c6ecb9c123fde25e71fa0d1b2"
+  },
+  {
+    "path": "vendor/etsi/c-code/log2.tab",
+    "sha256": "bc122f6e0509b74449fb19727afcfaf323581c02659ce99f71f963833934a62f"
+  },
+  {
+    "path": "vendor/etsi/c-code/makefile",
+    "sha256": "dd702f36ba6cc300738457db7d2ee88e9cbdacdd22554d0339b7c16c3ca12492"
+  },
+  {
+    "path": "vendor/etsi/c-code/pow2.tab",
+    "sha256": "498efee8bec7cb6c42487e2e3cf6abc3eb267541dcdf994e810723b0b2bbea34"
+  },
+  {
+    "path": "vendor/etsi/c-code/scod_tet.c",
+    "sha256": "f853962fdb573ba0a058df1777023b2298ac09d01b1a50150f2587229ec75726"
+  },
+  {
+    "path": "vendor/etsi/c-code/scoder.c",
+    "sha256": "23c3584381cff390cb178aca92e3a865657347ecbcb1baf3fdeb13ab4408d89a"
+  },
+  {
+    "path": "vendor/etsi/c-code/sdec_tet.c",
+    "sha256": "cd7b344e97209eb1ce3b82820690b886579b32b6626e994b18851bc7d7d321be"
+  },
+  {
+    "path": "vendor/etsi/c-code/sdecoder.c",
+    "sha256": "1bdfbb62ff30041ad9d05241c8c4898f017f54e687de21e5b543200578d072f3"
+  },
+  {
+    "path": "vendor/etsi/c-code/source.h",
+    "sha256": "17d08de603cf96522ed018f8a0be33435b515eb495f673c13754d9d27f9eb3ae"
+  },
+  {
+    "path": "vendor/etsi/c-code/source.h.orig",
+    "sha256": "175e6e25074c87dedf8894eeca164500b5544858529ec7629fef91e631f51237"
+  },
+  {
+    "path": "vendor/etsi/c-code/sub_cc.c",
+    "sha256": "0b8fcd9a8755fdc8f88a8a4acb248b9f6e0f21c77d534e779b6bed4d92032b0f"
+  },
+  {
+    "path": "vendor/etsi/c-code/sub_cd.c",
+    "sha256": "e03b590e52ba6ae978e2fd4681433b8e5a3311ba6c00f2428b3f7edd6715e8a3"
+  },
+  {
+    "path": "vendor/etsi/c-code/sub_dsp.c",
+    "sha256": "ed8a5a28cf33bc5ec0798d34a4333d36812c9e6aecf03e4be080edcfefea2444"
+  },
+  {
+    "path": "vendor/etsi/c-code/sub_sc_d.c",
+    "sha256": "2d5a15ebbdd70802bfa085908cfd982a83998a29ad824d30d4543aad8a8d4cbf"
+  },
+  {
+    "path": "vendor/etsi/c-code/tetra_op.c",
+    "sha256": "b54ee0a3edaac261557122e1211b451492f626c58e5330c056e1c9193f4cdd22"
+  },
+  {
+    "path": "vendor/etsi/c-code/window.tab",
+    "sha256": "f7be8db06f06a56ec78aae97d8fa663981540d93e93b7e8135388b097cf8f36f"
+  },
+  {
+    "path": "vendor/etsi/c-word/c_word.win",
+    "sha256": "2dae84bbd3d2fb363c4fe858f1537ad36051cddf3cb4a7472a935f50b33fb45c"
+  },
+  {
+    "path": "vendor/etsi/c-word/c_word_a.doc",
+    "sha256": "80f669befec8e377e5e13ea9b97ba0bb2dfce348f5d3048ae27157de223422c5"
+  },
+  {
+    "path": "vendor/etsi/c-word/c_word_b.doc",
+    "sha256": "9c6426b9781db209ac1694556223a5ab1d6ea2241a9a22f27101cb180cecbb98"
+  },
+  {
+    "path": "vendor/etsi/c-word/c_word_c.doc",
+    "sha256": "edeea0cb6cb36000dfd6148c69fc2bf5513b71ea194ccf60687f04e8799c0c12"
+  },
+  {
+    "path": "vendor/etsi/c-word/c_word_d.doc",
+    "sha256": "932baf148d47a7a6e91625f0f9b224c7057e4a16ed54d3bf11e6bcdeeca30335"
+  },
+  {
+    "path": "vendor/etsi/c-word/c_word_e.doc",
+    "sha256": "9e8dddfee3faabc933b0816a4a9d51e2ba92c5dd4cff967001a7a08aed9a0251"
+  },
+  {
+    "path": "vendor/etsi/c-word/c_word_f.doc",
+    "sha256": "586f8b34d87b6d844e0c0242d20e408752a3a6de301f508d6a4cfddb92125450"
+  }
+]
