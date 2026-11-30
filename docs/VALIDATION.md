@@ -1,9 +1,10 @@
 # Validation status
 
-This is v0.1.0 experimental mobile software, not full desktop feature parity. No physical phone installation, NexusSDR USB connection or real RF test is claimed.
+This is v0.1.1 experimental mobile software, not full desktop feature parity. Android installation and launch were checked on Samsung XCover5 (SM-G525F), Android14. The first physical Start RX attempt on v0.1.0 produced STATUS fault; the v0.1.1 startup-order correction remains pending a new physical RX test. No successful RF reception or phone-specific background continuity is claimed.
 
 | Check | Recorded result |
 |---|---|
+| Android installation/launch | v0.1.1 build2 installed and opened on SM-G525F/Android14; RX not started during ADB deployment |
 | Android build and lint | API23 minimum; ARMv7/ARM64 debug APK; zero lint errors, three warnings |
 | APK audit | Signature verified; ELF load segments aligned to16KB; packaged UI matches source |
 | iPhone package | ARM64 iOS executable, minimum16.0; unsigned, no embedded personal profile or Team ID |

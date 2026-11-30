@@ -1407,7 +1407,8 @@
     "android Sx1255.java: namespace changed; removed TX enable APIs; retained RX setup/readback.",
     "ios USBNetworkSession.swift: namespace/messages changed, removed transmit APIs.",
     "No upstream/reference checkout was modified.",
-    "PI4DQPSK_COSTAS stores a bounded256-symbol observation before pi/4 symbol derotation for the eight-state constellation view; demodulated symbols and decision-directed metrics remain on the original four-state decision path."
+    "PI4DQPSK_COSTAS stores a bounded256-symbol observation before pi/4 symbol derotation for the eight-state constellation view; demodulated symbols and decision-directed metrics remain on the original four-state decision path.",
+    "v0.1.1: Android SX1255 setup moved after CONFIG; duplicate post-RF iPhone CONFIG removed; firmware STATUS diagnostics expanded. No firmware source imported or modified."
   ],
   "references": {
     "../NexusMobile": "e498ce12144090da77fded26ef305c00457d4dcc",

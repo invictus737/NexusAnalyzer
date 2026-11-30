@@ -63,7 +63,7 @@ final class Receiver {
     var locked=false
     for _ in 0..<50 {if try read(0x11)&2 != 0{locked=true;break};Thread.sleep(forTimeInterval:0.002)}
     guard locked else{throw AnalyzerError(message:"RX PLL did not lock")}
-    _=try command(2,payload:cf)
+    // CONFIG above resets SX1255. Do not issue another CONFIG after RF setup.
     try check(generation)
     let configured=try command(1,bytes:64)
     guard let created=na_create(Int32(rate),center,channel,Int32(fft),Int32(fps),(config["dc"] as? Bool ?? true) ? 1:0,(config["invert"] as? Bool ?? false) ? 1:0) else{throw AnalyzerError(message:"The TETRA core could not start")}
@@ -110,7 +110,7 @@ final class Receiver {
  }
  private func checkStatus(_ generation:UInt64){
   do{try check(generation);lock.lock();let age=DispatchTime.now().uptimeNanoseconds-lastIQ;lock.unlock();guard age<1_500_000_000 else{throw AnalyzerError(message:"IQ stream lost")}
-   let state=try command(5,bytes:64);guard state.u32(0)==0x5453324e,state.u32(8)==2,state.u32(12)==0 else{throw AnalyzerError(message:"NexusSDR STATUS fault")}
+   let state=try command(5,bytes:64);guard state.u32(0)==0x5453324e,state.u32(8)==2,state.u32(12)==0 else{throw AnalyzerError(message:"NexusSDR STATUS fault [state=\(state.u32(8)), error=\(state.u32(12)), rate=\(state.u32(20)), epoch=\(state.u32(16))]")}
   }catch{fail(error.localizedDescription,generation:generation)}
  }
  private func fail(_ text:String,generation:UInt64){lock.lock();guard generation==token && !cancelled else{lock.unlock();return};cancelled=true;lock.unlock();status(text);owner.async{[self] in cleanup()}}

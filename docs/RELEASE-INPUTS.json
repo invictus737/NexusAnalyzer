@@ -1,21 +1,13 @@
 {
-  "version": "v0.1.0-test.1",
+  "version": "v0.1.1-test.1",
   "applicationInputsCopiedUnchanged": [
     {
       "path": "CMakeLists.txt",
       "sha256": "ffd3f250229362b3ca24967725a86630d9ed5463e8e6e35fd32ce067137c8012"
     },
     {
-      "path": "android/app/build.gradle",
-      "sha256": "11569e0c19d9a6fe65d2a6b181891ba1d1cf74b37cab3c0c7e3f86e965685df0"
-    },
-    {
       "path": "android/app/src/main/AndroidManifest.xml",
       "sha256": "2a49ca27b2de1a26cafbbb61304c63218f70c02702d548eb337c3dfa061d08d5"
-    },
-    {
-      "path": "android/app/src/main/java/org/nexusanalyzer/AnalyzerService.java",
-      "sha256": "ccd14dce9983df86dfb763cb308fcc382db4c2e3acdbf108d2ab0e262758d0fd"
     },
     {
       "path": "android/app/src/main/java/org/nexusanalyzer/MainActivity.java",
@@ -70,14 +62,6 @@
       "sha256": "8408d82f78f62db5be078f63af6118e17c275521833281081334c62a003130c9"
     },
     {
-      "path": "ios/App/Receiver.swift",
-      "sha256": "c7dc5be9dbb2a826398ad6d39c7435431468ea8a2cde376908ce894d059a08b6"
-    },
-    {
-      "path": "ios/NexusAnalyzer.xcodeproj/project.pbxproj",
-      "sha256": "9e2e2b907a42654845f47f6f70d7d550df87608a7b0921262515122bc90967d2"
-    },
-    {
       "path": "ios/NexusAnalyzer.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
       "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
     },
@@ -112,10 +96,6 @@
     {
       "path": "ios/Tests/NexusUSBNetworkTests/WireTests.swift",
       "sha256": "6122411f42c6e069e7abfb965b486638e1f78e1ac70d440e0853bcdeea871f91"
-    },
-    {
-      "path": "ios/project.yml",
-      "sha256": "1fa1823a0e1e6432c38129d83bb8f6b47aac41d06060d78e6d0770728d89730e"
     },
     {
       "path": "native/analyzer.cpp",
@@ -156,10 +136,6 @@
     {
       "path": "scripts/build_android.py",
       "sha256": "547f8505f83a2634269eaf1361d9e3ad90222278bb695bbf8963ba3d7fe8b37f"
-    },
-    {
-      "path": "scripts/build_iphone.py",
-      "sha256": "4710f3620a58d53f967e90f9a275969b25946b0c90297bf17aac239ea10097de"
     },
     {
       "path": "scripts/export_ui_previews.py",
@@ -352,10 +328,6 @@
     {
       "path": "ui/i18n.js",
       "sha256": "8ad2ca52e427006535cc01ee23cb95790bdf1cecf86e8f78b15b11f23991182e"
-    },
-    {
-      "path": "ui/index.html",
-      "sha256": "8e3051ea3bdff289feb088ebeda3ab5524634afc01da2880d5d201a502796cce"
     },
     {
       "path": "ui/src/app.js",
@@ -1135,5 +1107,14 @@
     }
   ],
   "firmwareIncluded": false,
-  "clientTransportIncluded": true
+  "clientTransportIncluded": true,
+  "releaseModifications": [
+    "android/app/src/main/java/org/nexusanalyzer/AnalyzerService.java",
+    "android/app/build.gradle",
+    "ios/App/Receiver.swift",
+    "scripts/build_iphone.py",
+    "ios/project.yml",
+    "ios/NexusAnalyzer.xcodeproj/project.pbxproj",
+    "ui/index.html"
+  ]
 }

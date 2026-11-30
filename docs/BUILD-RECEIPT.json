@@ -1,6 +1,6 @@
 {
-  "version": "v0.1.0-test.1",
-  "createdUTC": "2026-11-30T14:17:45.136677+00:00",
+  "version": "v0.1.1-test.1",
+  "createdUTC": "2026-11-30T14:33:17.881619+00:00",
   "artifacts": {
     "android": {
       "arm64-v8a": {
@@ -19,8 +19,8 @@
       },
       "signatureVerification": "Verifies\nVerified using v1 scheme (JAR signing): true\nVerified using v2 scheme (APK Signature Scheme v2): true\nVerified using v3 scheme (APK Signature Scheme v3): false\nVerified using v3.1 scheme (APK Signature Scheme v3.1): false\nVerified using v4 scheme (APK Signature Scheme v4): false\nVerified for SourceStamp: false\nNumber of signers: 1\nWARNING: META-INF/com/android/build/gradle/app-metadata.properties not protected by signature. Unauthorized modifications to this JAR entry will not be detected. Delete or move the entry outside of META-INF/.\n",
       "artifact": "artifacts/NexusAnalyzer-android-debug.apk",
-      "sha256": "a4f6b532ea65de0dece8b90cd707031d88dfa1d71209fb36c16ab3a7c81986b2",
-      "bytes": 650998
+      "sha256": "1710a9f66cc66c667e1c5bcd522712cb72c5d5d8733595db0d94bb0e80213ab3",
+      "bytes": 655181
     },
     "iphone": {
       "signed": false,
@@ -29,19 +29,18 @@
       "loadCommands": "      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform 2\n    minos 16.0\n      sdk 26.5\n   ntools 1\n     tool 3\n  version 1267.0",
       "libraries": "$PROJECT/artifacts/iphone/Payload/NexusAnalyzer.app/NexusAnalyzer:\n\t/System/Library/Frameworks/AVFoundation.framework/AVFoundation (compatibility version 1.0.0, current version 2.0.0)\n\t/System/Library/Frameworks/WebKit.framework/WebKit (compatibility version 1.0.0, current version 624.2.5)\n\t/System/Library/Frameworks/UIKit.framework/UIKit (compatibility version 1.0.0, current version 9126.5.5)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2100.43.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n\t/System/Library/Frameworks/AVFAudio.framework/AVFAudio (compatibility version 1.0.0, current version 1.0.0)\n\t/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation (compatibility version 150.0.0, current version 5026.5.4)\n\t/System/Library/Frameworks/Foundation.framework/Foundation (compatibility version 300.0.0, current version 5026.5.4)\n\t/System/Library/Frameworks/SwiftUI.framework/SwiftUI (compatibility version 1.0.0, current version 7.5.3)\n\t/usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)\n\t/usr/lib/swift/libswiftAVFoundation.dylib (compatibility version 1.0.0, current version 2420.7.1, weak)\n\t/usr/lib/swift/libswiftCore.dylib (compatibility version 0.0.0, current version 0.0.0)\n\t/usr/lib/swift/libswiftCoreAudio.dylib (compatibility version 1.0.0, current version 411.255.0)\n\t/usr/lib/swift/libswiftCoreFoundation.dylib (compatibility version 1.0.0, current version 120.100.0, weak)\n\t/usr/lib/swift/libswiftCoreImage.dylib (compatibility version 1.0.0, current version 2.2.0, weak)\n\t/usr/lib/swift/libswiftCoreMIDI.dylib (compatibility version 1.0.0, current version 6.0.0, weak)\n\t/usr/lib/swift/libswiftCoreMedia.dylib (compatibility version 1.0.0, current version 3320.8.1, weak)\n\t/usr/lib/swift/libswiftDarwin.dylib (compatibility version 1.0.0, current version 377.120.8)\n\t/usr/lib/swift/libswiftDispatch.dylib (compatibility version 1.0.0, current version 1542.100.32)\n\t/usr/lib/swift/libswiftMetal.dylib (compatibility version 1.0.0, current version 373.2.0, weak)\n\t/usr/lib/swift/libswiftOSLog.dylib (compatibility version 1.0.0, current version 10.0.0, weak)\n\t/usr/lib/swift/libswiftObjectiveC.dylib (compatibility version 1.0.0, current version 951.7.0, weak)\n\t/usr/lib/swift/libswiftQuartzCore.dylib (compatibility version 1.0.0, current version 5.0.0, weak)\n\t/usr/lib/swift/libswiftSpatial.dylib (compatibility version 1.0.0, current version 1.0.0, weak)\n\t/usr/lib/swift/libswiftUniformTypeIdentifiers.dylib (compatibility version 1.0.0, current version 879.5.1, weak)\n\t/usr/lib/swift/libswiftXPC.dylib (compatibility version 1.0.0, current version 128.120.2, weak)\n\t/usr/lib/swift/libswiftos.dylib (compatibility version 1.0.0, current version 1082.0.0)\n\t/usr/lib/swift/libswiftsimd.dylib (compatibility version 1.0.0, current version 23.0.0, weak)\n\t/usr/lib/swift/libswiftUIKit.dylib (compatibility version 1.0.0, current version 1.0.0, weak)\n\t/usr/lib/swift/libswiftNetwork.dylib (compatibility version 1.0.0, current version 5812.122.1)\n",
       "artifact": "artifacts/NexusAnalyzer-iphone-unsigned.ipa",
-      "sha256": "064dc4eda70f9b0a90eb829518c7fb8ceb733f45719fa8dbf12ddb5ebfc5a69a",
-      "bytes": 307080
+      "sha256": "e537b7208ed97d95fba6396f830d9cf674612de7a3d22957327de0cadffe603a",
+      "bytes": 307510
     },
     "packagedAssetsMatch": true
   },
   "checks": {
-    "sourceCheckout": "isolated, source allowlist; original upstream checkouts and firmware excluded",
-    "coreUIAndSwiftTests": "PASS; core synthetic IQ and UI checks, 15 Swift tests",
-    "signingTests": "10/10 PASS after iPhone rebuild",
-    "codecRestoration": "58/58 source hashes match original build dependency",
-    "android": "clean build/lint PASS; zero errors, three lint warnings",
-    "iphone": "clean SDK compilation PASS; ARM64 iOS16 unsigned",
-    "physicalDeviceOrRFTests": false
+    "coreUIAndSwiftTests": "PASS; synthetic core/UI checks and15 Swift tests",
+    "signingHelper": "10/10 PASS",
+    "android": "build/lint and package audit PASS; installed and launched on SamsungSM-G525F Android14",
+    "iphone": "SDK build and unsigned package audit PASS",
+    "startupFix": "RF configuration occurs after firmware CONFIG; duplicate iPhone CONFIG removed",
+    "successfulPhysicalRxAfterFix": false
   },
   "firmwareIncluded": false,
   "clientTransportIncluded": true
