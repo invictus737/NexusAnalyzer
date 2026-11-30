@@ -23,5 +23,8 @@ final class AudioOutput {
   lock.lock();defer{lock.unlock()}
   for sample in pcm{if count==ring.count{read=(read+1)%ring.count;count-=1};ring[(read+count)%ring.count]=Float(sample)/32768;count+=1}
  }
+ func setMuted(_ muted:Bool){engine.mainMixerNode.outputVolume=muted ? 0:1}
+ var volumePercent:Int{Int((AVAudioSession.sharedInstance().outputVolume*100).rounded())}
+ var available:Bool{engine.isRunning}
  func stop(){engine.stop();if let source{engine.detach(source)};source=nil;try? AVAudioSession.sharedInstance().setActive(false,options:.notifyOthersOnDeactivation)}
 }

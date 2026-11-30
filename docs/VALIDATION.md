@@ -1,6 +1,6 @@
 # Validation status
 
-This is v0.1.4 experimental mobile software, not full desktop feature parity. Android installation and launch were checked on Samsung XCover5 (SM-G525F), Android14. The first physical Start RX attempt on v0.1.0 produced STATUS fault; v0.1.1 then delivered N2IQ data but stopped on a continuity violation. The v0.1.2 pipeline then reached its bounded processing queue limit. A synthetic JNI timing probe isolated redundant Java snapshot parsing/serialization; v0.1.3 removes that work. The user confirmed0.1.3 RX works. Version0.1.4 changes RF tuning to centered LO and the spectrum renderer; a new live spectrum/tuning check remains pending. No quantified zero-loss RF, calibration or phone-specific background continuity is claimed.
+This is v0.1.5 experimental mobile software, not full desktop feature parity. Android installation and launch were checked on Samsung XCover5 (SM-G525F), Android14. The first physical Start RX attempt on v0.1.0 produced STATUS fault; v0.1.1 then delivered N2IQ data but stopped on a continuity violation. The v0.1.2 pipeline then reached its bounded processing queue limit. A synthetic JNI timing probe isolated redundant Java snapshot parsing/serialization; v0.1.3 removes that work. The user confirmed0.1.3 RX works. Version0.1.4 changes RF tuning to centered LO and the spectrum renderer; the user reports that the spectrum looks good. Live speaker output with0.1.5 remains pending. No quantified zero-loss RF, calibration or phone-specific background continuity is claimed.
 
 | Check | Recorded result |
 |---|---|
@@ -32,3 +32,7 @@ Unvalidated: USB enumeration/permission and sustained throughput; power; iPhone 
 Initial settings250kS/s, FFT2048,10fps,gain36dB are not a measured optimum. Spectrum is relative dBFS unless calibrated against an external reference. No factory calibration, traceability or ETSI conformance certification is claimed.
 
 Machine-readable package audits are in ARTIFACT-VERIFICATION.json and IPHONE-SIGNING-VERIFICATION.json. Source dependency fingerprints are in PROVENANCE.json and ETSI-SOURCE-MANIFEST.json.
+
+## v0.1.5 audio verification
+
+Host tests pass for slot allocation bit order, local-carrier association, TG/source/destination distinctions, filters, release/cease, encrypted/unknown denial and synthetic clear-speech PCM. UI checks confirm Mute/TG/ID actions do not issue another RF Start. Android build/lint and iPhone compilation pass. These tests do not establish audible speech on Samsung or iPhone. Preview shoulders are artificial neighboring-channel data, not measured RF. The raw IQ peak/near-rail counter is covered by a synthetic full-scale input test.

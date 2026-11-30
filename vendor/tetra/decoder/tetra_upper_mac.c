@@ -276,12 +276,18 @@ static int rx_resrc(struct tetra_tmvsap_prim *tmvp, struct tetra_mac_state *tms)
 	tms->ssi = rsd.addr.ssi;
 	tms->usage_marker = rsd.addr.usage_marker;
 	tms->addr_type = rsd.addr.type;
+	/* Host must not associate another RF carrier's allocation with local voice. */
+	uint32_t allocation_hz = 0;
+	if (rsd.chan_alloc_pres && !rsd.encryption_mode && rsd.cad.ul_dl != 2 &&
+	    (rsd.cad.ext_carr_pres || tms->t_display_st->sysinfo_valid))
+		allocation_hz = tetra_dl_carrier_hz(rsd.cad.ext_carr_pres ? rsd.cad.ext_carr.freq_band : tms->last_sid.freq_band,
+			 rsd.cad.carrier_nr, rsd.cad.ext_carr_pres ? rsd.cad.ext_carr.freq_offset : tms->last_sid.freq_offset);
 	if (tms->addr_cb)
 		tms->addr_cb(tms->addr_cb_ctx, rsd.addr.type, rsd.addr.ssi, rsd.addr.usage_marker,
 			     rsd.addr.event_label, tmvp->u.unitdata.tdma_time.tn,
 			     rsd.encryption_mode,
 			     /* channel allocation: flag 0x10 + timeslot bitmap (TS1 = 8), only readable in clear */
-			     rsd.chan_alloc_pres ? (uint8_t)(0x10 | ((rsd.encryption_mode == 0 && rsd.cad.ul_dl != 2) ? (rsd.cad.timeslot & 0x0f) : 0)) : 0);
+			     rsd.chan_alloc_pres ? (uint8_t)(0x10 | ((rsd.encryption_mode == 0 && rsd.cad.ul_dl != 2) ? (rsd.cad.timeslot & 0x0f) : 0)) : 0, allocation_hz);
 
 	if (msgb_l2len(msg) == 0)
 		goto out; /* No l2 data */

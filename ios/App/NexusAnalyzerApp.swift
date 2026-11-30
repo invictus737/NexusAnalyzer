@@ -28,6 +28,7 @@ struct AnalyzerWeb:UIViewRepresentable {
    case "settings":let saved=UserDefaults.standard.string(forKey:"config") ?? "{}";web?.evaluateJavaScript("window.nexusSettings(\(saved))",completionHandler:nil)
    case "save":if let config=body["config"] as? [String:Any],let data=try? JSONSerialization.data(withJSONObject:config),let text=String(data:data,encoding:.utf8){UserDefaults.standard.set(text,forKey:"config")}
    case "start":if let config=body["config"] as? [String:Any],let data=try? JSONSerialization.data(withJSONObject:config),let text=String(data:data,encoding:.utf8){UserDefaults.standard.set(text,forKey:"config");receiver.start(config)}
+   case "audio":if let config=body["config"] as? [String:Any],let data=try? JSONSerialization.data(withJSONObject:config),let text=String(data:data,encoding:.utf8){UserDefaults.standard.set(text,forKey:"config");receiver.updateAudio(config)}
    case "stop":receiver.stop()
    case "export":if let payload=body["config"],JSONSerialization.isValidJSONObject(payload),let data=try? JSONSerialization.data(withJSONObject:payload,options:.prettyPrinted){
     let file=FileManager.default.temporaryDirectory.appendingPathComponent("nexus-tetra-trace.json")

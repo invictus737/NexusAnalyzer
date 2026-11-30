@@ -156,10 +156,12 @@ static int voice_slot_selected(struct tetra_mac_state *tms)
 		tms->curr_active_timeslot = 0;
 	}
 	int tn_ok = (tms->listen_mask >> ((t_phy_state.time.tn - 1) & 3)) & 1;
+	/* Reject ineligible/encrypted/filtered traffic before claiming the frame codec. */
+	if (!tn_ok || (tms->voice_allowed && !tms->voice_allowed(tms->voice_allowed_ctx,t_phy_state.time.tn))) { tms->voice_skip = 1; return 0; }
 	if (tn_ok && tms->curr_active_timeslot == 0)
 		tms->curr_active_timeslot = t_phy_state.time.tn;
 	tms->voice_skip = !tn_ok || tms->curr_active_timeslot != t_phy_state.time.tn;
-	return !tms->voice_skip && (!tms->voice_allowed || tms->voice_allowed(tms->voice_allowed_ctx,t_phy_state.time.tn));
+	return !tms->voice_skip;
 }
 
 /* Speech of one traffic slot (two 30 ms speech frames) through the ETSI

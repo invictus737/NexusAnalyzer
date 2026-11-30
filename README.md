@@ -4,11 +4,22 @@
 
 A local, receive-only NexusSDR companion for Android and iPhone: spectrum/waterfall, TETRA analyzer, TETRA MAC/L3 Tracer from IQ, and unencrypted TETRA audio. English is the default language; Romanian is available in Settings → Language. Portrait and landscape layouts are included.
 
-> Experimental test release. Android and iPhone applications are compiled and checked locally; physical-phone installation and NexusSDR operation remain unvalidated. Firmware is not included.
+> Experimental test release. Android and iPhone applications are compiled and checked locally; Android installation and RX were confirmed on Samsung XCover5; the new audio controls still need a live speaker test. iPhone hardware operation remains unvalidated. Firmware is not included.
 
 ![Landscape overview](images/overview.png)
 
 All images below are renders of the shared interface using **synthetic data**. They are not captures from physical Android or iPhone devices.
+
+## Audio routing and decoded identities in v0.1.5
+
+- **Mute audio** silences playback without restarting RF. Android hardware volume keys control media volume.
+- **Auto · clear traffic** selects one eligible clear voice slot on the tuned carrier; TS1–TS4 remain available. The allocation bitmap now correctly maps TS1=8, TS2=4, TS3=2, TS4=1.
+- TETRA displays decoded **Talkgroup (GSSI)**, **Talker ID (SSI)**, destination SSI and slot/call. TG/ID selectors filter audio live. Unknown identities remain unknown; an individual destination is not labeled as a group.
+- A decoded assignment on another carrier is shown explicitly. The app does not retune or follow calls to other carriers automatically.
+- The audio status shows PCM count, voice CRC, output route, media volume, mute/focus and output errors. Android prepares playback before START and keeps blocking output-control work separate from DSP.
+- Encryption indicators and unknown resource privacy still inhibit speech. There is no decryption.
+
+The preview spectrum is synthetic: its artificial neighbor at+25kHz is not a measured TETRA shoulder. Live RX uses real IQ. The raw ADC near-rail counter helps identify excessive input levels; it is not a calibrated clipping or transmitter-conformance measurement.
 
 ## Spectrum alignment and centered tuning in v0.1.4
 
@@ -16,7 +27,7 @@ Spectrum and waterfall now use the same device-pixel columns, plot margins and f
 
 The trace retains single-bin peaks when reducing the FFT to display pixels, rather than connecting thousands of bins into an overdrawn line. Optional linear-power exponential averaging (Off/4/8/16, default4) is display-only; native level/MER/EVM/BER measurements are unchanged. The waterfall uses the identical reduced levels and resets on frequency/span/size changes. Its age labels use relative IQ sample time.
 
-Existing absolute-level profiles measured with the old LO layout are not silently reused; capture a new reference profile for centered tuning. The new layout was numerically tested and rendered in portrait/landscape with synthetic data; phone reception after this tuning change still needs live recheck.
+Existing absolute-level profiles measured with the old LO layout are not silently reused; capture a new reference profile for centered tuning. The new layout was numerically tested and rendered in portrait/landscape with synthetic data; the user subsequently confirmed the spectrum looks good on Samsung. Quantified RF fidelity remains unvalidated.
 
 ## RX throughput correction in v0.1.3
 
@@ -28,17 +39,17 @@ CRC, epoch, sequence and sample-index checks remain enforced. Invalid streams or
 
 ## Included files
 
-- [Android APK](https://github.com/invictus737/NexusAnalyzer/releases/download/v0.1.4-test.1/NexusAnalyzer-android-debug.apk) — ARMv7/ARM64, signed with a development key.
-- [iPhone IPA](https://github.com/invictus737/NexusAnalyzer/releases/download/v0.1.4-test.1/NexusAnalyzer-iphone-resignable.ipa) — unsigned; sign with your own identity and profile.
-- [Personal signing kit](https://github.com/invictus737/NexusAnalyzer/releases/download/v0.1.4-test.1/NexusAnalyzer-iphone-personal-signing-kit.zip) — IPA, macOS signing helper and instructions. The helper is a standalone utility; it contains no SDR transport or firmware implementation.
+- [Android APK](https://github.com/invictus737/NexusAnalyzer/releases/download/v0.1.5-test.1/NexusAnalyzer-android-debug.apk) — ARMv7/ARM64, signed with a development key.
+- [iPhone IPA](https://github.com/invictus737/NexusAnalyzer/releases/download/v0.1.5-test.1/NexusAnalyzer-iphone-resignable.ipa) — unsigned; sign with your own identity and profile.
+- [Personal signing kit](https://github.com/invictus737/NexusAnalyzer/releases/download/v0.1.5-test.1/NexusAnalyzer-iphone-personal-signing-kit.zip) — IPA, macOS signing helper and instructions. The helper is a standalone utility; it contains no SDR transport or firmware implementation.
 - [Android procedure](procedures/ANDROID.md), [iPhone procedure](procedures/IPHONE.md), [personal signing procedure](procedures/IPHONE-PERSONAL-SIGNING.md).
-- [SHA256SUMS](https://github.com/invictus737/NexusAnalyzer/releases/download/v0.1.4-test.1/SHA256SUMS) — integrity checksums for the Release assets.
+- [SHA256SUMS](https://github.com/invictus737/NexusAnalyzer/releases/download/v0.1.5-test.1/SHA256SUMS) — integrity checksums for the Release assets.
 
 ## Verification status
 
 | Package | Requirements | Current status |
 |---|---|---|
-| Android APK | Android 6.0 / API23 or later, ARMv7 or ARM64, USB host | Build/lint, install/launch and synthetic-IQ core tests checked on Samsung XCover5 Android14; RX works per user confirmation on0.1.3;0.1.4 visual/tuning update needs live recheck |
+| Android APK | Android 6.0 / API23 or later, ARMv7 or ARM64, USB host | Build/lint, install/launch and synthetic-IQ core tests checked on Samsung XCover5 Android14; RX works per user confirmation on0.1.3;0.1.4 spectrum accepted visually by the user;0.1.5 audio speaker test pending |
 | Resignable iPhone IPA | iOS16 or later, ARM64, personal signing and provisioning | Compiled, unsigned and unencrypted; personal signing, installation and physical USB tests pending |
 
 Android 6 is the minimum application requirement. Newer Android versions are intended targets, subject to device and OS validation; a successful build does not establish compatibility with every newer release. Intel/x86 Android devices are not included. Neither package is a store release.
@@ -131,4 +142,4 @@ The application source, including the client-side NexusSDR Ethernet IQ and contr
 
 [Browse all 20 synthetic preview frames](ui/cadre/index.html) or open their PNG files under ui/cadre. GitHub displays the HTML gallery as source; download the repository and open the file locally for the gallery view.
 
-The matching source snapshot is attached to the Release as `NexusAnalyzer-v0.1.4-test.1-source.tar.gz`, alongside the APK, IPA and signing kit. See [Releases](https://github.com/invictus737/NexusAnalyzer/releases).
+The matching source snapshot is attached to the Release as `NexusAnalyzer-v0.1.5-test.1-source.tar.gz`, alongside the APK, IPA and signing kit. See [Releases](https://github.com/invictus737/NexusAnalyzer/releases).

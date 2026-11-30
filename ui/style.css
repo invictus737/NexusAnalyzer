@@ -14,9 +14,31 @@
   #spectrum.active{display:grid;grid-template-rows:minmax(0,1fr) 61px;gap:6px;overflow:hidden}
   .graph{display:flex;flex-direction:column;min-height:0;border:1px solid #4f6e7e}.graph>.panelhead{flex:0 0 25px}.graph>#spectrumCanvas{flex:1.45 1 0;height:0;min-height:0}.graph>.plotfoot{flex:0 0 21px;min-height:21px;padding:3px 8px}.graph>#waterfall{flex:.7 1 0;height:0;min-height:0}.graph>.waterlabel{flex:0 0 15px;min-height:15px;padding:3px 8px}
   .panelhead{height:25px;font-size:9px}.panelhead span{font-size:8px}.stats{margin:0;min-height:0}.stats article{padding:7px 10px;min-height:0;overflow:hidden}.stats label{font-size:8px;line-height:1}.stats strong{font-size:22px;line-height:1;margin:4px 0}.stats small{font-size:8px;line-height:1;white-space:nowrap}
-  #tetra.active{display:grid;grid-template-rows:18px 61px minmax(0,1fr) 17px;gap:5px;overflow:hidden}.syncbar{padding:1px 0;font-size:8px}.syncbar span:first-child{font-size:9px}.analysisgrid{display:grid;grid-template-columns:minmax(145px,.9fr) minmax(235px,1.1fr);gap:6px;min-height:0}.analysisgrid>.panel{margin:0;min-height:0}#constellation{height:calc(100% - 25px);min-height:0}.cell dl{gap:5px;margin:8px 10px;font-size:10px;line-height:1.1}#slots{padding:0 9px 6px;gap:3px}#slots span{padding:5px 0;font-size:8px}#audioStatus{margin:0;padding:2px 5px;font-size:8px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tetra>.note:not(#audioStatus){display:none}
+  #tetra.active{display:grid;grid-template-rows:18px 17px 61px minmax(0,1fr);gap:5px;overflow:hidden}.syncbar{padding:1px 0;font-size:8px}.syncbar span:first-child{font-size:9px}.analysisgrid{display:grid;grid-template-columns:minmax(145px,.9fr) minmax(235px,1.1fr);gap:6px;min-height:0}.analysisgrid>.panel{margin:0;min-height:0}#constellation{height:calc(100% - 25px);min-height:0}.cell dl{gap:5px;margin:8px 10px;font-size:10px;line-height:1.1}#slots{padding:0 9px 6px;gap:3px}#slots span{padding:5px 0;font-size:8px}#audioStatus{margin:0;padding:2px 5px;font-size:8px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tetra>.note:not(#audioStatus){display:none}
   #tracer.active{overflow:hidden}#tracer>.panel{display:flex;flex-direction:column;height:100%}.traceTools{padding:6px;gap:5px}.traceTools input{padding:6px;font-size:10px}.traceTools button{padding:6px;font-size:9px}.traceNote{font-size:8px;margin:5px 7px}.traceScroll{flex:1;min-height:0;max-height:none}th,td{padding:6px;font-size:9px}
   footer{grid-column:1 / -1;grid-row:3;padding:0;font-size:8px;gap:8px;min-width:0;flex-wrap:nowrap}footer #mode{white-space:nowrap}#aboutButton{min-height:18px;padding:2px 8px;font-size:8px}
  }
 }
 @media(max-width:580px){.stats article:last-child strong{font-size:18px;letter-spacing:-.9px;padding-top:6px}}
+
+/* Keep the RF plot readable on short phone landscape viewports, including XCover5. */
+@media(min-width:600px) and (orientation:landscape) and (max-height:360px){
+ #spectrum.active{grid-template-rows:minmax(0,1fr) 44px;gap:4px}
+ #spectrum .graph>#spectrumCanvas{flex:1.8 1 0}
+ #spectrum .graph>#waterfall{flex:.45 1 0}
+ #spectrum>.stats article{padding:5px 8px}
+ #spectrum>.stats strong{font-size:20px;margin:3px 0}
+ #spectrum>.stats small{font-size:7px}
+}
+
+.status #state{flex:1;min-width:0;overflow-wrap:anywhere}
+.status .audioMute{flex-shrink:0;font:700 9px Arial;min-height:22px;padding:3px 8px;background:linear-gradient(#ebf3f4,#b7cdd5)}
+.status .audioMute.muted{background:linear-gradient(#f1d8af,#d5b374);color:#583900}
+.callSelectors{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:7px 9px;background:#cadbe0;border-bottom:1px solid #8ca6b1}
+.callSelectors label{font:700 9px Menlo,Consolas,monospace;min-width:0;color:#214a5c}
+.callSelectors select{margin-top:3px;padding:4px;min-height:25px;font:10px Menlo,Consolas,monospace;max-width:100%}
+.cell{display:flex;flex-direction:column}.cell>.panelhead{flex-shrink:0}.cellBody{min-height:0;overflow:auto}
+#callIdentity{font:700 9px Menlo,Consolas,monospace;color:#164e65}
+@media(min-width:600px) and (orientation:landscape){.status #state{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.status .audioMute{min-height:19px;height:19px;font-size:8px;padding:2px 7px}.callSelectors{padding:5px 8px}.callSelectors select{min-height:22px;font-size:9px;padding:3px}.cell dl{font-size:9px;gap:5px}#callIdentity{font-size:8px}.syncbar{flex-wrap:nowrap}.syncbar span:last-child{font-size:8px}}
+
+#adcHint{color:inherit}.overload{color:#a34213!important;font-weight:800!important}

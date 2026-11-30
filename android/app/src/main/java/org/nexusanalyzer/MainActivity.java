@@ -19,7 +19,7 @@ public final class MainActivity extends Activity {
  }};
  // Pre-33 overload is guarded; API 33+ always supplies RECEIVER_NOT_EXPORTED.
  @android.annotation.SuppressLint("UnspecifiedRegisterReceiverFlag")
- @Override public void onCreate(Bundle b){super.onCreate(b);
+ @Override public void onCreate(Bundle b){super.onCreate(b);setVolumeControlStream(android.media.AudioManager.STREAM_MUSIC);
   IntentFilter filter=new IntentFilter(permission);
   if(Build.VERSION.SDK_INT>=33)registerReceiver(receiver,filter,Context.RECEIVER_NOT_EXPORTED);else registerReceiver(receiver,filter);
   web=new WebView(this);web.setBackgroundColor(0xff080f18);web.getSettings().setJavaScriptEnabled(true);
@@ -43,6 +43,7 @@ public final class MainActivity extends Activity {
   }catch(Exception e){AnalyzerService.setStatus(e.toString(),false);}
  }
  final class Bridge {
+  @JavascriptInterface public void audio(String json){runOnUiThread(()->{try{AnalyzerService.updateAudio(json);getPreferences(0).edit().putString("config",json).apply();}catch(Exception e){android.util.Log.e("NexusAnalyzer","Invalid live audio settings",e);}});}
   @JavascriptInterface public String snapshot(){return AnalyzerService.snapshot;}
   @JavascriptInterface public void saveSettings(String json){try{new JSONObject(json);getPreferences(0).edit().putString("config",json).apply();}catch(Exception ignored){}}
   @JavascriptInterface public String settings(){return getPreferences(0).getString("config","{}");}

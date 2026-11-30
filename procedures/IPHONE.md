@@ -40,3 +40,7 @@ Reference: [iOS App Signer instructions](https://dantheman827.github.io/ios-app-
 For the supplied offline helper, see [Personal signing](IPHONE-PERSONAL-SIGNING.md).
 
 [Back to README](../README.md)
+
+## Clear audio and identities
+
+Select TETRA analyzer, enable audio in Settings and use Auto · clear traffic initially. Leave TG at All clear calls and ID at Any ID. Unmute with the top Mute audio control and check media volume and the displayed output route. PCM must increase during successfully decoded clear speech; zero PCM points to slot, carrier, signaling or voice decoding rather than speaker volume. A moving PCM count with silence requires checking mute, volume, focus and output errors. TG and ID choices apply without restarting RX. Calls assigned to another carrier require manual tuning; automatic carrier following is not implemented.

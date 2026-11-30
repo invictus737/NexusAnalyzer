@@ -10,6 +10,7 @@ final class Receiver {
  private let owner=DispatchQueue(label:"org.nexusanalyzer.iphone.owner",qos:.userInitiated)
  private let lock=NSLock()
  private var audioOutput:AudioOutput?
+ private var audioMuted=false
  private var pcm=[Int16](repeating:0,count:960)
  private var core:UnsafeMutableRawPointer?
  private var link:USBNetworkSession?
@@ -68,17 +69,29 @@ final class Receiver {
     let configured=try command(1,bytes:64)
     guard let created=na_create(Int32(rate),center,channel,Int32(fft),Int32(fps),(config["dc"] as? Bool ?? true) ? 1:0,(config["invert"] as? Bool ?? false) ? 1:0) else{throw AnalyzerError(message:"The TETRA core could not start")}
     guard configured.u32(0)==0x5043324e,configured.u32(36)==UInt32(rate),na_expect_epoch(created,configured.u32(40))==0 else{na_destroy(created);throw AnalyzerError(message:"Invalid configured epoch or sample rate")}
-    let enabled=config["audio"] as? Bool ?? true,slot=(config["slot"] as? NSNumber)?.intValue ?? 1
+    let enabled=config["audio"] as? Bool ?? true,slot=(config["slot"] as? NSNumber)?.intValue ?? 0
     guard na_set_audio(created,enabled ? 1:0,Int32(slot))==0 else{na_destroy(created);throw AnalyzerError(message:"Invalid audio timeslot")}
-    let output=enabled ? AudioOutput():nil
-    do{try output?.start()}catch{na_destroy(created);throw error}
-    lock.lock();audioOutput=output;core=created;running=true;lastIQ=DispatchTime.now().uptimeNanoseconds;lock.unlock()
+    let group=(config["talkgroup"] as? NSNumber)?.int64Value ?? 0,id=(config["listenId"] as? NSNumber)?.int64Value ?? 0
+    guard (0...0xffffff).contains(group),(0...0xffffff).contains(id),na_set_audio_filter(created,UInt32(group),UInt32(id))==0 else{na_destroy(created);throw AnalyzerError(message:"Invalid audio selection")}
+    var output:AudioOutput?=AudioOutput();let muted=config["muted"] as? Bool ?? false
+    do{try output?.start();output?.setMuted(muted || !enabled)}catch{output?.stop();output=nil} // Output failure must not stop RF analysis.
+    lock.lock();audioOutput=output;audioMuted=muted;core=created;running=true;lastIQ=DispatchTime.now().uptimeNanoseconds;lock.unlock()
     _=try command(3)
     try check(generation)
     let timer=DispatchSource.makeTimerSource(queue:owner)
     timer.schedule(deadline:.now()+1,repeating:1)
     timer.setEventHandler{[weak self] in self?.checkStatus(generation)};watchdog=timer;timer.resume()
    }catch{status(error.localizedDescription);cleanup()}
+  }
+ }
+ func updateAudio(_ config:[String:Any]){
+  owner.async{[self] in
+   let enabled=config["audio"] as? Bool ?? true,muted=config["muted"] as? Bool ?? false,slot=(config["slot"] as? NSNumber)?.intValue ?? 0
+   let group=(config["talkgroup"] as? NSNumber)?.int64Value ?? 0,id=(config["listenId"] as? NSNumber)?.int64Value ?? 0
+   guard (0...4).contains(slot),(0...0xffffff).contains(group),(0...0xffffff).contains(id) else{return}
+   lock.lock();defer{lock.unlock()};audioMuted=muted
+   if let core{_=na_set_audio(core,enabled ? 1:0,Int32(slot));_=na_set_audio_filter(core,UInt32(group),UInt32(id))}
+   audioOutput?.setMuted(muted || !enabled)
   }
  }
  private func check(_ generation:UInt64)throws{lock.lock();defer{lock.unlock()};if cancelled||generation != token{throw AnalyzerError(message:"Reception stopped")}}
@@ -101,7 +114,7 @@ final class Receiver {
   let now=DispatchTime.now().uptimeNanoseconds;lastIQ=now
   if result==0 && now-lastSnapshot>=UInt64(1_000_000_000/fps){
    if let p=na_snapshot(core),var state=(try? JSONSerialization.jsonObject(with:Data(String(cString:p).utf8))) as? [String:Any]{
-    state["running"]=true;state["state"]="NexusSDR USB Ethernet · RX";state["gainDb"]=gain;state["ppm"]=ppm
+    state["running"]=true;state["state"]="NexusSDR USB Ethernet · RX";state["gainDb"]=gain;state["ppm"]=ppm;state["audioMuted"]=audioMuted;state["audioOutputAvailable"]=audioOutput?.available ?? false;state["audioMediaVolume"]=audioOutput?.volumePercent ?? 0;state["audioMediaMax"]=100;state["audioRoute"]="System output"
     if let json=try? JSONSerialization.data(withJSONObject:state),let text=String(data:json,encoding:.utf8){cached=text}
    };lastSnapshot=now
   }

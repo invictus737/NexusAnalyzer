@@ -163,160 +163,160 @@
     "file" : "android\/spectrum-portret.png",
     "orientation" : "portret",
     "pixels" : [
-      780,
-      1688
+      720,
+      1328
     ],
     "platform" : "Android",
     "renderer" : "macOS WKWebView rendering the shared HTML\/CSS; not a device screenshot",
     "screen" : "spectrum",
     "synthetic" : true,
     "viewport" : [
-      390,
-      844
+      360,
+      664
     ]
   },
   {
     "file" : "android\/tetra-portret.png",
     "orientation" : "portret",
     "pixels" : [
-      780,
-      1688
+      720,
+      1328
     ],
     "platform" : "Android",
     "renderer" : "macOS WKWebView rendering the shared HTML\/CSS; not a device screenshot",
     "screen" : "tetra",
     "synthetic" : true,
     "viewport" : [
-      390,
-      844
+      360,
+      664
     ]
   },
   {
     "file" : "android\/tracer-portret.png",
     "orientation" : "portret",
     "pixels" : [
-      780,
-      1688
+      720,
+      1328
     ],
     "platform" : "Android",
     "renderer" : "macOS WKWebView rendering the shared HTML\/CSS; not a device screenshot",
     "screen" : "tracer",
     "synthetic" : true,
     "viewport" : [
-      390,
-      844
+      360,
+      664
     ]
   },
   {
     "file" : "android\/settings-portret.png",
     "orientation" : "portret",
     "pixels" : [
-      780,
-      1688
+      720,
+      1328
     ],
     "platform" : "Android",
     "renderer" : "macOS WKWebView rendering the shared HTML\/CSS; not a device screenshot",
     "screen" : "settings",
     "synthetic" : true,
     "viewport" : [
-      390,
-      844
+      360,
+      664
     ]
   },
   {
     "file" : "android\/about-portret.png",
     "orientation" : "portret",
     "pixels" : [
-      780,
-      1688
+      720,
+      1328
     ],
     "platform" : "Android",
     "renderer" : "macOS WKWebView rendering the shared HTML\/CSS; not a device screenshot",
     "screen" : "about",
     "synthetic" : true,
     "viewport" : [
-      390,
-      844
+      360,
+      664
     ]
   },
   {
     "file" : "android\/spectrum-landscape.png",
     "orientation" : "landscape",
     "pixels" : [
-      1688,
-      780
+      1384,
+      672
     ],
     "platform" : "Android",
     "renderer" : "macOS WKWebView rendering the shared HTML\/CSS; not a device screenshot",
     "screen" : "spectrum",
     "synthetic" : true,
     "viewport" : [
-      844,
-      390
+      692,
+      336
     ]
   },
   {
     "file" : "android\/tetra-landscape.png",
     "orientation" : "landscape",
     "pixels" : [
-      1688,
-      780
+      1384,
+      672
     ],
     "platform" : "Android",
     "renderer" : "macOS WKWebView rendering the shared HTML\/CSS; not a device screenshot",
     "screen" : "tetra",
     "synthetic" : true,
     "viewport" : [
-      844,
-      390
+      692,
+      336
     ]
   },
   {
     "file" : "android\/tracer-landscape.png",
     "orientation" : "landscape",
     "pixels" : [
-      1688,
-      780
+      1384,
+      672
     ],
     "platform" : "Android",
     "renderer" : "macOS WKWebView rendering the shared HTML\/CSS; not a device screenshot",
     "screen" : "tracer",
     "synthetic" : true,
     "viewport" : [
-      844,
-      390
+      692,
+      336
     ]
   },
   {
     "file" : "android\/settings-landscape.png",
     "orientation" : "landscape",
     "pixels" : [
-      1688,
-      780
+      1384,
+      672
     ],
     "platform" : "Android",
     "renderer" : "macOS WKWebView rendering the shared HTML\/CSS; not a device screenshot",
     "screen" : "settings",
     "synthetic" : true,
     "viewport" : [
-      844,
-      390
+      692,
+      336
     ]
   },
   {
     "file" : "android\/about-landscape.png",
     "orientation" : "landscape",
     "pixels" : [
-      1688,
-      780
+      1384,
+      672
     ],
     "platform" : "Android",
     "renderer" : "macOS WKWebView rendering the shared HTML\/CSS; not a device screenshot",
     "screen" : "about",
     "synthetic" : true,
     "viewport" : [
-      844,
-      390
+      692,
+      336
     ]
   }
 ]

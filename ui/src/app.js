@@ -1,16 +1,16 @@
 if(!Number.isFinite)Number.isFinite=function(v){return typeof v==="number"&&isFinite(v);};
 "use strict";
 const tr=s=>window.NexusI18n.translate(s);
-const $=id=>document.getElementById(id), ids=['frequency','rate','gain','fft','fps','ppm','top','bottom','dc','invert','audio','slot','averaging','reference','referenceDbm','language'];
+const $=id=>document.getElementById(id), ids=['frequency','rate','gain','fft','fps','ppm','top','bottom','dc','invert','audio','slot','talkgroup','listenId','muted','averaging','reference','referenceDbm','language'];
 let traceDirty=false;
 let trace=[],traceId=0,traceMissed=0,tracePaused=false,traceSession=0;
 let last={},profile={},maxHold=[],previousSamples=-1,active=false,lastReceived=0;
 const spectrumView={key:'',sample:-1,power:null,levels:[]};let waterfallKey='',waterfallSample=-1,waterfallTimes=[];
 const spectral=window.NexusSpectrum;
 const isIOS=!!(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.nexus);
-function send(action,config){if(isIOS)window.webkit.messageHandlers.nexus.postMessage({action,config:config||{}});else if(window.Nexus){if(action==='start')Nexus.start(JSON.stringify(config));if(action==='stop')Nexus.stop();if(action==='export')Nexus.exportTrace(JSON.stringify(config));if(action==='save')Nexus.saveSettings(JSON.stringify(config));}}
-function settings(){let c={};for(const id of ids)c[id]=id==='language'?$(id).value:$(id).type==='checkbox'?$(id).checked:$(id).type==='number'||$(id).tagName==='SELECT'?Number($(id).value):$(id).value;c.profile=profile;return c;}
-function restore(c){window.NexusI18n.apply(c.language==='ro'?'ro':'en');for(const id of ids)if(c[id]!==undefined){if($(id).type==='checkbox')$(id).checked=!!c[id];else $(id).value=c[id];}$('language').value=window.NexusI18n.language;profile=c.profile||{};showProfile();}
+function send(action,config){if(isIOS)window.webkit.messageHandlers.nexus.postMessage({action,config:config||{}});else if(window.Nexus){if(action==='start')Nexus.start(JSON.stringify(config));if(action==='stop')Nexus.stop();if(action==='export')Nexus.exportTrace(JSON.stringify(config));if(action==='save')Nexus.saveSettings(JSON.stringify(config));if(action==='audio'&&typeof Nexus.audio==='function')Nexus.audio(JSON.stringify(config));}}
+function settings(){let c={};for(const id of ids)c[id]=id==='language'?$(id).value:$(id).type==='checkbox'?$(id).checked:$(id).type==='number'||$(id).tagName==='SELECT'?Number($(id).value):$(id).value;c.profile=profile;c.audioRoutingVersion=1;return c;}
+function restore(c){if(!c.audioRoutingVersion&&(c.slot===undefined||Number(c.slot)===1))c.slot=0;for(const id of ['talkgroup','listenId'])if(Number(c[id])>0)addVoiceOption(id,Number(c[id]));window.NexusI18n.apply(c.language==='ro'?'ro':'en');for(const id of ids)if(c[id]!==undefined){if($(id).type==='checkbox')$(id).checked=!!c[id];else $(id).value=c[id];}$('language').value=window.NexusI18n.language;profile=c.profile||{};showProfile();updateMute();}
 window.nexusSettings=c=>restore(c);
 function toast(s){$('toast').textContent=tr(s);$('toast').style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').style.display='none',5000);}
 function showProfile(){let p=profile.power,f=profile.frequency;$('calInfo').textContent=[f?'LO: '+f.ppm.toFixed(3)+' ppm · '+f.reference+' · '+f.date:tr('LO: no measured reference'),p?tr('Level: ')+p.offset.toFixed(2)+' dB · '+p.reference+' · '+p.date:tr('Level: no measured reference')].join(' | ');}
@@ -21,10 +21,11 @@ window.nexusReceive=function(s){
  lastReceived=Date.now();last=s;active=!!s.running;
  $('state').textContent=tr(s.state||s.error||'Stopped');$('led').className=active&&!s.fault?'on':'';
  $('start').disabled=active;$('stop').disabled=!active;
- for(const id of ['frequency','rate','gain','fft','fps','ppm','dc','invert','audio','slot'])$(id).disabled=active;
+ for(const id of ['frequency','rate','gain','fft','fps','ppm','dc','invert'])$(id).disabled=active;
  $('integrity').textContent=s.fault?tr('Invalid stream'):active?tr('Transport CRC verified'):tr('Stream stopped');
  $('sync').className=active&&s.locked?'locked':'';$('sync').textContent=active&&s.locked?tr('TETRA SYNCHRONIZED'):tr('NOT SYNCHRONIZED');
  for(const [id,key,n] of [['mer','merDb',1],['evm','evmPct',1],['ber','berPct',3],['peak','peakDbfs',1]])metric(id,active?s[key]:null,n);
+ $('adcHint').textContent=s.adcRailSamples?tr('ADC near rail')+' · '+s.adcRailSamples:tr('dBFS · watch levels above −1');$('adcHint').classList.toggle('overload',!!s.adcRailSamples);
  $('network').textContent=active&&s.mcc!=null?s.mcc+' / '+s.mnc:'—';
  metric('cc',active?s.cc:null,0);metric('la',active?s.la:null,0);
  $('offset').textContent=val(active?s.carrierOffsetHz:null)+' Hz';$('ppmLive').textContent=val(active?s.symbolPpm:null)+' ppm';
@@ -35,7 +36,7 @@ window.nexusReceive=function(s){
  $('powerUnit').textContent=pp?tr('dBm · user profile'):tr('dBFS · RRC 0.35');
  $('calibration').textContent=pp?tr('User-measured level profile · ')+pp.date:tr('Relative levels · no absolute calibration');
  $('samples').textContent=Number(s.samples||0).toLocaleString((window.NexusI18n.language==='ro'?'ro-RO':'en-US'));
- $('audioStatus').textContent=tr('Clear audio · ')+Number(s.audioSamples||0).toLocaleString((window.NexusI18n.language==='ro'?'ro-RO':'en-US'))+tr(' PCM samples · voice CRC ')+(s.voiceCRCOK||0)+' / '+(s.voiceCRCFail||0)+tr(' · queue drops ')+(s.audioDropped||0);
+ updateVoice(s);
  if(Array.isArray(s.trace)&&s.trace.length){
   if(s.traceCount<traceId){traceSession++;traceId=0;}
   let fresh=s.trace.filter(e=>e.id>traceId);
@@ -63,7 +64,8 @@ function centerReadout(x,width,frequency){x.textAlign='center';x.fillStyle='#dce
 function drawIdle(){for(const id of ['spectrumCanvas','waterfall','constellation']){const z=canvas(id);if(!z)continue;z.x.fillStyle='#06121b';z.x.fillRect(0,0,z.w,z.h);z.x.fillStyle='#516a83';z.x.font='12px -apple-system,sans-serif';z.x.textAlign='center';z.x.fillText(tr('Waiting for live IQ data'),z.w/2,z.h/2);if(id==='spectrumCanvas')centerReadout(z.x,z.w,Number($('frequency').value)*1e6);}}
 function drawSpectrum(s){if(!s.spectrumValid||!Array.isArray(s.spectrum)||!s.spectrum.length){drawIdle();return;}const z=canvas('spectrumCanvas');if(!z)return;const {x,w,h,d}=z,{hi,lo}=range(),g=spectral.geometry(w,d),l=g.left/d,r=g.right/d,t=32,b=25,pw=r-l,ph=Math.max(1,h-t-b),levels=prepareSpectrum(s);
  x.clearRect(0,0,w,h);x.fillStyle='#06121b';x.fillRect(0,0,w,h);centerReadout(x,w,s.centerHz);x.font='9px Menlo,Consolas,monospace';x.lineWidth=1/d;
- for(let i=0;i<=5;i++){const y=t+ph*i/5;x.strokeStyle='#1d3542';x.beginPath();x.moveTo(l,y);x.lineTo(r,y);x.stroke();x.fillStyle='#afc5cf';x.textAlign='right';x.fillText(Math.round(hi-(hi-lo)*i/5),l-5,y+3);}
+ const horizontalDivisions=Math.max(2,Math.min(5,Math.floor(ph/22)));
+ for(let i=0;i<=horizontalDivisions;i++){const y=t+ph*i/horizontalDivisions;x.strokeStyle='#1d3542';x.beginPath();x.moveTo(l,y);x.lineTo(r,y);x.stroke();x.fillStyle='#afc5cf';x.textAlign='right';x.fillText(Math.round(hi-(hi-lo)*i/horizontalDivisions),l-5,y+3);}
  const divisions=pw<360?2:4;
  for(let i=0;i<=divisions;i++){const px=l+pw*i/divisions;x.strokeStyle='#172f3d';x.beginPath();x.moveTo(px,t);x.lineTo(px,t+ph);x.stroke();x.fillStyle='#afc5cf';x.textAlign=i===0?'left':i===divisions?'right':'center';x.fillText((spectral.frequencyAt(i,divisions,s.centerHz,s.sampleRate)/1e6).toFixed(4),px,h-8);}
  const channelX=l+pw*(.5+(s.channelHz-s.centerHz)/s.sampleRate),hw=pw*12500/s.sampleRate;
@@ -125,3 +127,20 @@ $('closeAbout').onclick=()=>{$('about').hidden=true;$('aboutBackdrop').hidden=tr
 
 $('frequency').oninput=()=>{if(!active)drawIdle();};
 $('averaging').onchange=()=>{spectrumView.key='';if(active&&last.spectrum){prepareSpectrum(last);drawSpectrum(last);drawWaterfall(last);}};
+
+function addVoiceOption(id,value){if(!(typeof value==='number'&&Number.isFinite(value)&&Math.floor(value)===value)||value<1||value>16777215)return;const select=$(id);if(Array.prototype.some.call(select.options||select.children,o=>Number(o.value)===value))return;if(select.children.length>=129){const old=Array.prototype.filter.call(select.children,o=>Number(o.value)!==0&&o.value!==select.value)[0];if(old)select.removeChild(old);else return;}const option=document.createElement('option');option.value=String(value);option.textContent=(id==='talkgroup'?'TG ':'ID ')+value;select.appendChild(option);}
+function updateMute(){const disabled=!$('audio').checked,muted=$('muted').checked,button=$('audioMute');button.textContent=tr(disabled?'Enable audio':muted?'Unmute audio':'Mute audio');button.classList.toggle('muted',muted||disabled);button.setAttribute('aria-pressed',muted?'true':'false');}
+function audioChange(){updateMute();const c=settings();try{localStorage.setItem('config',JSON.stringify(c));}catch(e){}send('audio',c);}
+function updateVoice(s){
+ const known=Array.isArray(s.knownCalls)?s.knownCalls:[];for(const c of known){addVoiceOption('talkgroup',c.group);addVoiceOption('listenId',c.source);if(c.commType===0)addVoiceOption('listenId',c.address);}
+ const slots=Array.isArray(s.calls)?s.calls:[],listening=slots.filter(c=>c.slot===s.audioSelectedSlot)[0],decoded=listening||known.filter(c=>c.active&&(!s.audioFilterGroup||c.group===s.audioFilterGroup)&&(!s.audioFilterId||c.source===s.audioFilterId||(c.commType===0&&c.address===s.audioFilterId))).slice(-1)[0]||slots.filter(c=>c.address)[0]||{};
+ $('decodedTG').textContent=decoded.group||'—';$('decodedID').textContent=decoded.source||'—';$('decodedDest').textContent=decoded.address||'—';$('decodedVoice').textContent=(s.audioSelectedSlot?'TS'+s.audioSelectedSlot:'—')+' / '+(decoded.callId>=0?decoded.callId:'—');
+ $('callIdentity').textContent='TG '+(decoded.group||'—')+' · ID '+(decoded.source||'—')+(s.audioSelectedSlot?' · TS'+s.audioSelectedSlot:'');
+ let status=!s.running?'Audio stopped':s.audioEnabled===false?'Audio decoding disabled':s.audioMuted?'Muted · decoding continues':decoded.e2e===1||decoded.privacy===2?'Encrypted call · muted':s.audioOutputAvailable===false?'Audio output unavailable':s.audioSystemMuted?'Media stream is muted':s.audioMediaVolume===0?'Media volume is 0':s.audioFocus===false?'Audio focus unavailable':s.audioOutputError<0?'Audio output error':s.audioRecent?'Clear audio':s.audioFilterGroup||s.audioFilterId?'Waiting for selected TG / ID':'Waiting for clear voice';
+ const otherCarrier=decoded.carrierHz&&s.channelHz&&Math.abs(decoded.carrierHz-s.channelHz)>2500;if(status==='Waiting for clear voice'||status==='Waiting for selected TG / ID')if(otherCarrier)status='Voice on another carrier';
+ $('audioStatus').textContent=tr(status)+' · '+Number(s.audioSamples||0).toLocaleString(window.NexusI18n.language==='ro'?'ro-RO':'en-US')+' PCM · CRC '+(s.voiceCRCOK||0)+' / '+(s.voiceCRCFail||0)+(s.audioRoute?' · '+tr(s.audioRoute):'')+(s.audioMediaMax?' · VOL '+s.audioMediaVolume+'/'+s.audioMediaMax:'')+(s.audioOutputDropped?' · '+tr('Output drops')+' '+s.audioOutputDropped:'')+(status==='Voice on another carrier'?' · '+(decoded.carrierHz/1e6).toFixed(6)+' MHz':'');
+ updateMute();
+}
+$('audioMute').onclick=()=>{if(!$('audio').checked){$('audio').checked=true;$('muted').checked=false;}else $('muted').checked=!$('muted').checked;audioChange();};
+for(const id of ['talkgroup','listenId','slot','audio'])$(id).onchange=audioChange;
+$('state').onclick=()=>toast($('state').textContent);

@@ -12,6 +12,7 @@ int na_expect_epoch(void* handle,uint32_t epoch);
 int na_push(void* handle,const uint8_t* bytes,size_t count);
 const char* na_snapshot(void* handle);
 int na_set_audio(void* handle,int enabled,int slot);
+int na_set_audio_filter(void* handle,uint32_t group,uint32_t id);
 size_t na_audio(void* handle,int16_t* pcm,size_t capacity);
 // Offline CS16 input. Must not be mixed with a live USB session.
 int na_push_iq(void* handle,const int16_t* iq,size_t samples);

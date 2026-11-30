@@ -1,9 +1,9 @@
 {
-  "version": "v0.1.4-test.1",
+  "version": "v0.1.5-test.1",
   "applicationInputsCopiedUnchanged": [
     {
       "path": "CMakeLists.txt",
-      "sha256": "ffd3f250229362b3ca24967725a86630d9ed5463e8e6e35fd32ce067137c8012"
+      "sha256": "a99c9c61471f3acf70e7ff5562502e5e8e11ed46f01128fdfef89332b31470d2"
     },
     {
       "path": "android/app/src/main/AndroidManifest.xml",
@@ -11,11 +11,11 @@
     },
     {
       "path": "android/app/src/main/java/org/nexusanalyzer/MainActivity.java",
-      "sha256": "c64a0bb6e5e7df25d1a92f36ec4dd05d3af43d93913702d12a380454a886dad7"
+      "sha256": "a3e12ceb5cd7fa6f4334c53a4bdde22af2d1e2776a2f5602df1eb942e57ec4dd"
     },
     {
       "path": "android/app/src/main/java/org/nexusanalyzer/Native.java",
-      "sha256": "26cde7fdd7c89fc874e47792c47ce08318ad2afbe0740ad2d6b518bae070f3ba"
+      "sha256": "7535566831f77a9c958be331ed1fca2db2d3efcf1b4cf3ed01038c77228f9c7e"
     },
     {
       "path": "android/app/src/main/java/org/nexusanalyzer/Sx1255.java",
@@ -51,7 +51,7 @@
     },
     {
       "path": "ios/App/AudioOutput.swift",
-      "sha256": "be9176e65d6f3d5f52d7162ad4cedc056813c7c60f187a0afff34cd701ab40e3"
+      "sha256": "b47bbf3c21beee92aabf2b3417b4a593917f67d3494f83d9d75bcbf39147a7ef"
     },
     {
       "path": "ios/App/Bridge.h",
@@ -59,7 +59,7 @@
     },
     {
       "path": "ios/App/NexusAnalyzerApp.swift",
-      "sha256": "8408d82f78f62db5be078f63af6118e17c275521833281081334c62a003130c9"
+      "sha256": "026c75ea20ebfb142f483500ede934a10393016eaf6ab3d01f7e4197afd137ff"
     },
     {
       "path": "ios/NexusAnalyzer.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
@@ -99,7 +99,7 @@
     },
     {
       "path": "native/analyzer.h",
-      "sha256": "358fc2e2a059d1f53ba0a67bda5b5ae5d4394a684422ab1ce03e545be92d8b56"
+      "sha256": "789974079e548bafef2177089db57a1156798557bdc7ae69be667615db10226f"
     },
     {
       "path": "native/compat/core.h",
@@ -119,7 +119,7 @@
     },
     {
       "path": "native/jni.cpp",
-      "sha256": "59ae258d7d4d3e13474569f51b63e720f8094a444ab221397a09289894bdcecc"
+      "sha256": "416173994f3eb747c80cf97c818050271df09b41dd35300e545b26b101c3dfc9"
     },
     {
       "path": "package-lock.json",
@@ -191,7 +191,7 @@
     },
     {
       "path": "tools/render_previews.swift",
-      "sha256": "93bbf35649a94ce3cfd9a2270667b735d96a0e967028040f8cd91873d9a4649f"
+      "sha256": "e9299b977b38ff49eda057dc287869e7117105e8efd650b938ed2a06e2776074"
     },
     {
       "path": "ui/NOTICE.html",
@@ -199,7 +199,7 @@
     },
     {
       "path": "ui/style.css",
-      "sha256": "cd7c455241e6cff5566f098f9e219ebf350e8455d1faf2c22632d716c266a98a"
+      "sha256": "2b15481ad411e62272de016ae2d416536d6f27861b3469ee99362bf9765488a7"
     },
     {
       "path": "vendor/etsi-patches/README",
@@ -759,7 +759,7 @@
     },
     {
       "path": "vendor/tetra/decoder/lower_mac/tetra_lower_mac.c",
-      "sha256": "ddc5277bf86f0c9af93e4b1754ea4eda520d413d9470b12d3c89008637e1ff46"
+      "sha256": "a53c497e2e6c24730a965d75949d5979715ccf1b85327c08353eab20ef76d36d"
     },
     {
       "path": "vendor/tetra/decoder/lower_mac/tetra_rm3014.c",
@@ -831,7 +831,7 @@
     },
     {
       "path": "vendor/tetra/decoder/tetra_common.h",
-      "sha256": "c4e47c7e0884cb971edf3b7e26cc02b6b5c6a84e2433deff8a587a9e1819a0dc"
+      "sha256": "dd1cf72a466223b45d138da623e5f310a601faa9b922a067858770fe09964bd7"
     },
     {
       "path": "vendor/tetra/decoder/tetra_fragslot.h",
@@ -899,7 +899,7 @@
     },
     {
       "path": "vendor/tetra/decoder/tetra_upper_mac.c",
-      "sha256": "fa37d696885ee5f22d1c0e96215e1766d53cdc41d6b8f7f94610fdad5b79630d"
+      "sha256": "dd04369687f76441233d62a55c62ef51ec5c5874bd2dcc3fd1eb179386bb23ca"
     },
     {
       "path": "vendor/tetra/decoder/tetra_upper_mac.h",
@@ -976,6 +976,8 @@
     "android/app/build.gradle",
     "android/app/src/androidTest/java/org/nexusanalyzer/CpuProbe.java",
     "android/app/src/main/java/org/nexusanalyzer/AnalyzerService.java",
+    "android/app/src/main/java/org/nexusanalyzer/AudioPlayback.java",
+    "android/app/src/main/java/org/nexusanalyzer/AudioPrefs.java",
     "android/app/src/main/java/org/nexusanalyzer/RxSnapshot.java",
     "android/app/src/main/java/org/nexusanalyzer/UsbRxPipeline.java",
     "android/app/src/main/java/org/nexusanalyzer/UsbRxPump.java",
@@ -983,11 +985,13 @@
     "ios/NexusAnalyzer.xcodeproj/project.pbxproj",
     "ios/project.yml",
     "native/analyzer.cpp",
+    "native/audio_route.h",
     "package.json",
     "scripts/build_iphone.py",
     "scripts/test_all.py",
     "scripts/test_usb_rx.py",
     "tests/analyzer_test.cpp",
+    "tests/audio_route_test.cpp",
     "tests/java/org/nexusanalyzer/UsbRxTest.java",
     "tests/spectrum_test.cjs",
     "tests/ui_test.cjs",

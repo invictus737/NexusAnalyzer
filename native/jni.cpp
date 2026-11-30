@@ -9,3 +9,5 @@ extern "C" JNIEXPORT jint JNICALL Java_org_nexusanalyzer_Native_setAudio(JNIEnv*
 extern "C" JNIEXPORT jint JNICALL Java_org_nexusanalyzer_Native_audio(JNIEnv* e,jclass,jlong h,jshortArray out){int n=e->GetArrayLength(out);if(n>4096)return 0;int16_t pcm[4096];size_t count=na_audio(reinterpret_cast<void*>(h),pcm,n);e->SetShortArrayRegion(out,0,count,pcm);return int(count);}
 
 extern "C" JNIEXPORT jint JNICALL Java_org_nexusanalyzer_Native_expectEpoch(JNIEnv*,jclass,jlong h,jint epoch){return na_expect_epoch(reinterpret_cast<void*>(h),uint32_t(epoch));}
+
+extern "C" JNIEXPORT jint JNICALL Java_org_nexusanalyzer_Native_setAudioFilter(JNIEnv*,jclass,jlong h,jint group,jint id){return na_set_audio_filter(reinterpret_cast<void*>(h),uint32_t(group),uint32_t(id));}

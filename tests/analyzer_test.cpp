@@ -23,16 +23,17 @@ void transport(){
  h=na_create(250000,435050000,435000000,1024,5,1,0);b=frame(0,0);check(na_push(h,b.data(),b.size())==0,"frame rejected");auto next=frame(1,256);put(next,8,13);put(next,36,crc(next.data(),36));check(na_push(h,next.data(),next.size())<0,"epoch accepted");na_destroy(h);
  std::cout<<"PASS transport fragments, CRC, gap, epoch, single ownership\n";
 }
+void adc(){void* h=na_create(250000,435000000,435000000,1024,10,1,0);check(h,"ADC test create");std::array<int16_t,1024> iq{};iq[0]=32767;check(na_push_iq(h,iq.data(),512)==0,"ADC test feed");auto j=json::parse(na_snapshot(h));check(j["adcRailSamples"]==1,"raw ADC near-rail count");check(j["peakDbfs"].get<double>()>-.01,"raw ADC peak lost after filtering");check(json::parse(na_snapshot(h))["peakDbfs"].is_null(),"stale ADC peak presented as fresh");na_destroy(h);std::cout<<"PASS raw ADC peak/near-rail diagnostics and stale-peak validity\n";}
 void spectrum(){void* h=na_create(250000,435050000,435000000,2048,10,0,0);check(h,"tone create");std::vector<int16_t> iq(8192);uint64_t t=0;
  for(int block=0;block<20;block++){for(int i=0;i<4096;i++,t++){double a=2*3.141592653589793*25000*t/250000;iq[2*i]=int16_t(16000*cos(a));iq[2*i+1]=int16_t(16000*sin(a));}check(na_push_iq(h,iq.data(),4096)==0,"tone feed");}
  auto j=json::parse(na_snapshot(h));auto p=j["spectrum"].get<std::vector<double>>();int k=int(std::max_element(p.begin(),p.end())-p.begin());double hz=(k-1024)*250000./2048;check(abs(hz-25000)<125,"spectrum axis error");double power=0;for(double db:p)power+=pow(10,db/10);check(abs(10*log10(power)-20*log10(16000./32768))<.15,"dBFS normalization");check(j["merDb"].is_null(),"unsynced MER shown");na_destroy(h);std::cout<<"PASS spectrum FFT shift, tone frequency, dBFS normalization, metric validity\n";}
-void fixture(const char* path,int fs,bool speech,bool viaWire=false,bool zeroIF=false){
+void fixture(const char* path,int fs,bool speech,bool viaWire=false,bool zeroIF=false,uint32_t filter=0){
  std::ifstream f(path,std::ios::binary);check(bool(f),"fixture absent");std::vector<uint8_t> wav((std::istreambuf_iterator<char>(f)),{});size_t at=12,offset=0,length=0;for(;at+8<=wav.size();){uint32_t n=u32(wav.data()+at+4);if(!memcmp(wav.data()+at,"data",4)){offset=at+8;length=n;break;}at+=8+n+(n&1);}check(offset&&offset+length<=wav.size(),"bad WAV");
  // Upstream fixture: stereo CS16 at 32 kS/s, carrier -3 kHz.
  int gcd=std::gcd(32000,fs),interp=fs/gcd,decim=32000/gcd;
  auto taps=dsp::taps::lowPass(12500,3000,32000.*interp);for(unsigned j=0;j<taps.size;j++)taps.taps[j]*=interp;
  dsp::multirate::PolyphaseResampler<dsp::complex_t> up;up.init(nullptr,interp,decim,taps);
- void* h=na_create(fs,zeroIF?438237500:438240500,438237500,2048,10,zeroIF?1:0,0);check(h,"fixture create");check(na_set_audio(h,1,0)==0,"audio config");if(viaWire)check(na_expect_epoch(h,12)==0,"expected epoch rejected");
+ void* h=na_create(fs,zeroIF?438237500:438240500,438237500,2048,10,zeroIF?1:0,0);check(h,"fixture create");check(na_set_audio(h,1,0)==0,"audio config");check(na_set_audio_filter(h,filter,0)==0,"audio filter config");if(viaWire)check(na_expect_epoch(h,12)==0,"expected epoch rejected");
  std::array<dsp::complex_t,128> in;std::array<dsp::complex_t,4096> out;std::array<int16_t,8192> iq;std::array<int16_t,960> pcm;
  std::vector<int16_t> captured;
  std::array<int16_t,512> wireIQ{};size_t wireCount=0;uint64_t wireSample=0;uint32_t wireSequence=0;
@@ -62,4 +63,4 @@ void fixture(const char* path,int fs,bool speech,bool viaWire=false,bool zeroIF=
  }
  na_set_audio(h,0,1);check(na_audio(h,pcm.data(),pcm.size())==0,"mute did not drain audio");na_destroy(h);dsp::taps::free(taps);std::cout<<"PASS synthetic TETRA signaling, Tracer, audio policy, mute @ "<<fs<<"\n";
 }
-int main(int argc,char** argv){try{transport();spectrum();check(argc==4,"fixture paths required");fixture(argv[1],250000,false);fixture(argv[1],500000,false);fixture(argv[2],250000,true);fixture(argv[2],500000,true);fixture(argv[3],250000,false);fixture(argv[2],250000,true,true);fixture(argv[2],250000,true,true,true);fixture(argv[2],500000,true,false,true);}catch(const std::exception& e){std::cerr<<"FAIL "<<e.what()<<"\n";return 1;}}
+int main(int argc,char** argv){try{transport();adc();spectrum();check(argc==4,"fixture paths required");fixture(argv[1],250000,false);fixture(argv[1],500000,false);fixture(argv[2],250000,true);fixture(argv[2],500000,true);fixture(argv[3],250000,false);fixture(argv[2],250000,true,true);fixture(argv[2],250000,true,true,true);fixture(argv[2],500000,true,false,true);fixture(argv[2],250000,false,true,false,0xffffff);}catch(const std::exception& e){std::cerr<<"FAIL "<<e.what()<<"\n";return 1;}}

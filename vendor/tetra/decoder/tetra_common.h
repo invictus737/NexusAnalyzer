@@ -385,7 +385,7 @@ struct tetra_mac_state {
 	void (*put_voice_data)(void* ctx, int count, int16_t* data);
 	/* called for every addressed MAC-RESOURCE PDU (subscriber activity) */
 	void (*addr_cb)(void* ctx, uint8_t addr_type, uint32_t ssi, uint8_t usage_marker,
-			uint16_t event_label, uint8_t tn, uint8_t encr_mode, uint8_t chan_alloc);
+			uint16_t event_label, uint8_t tn, uint8_t encr_mode, uint8_t chan_alloc, uint32_t allocation_hz);
 	void* addr_cb_ctx;
 	/* decoded layer 3 messages (struct tetra_l3_event *) */
 	void (*l3_cb)(void* ctx, const struct tetra_l3_event* ev);

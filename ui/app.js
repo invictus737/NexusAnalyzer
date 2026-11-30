@@ -79,7 +79,7 @@ var tr = function tr(s) {
 var $ = function $(id) {
     return document.getElementById(id);
   },
-  ids = ['frequency', 'rate', 'gain', 'fft', 'fps', 'ppm', 'top', 'bottom', 'dc', 'invert', 'audio', 'slot', 'averaging', 'reference', 'referenceDbm', 'language'];
+  ids = ['frequency', 'rate', 'gain', 'fft', 'fps', 'ppm', 'top', 'bottom', 'dc', 'invert', 'audio', 'slot', 'talkgroup', 'listenId', 'muted', 'averaging', 'reference', 'referenceDbm', 'language'];
 var traceDirty = false;
 var trace = [],
   traceId = 0,
@@ -112,36 +112,52 @@ function send(action, config) {
     if (action === 'stop') Nexus.stop();
     if (action === 'export') Nexus.exportTrace(JSON.stringify(config));
     if (action === 'save') Nexus.saveSettings(JSON.stringify(config));
+    if (action === 'audio' && typeof Nexus.audio === 'function') Nexus.audio(JSON.stringify(config));
   }
 }
 function settings() {
   var c = {};
-  for (var _i = 0, _ids = ids; _i < _ids.length; _i++) {
-    var id = _ids[_i];
-    c[id] = id === 'language' ? $(id).value : $(id).type === 'checkbox' ? $(id).checked : $(id).type === 'number' || $(id).tagName === 'SELECT' ? Number($(id).value) : $(id).value;
-  }
-  c.profile = profile;
-  return c;
-}
-function restore(c) {
-  window.NexusI18n.apply(c.language === 'ro' ? 'ro' : 'en');
   var _iterator = _createForOfIteratorHelper(ids),
     _step;
   try {
     for (_iterator.s(); !(_step = _iterator.n()).done;) {
       var id = _step.value;
-      if (c[id] !== undefined) {
-        if ($(id).type === 'checkbox') $(id).checked = !!c[id];else $(id).value = c[id];
-      }
+      c[id] = id === 'language' ? $(id).value : $(id).type === 'checkbox' ? $(id).checked : $(id).type === 'number' || $(id).tagName === 'SELECT' ? Number($(id).value) : $(id).value;
     }
   } catch (err) {
     _iterator.e(err);
   } finally {
     _iterator.f();
   }
+  c.profile = profile;
+  c.audioRoutingVersion = 1;
+  return c;
+}
+function restore(c) {
+  if (!c.audioRoutingVersion && (c.slot === undefined || Number(c.slot) === 1)) c.slot = 0;
+  for (var _i = 0, _arr = ['talkgroup', 'listenId']; _i < _arr.length; _i++) {
+    var id = _arr[_i];
+    if (Number(c[id]) > 0) addVoiceOption(id, Number(c[id]));
+  }
+  window.NexusI18n.apply(c.language === 'ro' ? 'ro' : 'en');
+  var _iterator2 = _createForOfIteratorHelper(ids),
+    _step2;
+  try {
+    for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
+      var _id = _step2.value;
+      if (c[_id] !== undefined) {
+        if ($(_id).type === 'checkbox') $(_id).checked = !!c[_id];else $(_id).value = c[_id];
+      }
+    }
+  } catch (err) {
+    _iterator2.e(err);
+  } finally {
+    _iterator2.f();
+  }
   $('language').value = window.NexusI18n.language;
   profile = c.profile || {};
   showProfile();
+  updateMute();
 }
 window.nexusSettings = function (c) {
   return restore(c);
@@ -179,20 +195,22 @@ window.nexusReceive = function (s) {
   $('led').className = active && !s.fault ? 'on' : '';
   $('start').disabled = active;
   $('stop').disabled = !active;
-  for (var _i2 = 0, _arr = ['frequency', 'rate', 'gain', 'fft', 'fps', 'ppm', 'dc', 'invert', 'audio', 'slot']; _i2 < _arr.length; _i2++) {
-    var id = _arr[_i2];
+  for (var _i2 = 0, _arr2 = ['frequency', 'rate', 'gain', 'fft', 'fps', 'ppm', 'dc', 'invert']; _i2 < _arr2.length; _i2++) {
+    var id = _arr2[_i2];
     $(id).disabled = active;
   }
   $('integrity').textContent = s.fault ? tr('Invalid stream') : active ? tr('Transport CRC verified') : tr('Stream stopped');
   $('sync').className = active && s.locked ? 'locked' : '';
   $('sync').textContent = active && s.locked ? tr('TETRA SYNCHRONIZED') : tr('NOT SYNCHRONIZED');
-  for (var _i3 = 0, _arr2 = [['mer', 'merDb', 1], ['evm', 'evmPct', 1], ['ber', 'berPct', 3], ['peak', 'peakDbfs', 1]]; _i3 < _arr2.length; _i3++) {
-    var _arr2$_i = _slicedToArray(_arr2[_i3], 3),
-      _id = _arr2$_i[0],
-      key = _arr2$_i[1],
-      n = _arr2$_i[2];
-    metric(_id, active ? s[key] : null, n);
+  for (var _i3 = 0, _arr3 = [['mer', 'merDb', 1], ['evm', 'evmPct', 1], ['ber', 'berPct', 3], ['peak', 'peakDbfs', 1]]; _i3 < _arr3.length; _i3++) {
+    var _arr3$_i = _slicedToArray(_arr3[_i3], 3),
+      _id2 = _arr3$_i[0],
+      key = _arr3$_i[1],
+      n = _arr3$_i[2];
+    metric(_id2, active ? s[key] : null, n);
   }
+  $('adcHint').textContent = s.adcRailSamples ? tr('ADC near rail') + ' · ' + s.adcRailSamples : tr('dBFS · watch levels above −1');
+  $('adcHint').classList.toggle('overload', !!s.adcRailSamples);
   $('network').textContent = active && s.mcc != null ? s.mcc + ' / ' + s.mnc : '—';
   metric('cc', active ? s.cc : null, 0);
   metric('la', active ? s.la : null, 0);
@@ -209,7 +227,7 @@ window.nexusReceive = function (s) {
   $('powerUnit').textContent = pp ? tr('dBm · user profile') : tr('dBFS · RRC 0.35');
   $('calibration').textContent = pp ? tr('User-measured level profile · ') + pp.date : tr('Relative levels · no absolute calibration');
   $('samples').textContent = Number(s.samples || 0).toLocaleString(window.NexusI18n.language === 'ro' ? 'ro-RO' : 'en-US');
-  $('audioStatus').textContent = tr('Clear audio · ') + Number(s.audioSamples || 0).toLocaleString(window.NexusI18n.language === 'ro' ? 'ro-RO' : 'en-US') + tr(' PCM samples · voice CRC ') + (s.voiceCRCOK || 0) + ' / ' + (s.voiceCRCFail || 0) + tr(' · queue drops ') + (s.audioDropped || 0);
+  updateVoice(s);
   if (Array.isArray(s.trace) && s.trace.length) {
     if (s.traceCount < traceId) {
       traceSession++;
@@ -219,20 +237,20 @@ window.nexusReceive = function (s) {
       return e.id > traceId;
     });
     if (fresh.length && fresh[0].id > traceId + 1) traceMissed += fresh[0].id - traceId - 1;
-    var _iterator2 = _createForOfIteratorHelper(fresh),
-      _step2;
+    var _iterator3 = _createForOfIteratorHelper(fresh),
+      _step3;
     try {
-      for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
-        var e = _step2.value;
+      for (_iterator3.s(); !(_step3 = _iterator3.n()).done;) {
+        var e = _step3.value;
         trace.push(_objectSpread(_objectSpread({}, e), {}, {
           session: traceSession
         }));
         traceId = e.id;
       }
     } catch (err) {
-      _iterator2.e(err);
+      _iterator3.e(err);
     } finally {
-      _iterator2.f();
+      _iterator3.f();
     }
     if (trace.length > 2000) {
       traceMissed += trace.length - 2000;
@@ -327,8 +345,8 @@ function centerReadout(x, width, frequency) {
   x.fillText('CF ' + (frequency / 1e6).toFixed(6) + ' MHz', width / 2, 18);
 }
 function drawIdle() {
-  for (var _i4 = 0, _arr3 = ['spectrumCanvas', 'waterfall', 'constellation']; _i4 < _arr3.length; _i4++) {
-    var id = _arr3[_i4];
+  for (var _i4 = 0, _arr4 = ['spectrumCanvas', 'waterfall', 'constellation']; _i4 < _arr4.length; _i4++) {
+    var id = _arr4[_i4];
     var z = canvas(id);
     if (!z) continue;
     z.x.fillStyle = '#06121b';
@@ -368,8 +386,9 @@ function drawSpectrum(s) {
   centerReadout(x, w, s.centerHz);
   x.font = '9px Menlo,Consolas,monospace';
   x.lineWidth = 1 / d;
-  for (var i = 0; i <= 5; i++) {
-    var y = t + ph * i / 5;
+  var horizontalDivisions = Math.max(2, Math.min(5, Math.floor(ph / 22)));
+  for (var i = 0; i <= horizontalDivisions; i++) {
+    var y = t + ph * i / horizontalDivisions;
     x.strokeStyle = '#1d3542';
     x.beginPath();
     x.moveTo(l, y);
@@ -377,7 +396,7 @@ function drawSpectrum(s) {
     x.stroke();
     x.fillStyle = '#afc5cf';
     x.textAlign = 'right';
-    x.fillText(Math.round(hi - (hi - lo) * i / 5), l - 5, y + 3);
+    x.fillText(Math.round(hi - (hi - lo) * i / horizontalDivisions), l - 5, y + 3);
   }
   var divisions = pw < 360 ? 2 : 4;
   for (var _i5 = 0; _i5 <= divisions; _i5++) {
@@ -516,36 +535,36 @@ function drawConstellation(s) {
   x.arc(w / 2, h / 2, scale, 0, Math.PI * 2);
   x.stroke();
   x.fillStyle = s.locked ? '#80e843dd' : '#8ca4ad88';
-  var _iterator3 = _createForOfIteratorHelper(s.constellation || []),
-    _step3;
+  var _iterator4 = _createForOfIteratorHelper(s.constellation || []),
+    _step4;
   try {
-    for (_iterator3.s(); !(_step3 = _iterator3.n()).done;) {
-      var p = _step3.value;
+    for (_iterator4.s(); !(_step4 = _iterator4.n()).done;) {
+      var p = _step4.value;
       if (Number.isFinite(p[0]) && Number.isFinite(p[1])) x.fillRect(w / 2 + p[0] * scale, h / 2 - p[1] * scale, 2, 2);
     }
   } catch (err) {
-    _iterator3.e(err);
+    _iterator4.e(err);
   } finally {
-    _iterator3.f();
+    _iterator4.f();
   }
 }
-var _iterator4 = _createForOfIteratorHelper(Array.prototype.slice.call(document.querySelectorAll('[data-tab]'))),
-  _step4;
+var _iterator5 = _createForOfIteratorHelper(Array.prototype.slice.call(document.querySelectorAll('[data-tab]'))),
+  _step5;
 try {
   var _loop = function _loop() {
-    var b = _step4.value;
+    var b = _step5.value;
     b.onclick = function () {
-      var _iterator6 = _createForOfIteratorHelper(Array.prototype.slice.call(document.querySelectorAll('.tab,.tabs button'))),
-        _step6;
+      var _iterator8 = _createForOfIteratorHelper(Array.prototype.slice.call(document.querySelectorAll('.tab,.tabs button'))),
+        _step8;
       try {
-        for (_iterator6.s(); !(_step6 = _iterator6.n()).done;) {
-          var t = _step6.value;
+        for (_iterator8.s(); !(_step8 = _iterator8.n()).done;) {
+          var t = _step8.value;
           t.classList.remove('active');
         }
       } catch (err) {
-        _iterator6.e(err);
+        _iterator8.e(err);
       } finally {
-        _iterator6.f();
+        _iterator8.f();
       }
       b.classList.add('active');
       $(b.dataset.tab).classList.add('active');
@@ -561,13 +580,13 @@ try {
       } else drawIdle();
     };
   };
-  for (_iterator4.s(); !(_step4 = _iterator4.n()).done;) {
+  for (_iterator5.s(); !(_step5 = _iterator5.n()).done;) {
     _loop();
   }
 } catch (err) {
-  _iterator4.e(err);
+  _iterator5.e(err);
 } finally {
-  _iterator4.f();
+  _iterator5.f();
 }
 $('settingsButton').onclick = function () {
   return $('settings').hidden = false, $('settingsBackdrop').hidden = false;
@@ -681,11 +700,11 @@ function renderTrace() {
   var filter = $('traceFilter').value.toLowerCase(),
     rows = $('traceRows');
   while (rows.firstChild) rows.removeChild(rows.firstChild);
-  var _iterator5 = _createForOfIteratorHelper(trace.slice().reverse()),
-    _step5;
+  var _iterator6 = _createForOfIteratorHelper(trace.slice().reverse()),
+    _step6;
   try {
-    for (_iterator5.s(); !(_step5 = _iterator5.n()).done;) {
-      var e = _step5.value;
+    for (_iterator6.s(); !(_step6 = _iterator6.n()).done;) {
+      var e = _step6.value;
       if (filter && JSON.stringify(e).toLowerCase().indexOf(filter) < 0) continue;
       var _tr = document.createElement('tr');
       if (e.encrypted > 0) _tr.className = 'encrypted';
@@ -700,9 +719,9 @@ function renderTrace() {
       if (rows.children.length >= 500) break;
     }
   } catch (err) {
-    _iterator5.e(err);
+    _iterator6.e(err);
   } finally {
-    _iterator5.f();
+    _iterator6.f();
   }
   $('traceCount').textContent = trace.length + tr(' messages');
   $('traceInfo').textContent = tr('Relative IQ time at the decode block · up to 500 rows shown / 2,000 retained · ') + traceMissed + tr(' events missed or removed.');
@@ -756,4 +775,87 @@ $('averaging').onchange = function () {
     drawSpectrum(last);
     drawWaterfall(last);
   }
+};
+function addVoiceOption(id, value) {
+  if (!(typeof value === 'number' && Number.isFinite(value) && Math.floor(value) === value) || value < 1 || value > 16777215) return;
+  var select = $(id);
+  if (Array.prototype.some.call(select.options || select.children, function (o) {
+    return Number(o.value) === value;
+  })) return;
+  if (select.children.length >= 129) {
+    var old = Array.prototype.filter.call(select.children, function (o) {
+      return Number(o.value) !== 0 && o.value !== select.value;
+    })[0];
+    if (old) select.removeChild(old);else return;
+  }
+  var option = document.createElement('option');
+  option.value = String(value);
+  option.textContent = (id === 'talkgroup' ? 'TG ' : 'ID ') + value;
+  select.appendChild(option);
+}
+function updateMute() {
+  var disabled = !$('audio').checked,
+    muted = $('muted').checked,
+    button = $('audioMute');
+  button.textContent = tr(disabled ? 'Enable audio' : muted ? 'Unmute audio' : 'Mute audio');
+  button.classList.toggle('muted', muted || disabled);
+  button.setAttribute('aria-pressed', muted ? 'true' : 'false');
+}
+function audioChange() {
+  updateMute();
+  var c = settings();
+  try {
+    localStorage.setItem('config', JSON.stringify(c));
+  } catch (e) {}
+  send('audio', c);
+}
+function updateVoice(s) {
+  var known = Array.isArray(s.knownCalls) ? s.knownCalls : [];
+  var _iterator7 = _createForOfIteratorHelper(known),
+    _step7;
+  try {
+    for (_iterator7.s(); !(_step7 = _iterator7.n()).done;) {
+      var c = _step7.value;
+      addVoiceOption('talkgroup', c.group);
+      addVoiceOption('listenId', c.source);
+      if (c.commType === 0) addVoiceOption('listenId', c.address);
+    }
+  } catch (err) {
+    _iterator7.e(err);
+  } finally {
+    _iterator7.f();
+  }
+  var slots = Array.isArray(s.calls) ? s.calls : [],
+    listening = slots.filter(function (c) {
+      return c.slot === s.audioSelectedSlot;
+    })[0],
+    decoded = listening || known.filter(function (c) {
+      return c.active && (!s.audioFilterGroup || c.group === s.audioFilterGroup) && (!s.audioFilterId || c.source === s.audioFilterId || c.commType === 0 && c.address === s.audioFilterId);
+    }).slice(-1)[0] || slots.filter(function (c) {
+      return c.address;
+    })[0] || {};
+  $('decodedTG').textContent = decoded.group || '—';
+  $('decodedID').textContent = decoded.source || '—';
+  $('decodedDest').textContent = decoded.address || '—';
+  $('decodedVoice').textContent = (s.audioSelectedSlot ? 'TS' + s.audioSelectedSlot : '—') + ' / ' + (decoded.callId >= 0 ? decoded.callId : '—');
+  $('callIdentity').textContent = 'TG ' + (decoded.group || '—') + ' · ID ' + (decoded.source || '—') + (s.audioSelectedSlot ? ' · TS' + s.audioSelectedSlot : '');
+  var status = !s.running ? 'Audio stopped' : s.audioEnabled === false ? 'Audio decoding disabled' : s.audioMuted ? 'Muted · decoding continues' : decoded.e2e === 1 || decoded.privacy === 2 ? 'Encrypted call · muted' : s.audioOutputAvailable === false ? 'Audio output unavailable' : s.audioSystemMuted ? 'Media stream is muted' : s.audioMediaVolume === 0 ? 'Media volume is 0' : s.audioFocus === false ? 'Audio focus unavailable' : s.audioOutputError < 0 ? 'Audio output error' : s.audioRecent ? 'Clear audio' : s.audioFilterGroup || s.audioFilterId ? 'Waiting for selected TG / ID' : 'Waiting for clear voice';
+  var otherCarrier = decoded.carrierHz && s.channelHz && Math.abs(decoded.carrierHz - s.channelHz) > 2500;
+  if (status === 'Waiting for clear voice' || status === 'Waiting for selected TG / ID') if (otherCarrier) status = 'Voice on another carrier';
+  $('audioStatus').textContent = tr(status) + ' · ' + Number(s.audioSamples || 0).toLocaleString(window.NexusI18n.language === 'ro' ? 'ro-RO' : 'en-US') + ' PCM · CRC ' + (s.voiceCRCOK || 0) + ' / ' + (s.voiceCRCFail || 0) + (s.audioRoute ? ' · ' + tr(s.audioRoute) : '') + (s.audioMediaMax ? ' · VOL ' + s.audioMediaVolume + '/' + s.audioMediaMax : '') + (s.audioOutputDropped ? ' · ' + tr('Output drops') + ' ' + s.audioOutputDropped : '') + (status === 'Voice on another carrier' ? ' · ' + (decoded.carrierHz / 1e6).toFixed(6) + ' MHz' : '');
+  updateMute();
+}
+$('audioMute').onclick = function () {
+  if (!$('audio').checked) {
+    $('audio').checked = true;
+    $('muted').checked = false;
+  } else $('muted').checked = !$('muted').checked;
+  audioChange();
+};
+for (var _i7 = 0, _arr5 = ['talkgroup', 'listenId', 'slot', 'audio']; _i7 < _arr5.length; _i7++) {
+  var id = _arr5[_i7];
+  $(id).onchange = audioChange;
+}
+$('state').onclick = function () {
+  return toast($('state').textContent);
 };

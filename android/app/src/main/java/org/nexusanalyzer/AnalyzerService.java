@@ -10,6 +10,8 @@ import java.nio.*;
 public final class AnalyzerService extends Service {
  static volatile String snapshot="{\"state\":\"Stopped · connect NexusSDR\",\"running\":false}";
  static volatile boolean running=false;
+ private static volatile AudioPrefs requestedAudio;
+ static void updateAudio(String json)throws Exception{requestedAudio=new AudioPrefs(new JSONObject(json));}
  private volatile boolean stop; private Thread worker; private volatile UsbRxPump activeInput;
  static void setStatus(String text,boolean active){try{snapshot=new JSONObject().put("state",text).put("running",active).toString();}catch(Exception ignored){}}
  public IBinder onBind(Intent i){return null;}
@@ -31,9 +33,9 @@ public final class AnalyzerService extends Service {
   if(n!=expected)throw new IOException("USB control "+op+": "+n+" / "+expected);
  }
  private void receive(String settings){
-  UsbDeviceConnection c=null;UsbInterface iface=null;long core=0;PowerManager.WakeLock wake=null;AudioTrack audio=null;UsbRxPump input=null;
+  UsbDeviceConnection c=null;UsbInterface iface=null;long core=0;PowerManager.WakeLock wake=null;AudioPlayback audio=null;UsbRxPump input=null;AudioPrefs appliedAudio=null;
   try{
-   JSONObject cfg=new JSONObject(settings);int rate=cfg.optInt("rate",250000),fft=cfg.optInt("fft",2048),fps=cfg.optInt("fps",10);
+   JSONObject cfg=new JSONObject(settings);requestedAudio=new AudioPrefs(cfg);int rate=cfg.optInt("rate",250000),fft=cfg.optInt("fft",2048),fps=cfg.optInt("fps",10);
    double mhz=cfg.optDouble("frequency",435),gain=cfg.optDouble("gain",36),ppm=cfg.optDouble("ppm",0);
    if(!Double.isFinite(mhz)||mhz<400.1||mhz>509.9||!Double.isFinite(ppm)||Math.abs(ppm)>100||!Double.isFinite(gain)||gain<0||gain>78)throw new IOException("Invalid RF settings");
    if(rate!=250000&&rate!=500000)throw new IOException("Invalid IQ sample rate");
@@ -57,11 +59,9 @@ public final class AnalyzerService extends Service {
    if(core==0)throw new IOException("The TETRA core could not start");
    byte[] activeCaps=new byte[64];command(c,1,0,activeCaps,64);ByteBuffer ac=ByteBuffer.wrap(activeCaps).order(ByteOrder.LITTLE_ENDIAN);
    if(ac.getInt(0)!=0x5043324e||ac.getInt(36)!=rate||Native.expectEpoch(core,ac.getInt(40))!=0)throw new IOException("Invalid configured epoch or sample rate");
-   boolean enabled=cfg.optBoolean("audio",true);int slot=cfg.optInt("slot",1);
-   if(Native.setAudio(core,enabled,slot)!=0)throw new IOException("Invalid audio timeslot");
-   if(enabled){int min=AudioTrack.getMinBufferSize(8000,AudioFormat.CHANNEL_OUT_MONO,AudioFormat.ENCODING_PCM_16BIT);
-    audio=new AudioTrack(AudioManager.STREAM_MUSIC,8000,AudioFormat.CHANNEL_OUT_MONO,AudioFormat.ENCODING_PCM_16BIT,Math.max(min*2,3200),AudioTrack.MODE_STREAM);
-    if(audio.getState()!=AudioTrack.STATE_INITIALIZED)throw new IOException("Audio output unavailable");audio.play();}
+   appliedAudio=requestedAudio;
+   if(Native.setAudio(core,appliedAudio.enabled,appliedAudio.slot)!=0||Native.setAudioFilter(core,appliedAudio.group,appliedAudio.id)!=0)throw new IOException("Invalid audio selection");
+   try{audio=new AudioPlayback(this);audio.apply(appliedAudio,true);audio.awaitPrepared(1000);}catch(Exception audioError){if(audio!=null){try{audio.close();}catch(Exception ignored){}}audio=null;android.util.Log.e("NexusAnalyzer","Audio output unavailable; RX continues",audioError);}
    // Resolve cold JSON/number-formatting classes while firmware DMA is stopped.
    // Discard this warmup: it must not publish RX-active state before START.
    RxSnapshot.running(Native.snapshot(core),gain,ppm,0,0,0);
@@ -77,22 +77,30 @@ public final class AnalyzerService extends Service {
    if(stop)throw new IOException("Reception stopped before START");
    command(c,3,0,null,0);long next=0,last=SystemClock.elapsedRealtime(),statusAt=last,wakeAt=last;
    while(!stop){
+    AudioPrefs wanted=requestedAudio;
+    if(wanted!=null&&wanted!=appliedAudio){
+     boolean routeChanged=appliedAudio==null||wanted.enabled!=appliedAudio.enabled||wanted.slot!=appliedAudio.slot||wanted.group!=appliedAudio.group||wanted.id!=appliedAudio.id;
+     if(Native.setAudio(core,wanted.enabled,wanted.slot)!=0||Native.setAudioFilter(core,wanted.group,wanted.id)!=0)throw new IOException("Invalid audio selection");
+     if(audio!=null)try{audio.apply(wanted,routeChanged);}catch(Exception audioError){android.util.Log.e("NexusAnalyzer","Live audio output failed; RX continues",audioError);try{audio.close();}catch(Exception ignored){}audio=null;}appliedAudio=wanted;
+    }
     UsbRxPipeline.Chunk chunk=input.next(50);
     int n=chunk==null?0:chunk.count;
     long now=SystemClock.elapsedRealtime();
     if(now-wakeAt>=30_000){wake.acquire(60_000);wakeAt=now;}
     try{if(n>0){last=now;if(Native.push(core,chunk.bytes,n)!=0)throw new IOException(new JSONObject(Native.snapshot(core)).optString("error","N2IQ invalid")+" [USB queue high-water="+input.highWater()+", bytes="+input.receivedBytes()+"]");}}
     finally{if(chunk!=null)input.release(chunk);}
-    if(audio!=null){int count=Native.audio(core,pcm);if(count>0)audio.write(pcm,0,count,AudioTrack.WRITE_NON_BLOCKING);}
+    int count=Native.audio(core,pcm);if(audio!=null&&count>0)audio.write(pcm,count);
     if(now-last>1000)throw new IOException("IQ stream lost or USB disconnected");
-    if(now>=next){snapshot=RxSnapshot.running(Native.snapshot(core),gain,ppm,input.queued(),input.highWater(),input.receivedBytes());next=now+1000/fps;}
+    if(now>=next){String view=RxSnapshot.running(Native.snapshot(core),gain,ppm,input.queued(),input.highWater(),input.receivedBytes());
+     if(audio!=null)audio.refresh();
+     snapshot=view.substring(0,view.length()-1)+",\"audioMuted\":"+(appliedAudio!=null&&appliedAudio.muted)+",\"audioOutputAvailable\":"+(audio!=null)+",\"audioSystemMuted\":"+(audio!=null&&audio.systemMuted)+",\"audioFocus\":"+(audio!=null&&audio.focused())+",\"audioMediaVolume\":"+(audio==null?0:audio.volume)+",\"audioMediaMax\":"+(audio==null?0:audio.maxVolume)+",\"audioOutputQueued\":"+(audio==null?0:audio.queued)+",\"audioOutputDropped\":"+(audio==null?0:audio.dropped)+",\"audioOutputError\":"+(audio==null?0:audio.error)+",\"audioRoute\":\""+(audio==null?"Unavailable":audio.route)+"\"}";next=now+1000/fps;}
     if(now-statusAt>=500){byte[] status=new byte[64];command(c,5,0,status,64);ByteBuffer st=ByteBuffer.wrap(status).order(ByteOrder.LITTLE_ENDIAN);if(st.getInt(0)!=0x5453324e||st.getInt(8)!=2||st.getInt(12)!=0)throw new IOException("NexusSDR STATUS fault [state="+st.getInt(8)+", error="+st.getInt(12)+", rate="+st.getInt(20)+", epoch="+st.getInt(16)+"]");statusAt=now;}
    }
    setStatus("Stopping RX…",false);
   }catch(Exception e){android.util.Log.e("NexusAnalyzer","RX startup/stream failed",e);setStatus(e.getMessage()==null?e.toString():e.getMessage(),false);}
   finally{
    if(c!=null){try{command(c,4,0,null,0);byte[] stopped=new byte[64];command(c,5,0,stopped,64);ByteBuffer off=ByteBuffer.wrap(stopped).order(ByteOrder.LITTLE_ENDIAN);if(off.getInt(0)!=0x5453324e||off.getInt(8)!=0||off.getInt(12)!=0)throw new IOException("NexusSDR STOP was not confirmed");if(stop)setStatus("Stopped · STOP/IDLE confirmed",false);}catch(Exception e){setStatus("Hardware stop was not confirmed · "+e.getMessage(),false);}/* STOP powers off the RF rail; SPI after STOP could power it up again. */if(input!=null&&!input.finish(1500)){android.util.Log.e("NexusAnalyzer","USB request drain unconfirmed; closing stopped connection");c.close();input.finish(500);}if(iface!=null)c.releaseInterface(iface);c.close();}
-   if(audio!=null){audio.pause();audio.flush();audio.release();}
+   if(audio!=null)audio.close();
    if(core!=0)Native.destroy(core);if(wake!=null&&wake.isHeld())wake.release();activeInput=null;running=false;stopForeground(true);stopSelf();
   }
  }

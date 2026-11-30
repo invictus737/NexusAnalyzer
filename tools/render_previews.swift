@@ -7,7 +7,7 @@ let destination=URL(fileURLWithPath:CommandLine.arguments[2])
 struct Shot {let platform:String;let orientation:String;let width:Int;let height:Int;let tab:String}
 final class Renderer:NSObject,WKNavigationDelegate,WKScriptMessageHandler {
  var shots:[Shot]=[];var index=0;var web:WKWebView!;var host:NSWindow!;var receipt:[[String:Any]]=[]
- override init(){super.init();for platform in ["iOS","Android"]{for orientation in ["portret","landscape"]{let size=orientation=="portret" ? (390,844):(844,390);for tab in ["spectrum","tetra","tracer","settings","about"]{shots.append(Shot(platform:platform,orientation:orientation,width:size.0,height:size.1,tab:tab))}}}}
+ override init(){super.init();for platform in ["iOS","Android"]{for orientation in ["portret","landscape"]{let size=platform=="Android" ? (orientation=="portret" ? (360,664):(692,336)):(orientation=="portret" ? (390,844):(844,390));for tab in ["spectrum","tetra","tracer","settings","about"]{shots.append(Shot(platform:platform,orientation:orientation,width:size.0,height:size.1,tab:tab))}}}}
  func userContentController(_ controller:WKUserContentController,didReceive message:WKScriptMessage){} // Preview has no native commands.
  func next(){
   guard index<shots.count else{do{let data=try JSONSerialization.data(withJSONObject:receipt,options:[.prettyPrinted,.sortedKeys]);try data.write(to:destination.appendingPathComponent("manifest.json"));}catch{fputs("\(error)\n",stderr);exit(1)};NSApp.terminate(nil);return}
