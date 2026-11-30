@@ -4,11 +4,21 @@
 
 A local, receive-only NexusSDR companion for Android and iPhone: spectrum/waterfall, TETRA analyzer, TETRA MAC/L3 Tracer from IQ, and unencrypted TETRA audio. English is the default language; Romanian is available in Settings → Language. Portrait and landscape layouts are included.
 
-> Experimental test release. Android and iPhone applications are compiled and checked locally; Android installation and RX were confirmed on Samsung XCover5; the new audio controls still need a live speaker test. iPhone hardware operation remains unvalidated. Firmware is not included.
+> Experimental test release. Android and iPhone applications are compiled and checked locally; Android installation, RX, clear speaker audio and slot indications were confirmed on Samsung XCover5. iPhone hardware operation remains unvalidated. Firmware is not included.
 
 ![Landscape overview](images/overview.png)
 
-All images below are renders of the shared interface using **synthetic data**. They are not captures from physical Android or iPhone devices.
+All published images are **synthetic UI previews**, not physical-device RF captures.
+
+## Slot occupancy and spectrum units in v0.1.6
+
+The four downlink slots are visible across Spectrum, TETRA and Tracer. **FREE** is green, **BUSY traffic** amber and **BUSY control** cyan, with MCCH/CCH identified separately. Missing, expired, reserved or unsynchronized allocation is **UNKNOWN**. Valid AACH observations and frozen-telemetry expiry govern the indicators; SYNC burst shape is not treated as occupancy.
+
+The AACH Reed–Muller(30,14) decoder validates/corrects up to three errors and rejects invalid assignments. Full TCH/S speech is separated from SCH/F control parsing. Tracer includes validated MAC/AACH/SYNC blocks, marked raw contents and semantic L3 events. Mute, Auto clear slot and live TG/ID selection remain available. [Audio/slot QA](docs/AUDIO-QA.md).
+
+The user confirmed working Android live audio and TS indications. Portrait/landscape operation was checked while RX continued. Public previews remain synthetic. Physical RF captures, comparison traces and measured RF results stay local and are excluded from this repository and Release assets.
+
+Spectrum levels are **dBFS/bin**; the separate channel-power readout integrates measured IQ power with an RRC weighting. An FFT bin is not an absolute RSSI reading. Absolute dBm requires a suitable shared reference and calibration; no arbitrary offset is applied. [Spectrum interpretation](docs/SPECTRUM-VALIDATION.md).
 
 ## Audio routing and decoded identities in v0.1.5
 
@@ -39,17 +49,17 @@ CRC, epoch, sequence and sample-index checks remain enforced. Invalid streams or
 
 ## Included files
 
-- [Android APK](https://github.com/invictus737/NexusAnalyzer/releases/download/v0.1.5-test.1/NexusAnalyzer-android-debug.apk) — ARMv7/ARM64, signed with a development key.
-- [iPhone IPA](https://github.com/invictus737/NexusAnalyzer/releases/download/v0.1.5-test.1/NexusAnalyzer-iphone-resignable.ipa) — unsigned; sign with your own identity and profile.
-- [Personal signing kit](https://github.com/invictus737/NexusAnalyzer/releases/download/v0.1.5-test.1/NexusAnalyzer-iphone-personal-signing-kit.zip) — IPA, macOS signing helper and instructions. The helper is a standalone utility; it contains no SDR transport or firmware implementation.
+- [Android APK](https://github.com/invictus737/NexusAnalyzer/releases/download/v0.1.6-test.1/NexusAnalyzer-android-debug.apk) — ARMv7/ARM64, signed with a development key.
+- [iPhone IPA](https://github.com/invictus737/NexusAnalyzer/releases/download/v0.1.6-test.1/NexusAnalyzer-iphone-resignable.ipa) — unsigned; sign with your own identity and profile.
+- [Personal signing kit](https://github.com/invictus737/NexusAnalyzer/releases/download/v0.1.6-test.1/NexusAnalyzer-iphone-personal-signing-kit.zip) — IPA, macOS signing helper and instructions. The helper is a standalone utility; it contains no SDR transport or firmware implementation.
 - [Android procedure](procedures/ANDROID.md), [iPhone procedure](procedures/IPHONE.md), [personal signing procedure](procedures/IPHONE-PERSONAL-SIGNING.md).
-- [SHA256SUMS](https://github.com/invictus737/NexusAnalyzer/releases/download/v0.1.5-test.1/SHA256SUMS) — integrity checksums for the Release assets.
+- [SHA256SUMS](https://github.com/invictus737/NexusAnalyzer/releases/download/v0.1.6-test.1/SHA256SUMS) — integrity checksums for the Release assets.
 
 ## Verification status
 
 | Package | Requirements | Current status |
 |---|---|---|
-| Android APK | Android 6.0 / API23 or later, ARMv7 or ARM64, USB host | Build/lint, install/launch and synthetic-IQ core tests checked on Samsung XCover5 Android14; RX works per user confirmation on0.1.3;0.1.4 spectrum accepted visually by the user;0.1.5 audio speaker test pending |
+| Android APK | Android 6.0 / API23 or later, ARMv7 or ARM64, USB host | Build/lint, install/launch and synthetic-IQ core tests checked on Samsung XCover5 Android14; RX works per user confirmation on0.1.3;0.1.6 live audio and TS indications confirmed by user; real portrait/landscape layout checked |
 | Resignable iPhone IPA | iOS16 or later, ARM64, personal signing and provisioning | Compiled, unsigned and unencrypted; personal signing, installation and physical USB tests pending |
 
 Android 6 is the minimum application requirement. Newer Android versions are intended targets, subject to device and OS validation; a successful build does not establish compatibility with every newer release. Intel/x86 Android devices are not included. Neither package is a store release.
@@ -120,7 +130,7 @@ Reference: [iOS App Signer instructions](https://dantheman827.github.io/ios-app-
 
 The constellation shows eight π/4-DQPSK positions before symbol derotation. Tracer events are decoded from NexusSDR IQ; no second radio or PEI cable is required. Timing is relative to IQ, not GPS/UTC. Audio is clear TETRA traffic only; encrypted or unknown traffic indicated by signaling is muted. There is no decryption or transmit control.
 
-Spectrum levels are relative dBFS until an external reference is used. LO ppm and absolute power corrections require measurements with suitable references; defaults are not calibrated NexusSDR values. Automated checks use synthetic IQ and synthesized speech. RF reception, USB throughput, speaker audio, power consumption, thermal behavior and phone-specific lifecycle remain unvalidated.
+Spectrum levels are relative dBFS until an external reference is used. LO ppm and absolute power corrections require measurements with suitable references; defaults are not calibrated NexusSDR values. Automated checks use synthetic IQ and synthesized speech. Android RX and clear speaker audio are confirmed by the user. Quantified sustained loss, RF calibration, power consumption, thermal behavior and phone-specific lifecycle still need dedicated validation.
 
 ## Troubleshooting
 
@@ -142,4 +152,4 @@ The application source, including the client-side NexusSDR Ethernet IQ and contr
 
 [Browse all 20 synthetic preview frames](ui/cadre/index.html) or open their PNG files under ui/cadre. GitHub displays the HTML gallery as source; download the repository and open the file locally for the gallery view.
 
-The matching source snapshot is attached to the Release as `NexusAnalyzer-v0.1.5-test.1-source.tar.gz`, alongside the APK, IPA and signing kit. See [Releases](https://github.com/invictus737/NexusAnalyzer/releases).
+The matching source snapshot is attached to the Release as `NexusAnalyzer-v0.1.6-test.1-source.tar.gz`, alongside the APK, IPA and signing kit. See [Releases](https://github.com/invictus737/NexusAnalyzer/releases).

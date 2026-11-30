@@ -351,7 +351,10 @@ struct tetra_display_state {
 	 * per timeslot 1..4 (index 0..3), counters since start:
 	 * DL: 0 unallocated, 1 assigned control, 2 common control, 3 traffic
 	 * UL: 0 unallocated, 1 control (random access / assigned), 2 traffic */
-	uint32_t dl_use_cnt[4][4];
+	uint32_t aach_ok,aach_bad,aach_corrected;
+ uint8_t dl_usage_seen,last_dl_usage[4];
+ uint32_t dl_usage_updates[4];
+ uint32_t dl_use_cnt[4][4];
 	uint32_t ul_use_cnt[4][3];
 	int n_neigh;
 	struct tetra_neigh_cell {
@@ -367,6 +370,7 @@ struct tetra_mac_state {
 	// struct llist_head voice_channels;
 	struct {
 		int is_traffic;
+  bool aach_valid;
 		bool blk1_stolen;
 		bool blk2_stolen;
 	} cur_burst;
@@ -387,6 +391,9 @@ struct tetra_mac_state {
 	void (*addr_cb)(void* ctx, uint8_t addr_type, uint32_t ssi, uint8_t usage_marker,
 			uint16_t event_label, uint8_t tn, uint8_t encr_mode, uint8_t chan_alloc, uint32_t allocation_hz);
 	void* addr_cb_ctx;
+ /* Receive-only block observer: CRC-valid signaling and systematic AACH bits. */
+ void (*block_cb)(void* ctx,int type,int tn,int fn,const uint8_t* bits,int len);
+ void* block_cb_ctx;
 	/* decoded layer 3 messages (struct tetra_l3_event *) */
 	void (*l3_cb)(void* ctx, const struct tetra_l3_event* ev);
 	void* l3_cb_ctx;

@@ -37,7 +37,7 @@ void fixture(const char* path,int fs,bool speech,bool viaWire=false,bool zeroIF=
  std::array<dsp::complex_t,128> in;std::array<dsp::complex_t,4096> out;std::array<int16_t,8192> iq;std::array<int16_t,960> pcm;
  std::vector<int16_t> captured;
  std::array<int16_t,512> wireIQ{};size_t wireCount=0;uint64_t wireSample=0;uint32_t wireSequence=0;
- uint64_t audio=0,nonzero=0,locked=0,traces=0;bool cell=false;uint64_t samples=0;uint32_t sequence=0;
+ uint64_t audio=0,nonzero=0,locked=0,traces=0;bool cell=false,l3seen=false;uint64_t samples=0;uint32_t sequence=0;
  // Six seconds cover several synthetic TDMA multiframes and call PDUs.
  size_t ninput=std::min<size_t>(length/4,32000*8);
  for(size_t i=0;i<ninput;i+=in.size()){
@@ -47,7 +47,7 @@ void fixture(const char* path,int fs,bool speech,bool viaWire=false,bool zeroIF=
   if(viaWire){for(int j=0;j<no;j++){wireIQ[wireCount*2]=iq[j*2];wireIQ[wireCount*2+1]=iq[j*2+1];if(++wireCount==256){auto packet=frame(wireSequence++,wireSample);for(int k=0;k<512;k++){packet[40+k*2]=uint8_t(wireIQ[k]);packet[41+k*2]=uint8_t(uint16_t(wireIQ[k])>>8);}put(packet,32,crc(packet.data()+40,1024));put(packet,36,crc(packet.data(),36));check(na_push(h,packet.data(),13)==0,"wire fragment1");check(na_push(h,packet.data()+13,packet.size()-13)==0,"wire fragment2");wireSample+=256;wireCount=0;}}}
   else check(na_push_iq(h,iq.data(),no)==0,"fixture feed failed");samples+=no;
   size_t np=na_audio(h,pcm.data(),pcm.size());audio+=np;captured.insert(captured.end(),pcm.begin(),pcm.begin()+np);for(size_t j=0;j<np;j++)if(pcm[j])nonzero++;
-  if(i%(128*25)==0){auto j=json::parse(na_snapshot(h));if(j["locked"]==true)locked++;if(j["mcc"]==901&&j["mnc"]==9999)cell=true;traces=std::max(traces,j["traceCount"].get<uint64_t>());}
+  if(i%(128*25)==0){auto j=json::parse(na_snapshot(h));if(j["locked"]==true)locked++;if(j["mcc"]==901&&j["mnc"]==9999)cell=true;traces=std::max(traces,j["traceCount"].get<uint64_t>());for(const auto& e:j["trace"])if(e["pdu"].get<std::string>().rfind("D-",0)==0)l3seen=true;}
  }
  auto j=json::parse(na_snapshot(h));std::cout<<"fixture "<<fs<<" samples="<<samples<<" locked="<<locked<<" crc="<<j["crcOK"]<<" traces="<<traces<<" PCM="<<audio<<" nonzero="<<nonzero<<" cell="<<cell<<"\n";
  std::array<int,8> angularBins{};
@@ -55,7 +55,7 @@ void fixture(const char* path,int fs,bool speech,bool viaWire=false,bool zeroIF=
  for(int bin:angularBins)check(bin>=3,"constellation is missing a pi/4-DQPSK state");
  check(j["constellationView"]=="pi/4-DQPSK before symbol derotation","wrong constellation observation point");
  std::cout<<"PASS eight-state constellation (before pi/4 derotation)\n";
- check(locked>10,"TETRA never locked");check(cell,"synthetic cell not decoded");check(j["crcOK"].get<uint64_t>()>20,"CRC signaling absent");check(traces>10,"Tracer absent");if(speech)check(audio>8000&&nonzero>0&&j["voiceCRCOK"].get<uint64_t>()>5,"clear speech PCM/CRC absent");else check(audio==0,"signaling invented PCM");
+ check(locked>10,"TETRA never locked");check(cell,"synthetic cell not decoded");check(j["crcOK"].get<uint64_t>()>20,"CRC signaling absent");check(j["aachOK"].get<uint64_t>()>20,"AACH code validation absent");check(j["receivedBlocks"][0].get<uint64_t>()>0&&j["receivedBlocks"][3].get<uint64_t>()>0,"raw SYNC/AACH Tracer absent");check(traces>10,"Tracer absent");if(!strstr(path,"encrypted"))check(l3seen,"semantic L3 decode absent behind raw Tracer");if(strstr(path,"aach_errors")){check(j["aachBad"].get<unsigned>()>0&&j["aachCorrectedBits"].get<unsigned>()>0,"AACH corruption not exercised");}if(strstr(path,"slot2")){check(j["audioSelectedSlot"]==2,"allocated speech was not selected on TS2");check(j["audioFilterGroup"]==91,"TS2 test lost TG filter");}if(speech&&audio==0){auto dbg=j;dbg.erase("spectrum");dbg.erase("constellation");std::cerr<<"NO AUDIO "<<dbg.dump()<<"\n";}if(speech)check(audio>8000&&nonzero>0&&j["voiceCRCOK"].get<uint64_t>()>5,"clear speech PCM/CRC absent");else check(audio==0,"signaling invented PCM");
  if(speech){
   double energy=0,re=0,im=0;size_t first=std::min<size_t>(2400,captured.size()/2),n=captured.size()-first;
   for(size_t k=0;k<n;k++){double v=captured[first+k],a=2*3.141592653589793*1000*k/8000.;energy+=v*v;re+=v*cos(a);im+=v*sin(a);}
@@ -63,4 +63,4 @@ void fixture(const char* path,int fs,bool speech,bool viaWire=false,bool zeroIF=
  }
  na_set_audio(h,0,1);check(na_audio(h,pcm.data(),pcm.size())==0,"mute did not drain audio");na_destroy(h);dsp::taps::free(taps);std::cout<<"PASS synthetic TETRA signaling, Tracer, audio policy, mute @ "<<fs<<"\n";
 }
-int main(int argc,char** argv){try{transport();adc();spectrum();check(argc==4,"fixture paths required");fixture(argv[1],250000,false);fixture(argv[1],500000,false);fixture(argv[2],250000,true);fixture(argv[2],500000,true);fixture(argv[3],250000,false);fixture(argv[2],250000,true,true);fixture(argv[2],250000,true,true,true);fixture(argv[2],500000,true,false,true);fixture(argv[2],250000,false,true,false,0xffffff);}catch(const std::exception& e){std::cerr<<"FAIL "<<e.what()<<"\n";return 1;}}
+int main(int argc,char** argv){try{transport();adc();spectrum();check(argc>=4&&argc<=6,"fixture paths required");fixture(argv[1],250000,false);fixture(argv[1],500000,false);fixture(argv[2],250000,true);fixture(argv[2],500000,true);fixture(argv[3],250000,false);fixture(argv[2],250000,true,true);fixture(argv[2],250000,true,true,true);fixture(argv[2],500000,true,false,true);fixture(argv[2],250000,false,true,false,0xffffff);if(argc>=5){fixture(argv[4],250000,true,true,true,91);fixture(argv[4],500000,true,true,true,91);}if(argc==6)fixture(argv[5],250000,true,true,true,91);}catch(const std::exception& e){std::cerr<<"FAIL "<<e.what()<<"\n";return 1;}}

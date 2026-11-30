@@ -44,6 +44,7 @@ public final class MainActivity extends Activity {
  }
  final class Bridge {
   @JavascriptInterface public void audio(String json){runOnUiThread(()->{try{AnalyzerService.updateAudio(json);getPreferences(0).edit().putString("config",json).apply();}catch(Exception e){android.util.Log.e("NexusAnalyzer","Invalid live audio settings",e);}});}
+  @JavascriptInterface public boolean captureIQ(){return AnalyzerService.captureIQ(getFilesDir());}
   @JavascriptInterface public String snapshot(){return AnalyzerService.snapshot;}
   @JavascriptInterface public void saveSettings(String json){try{new JSONObject(json);getPreferences(0).edit().putString("config",json).apply();}catch(Exception ignored){}}
   @JavascriptInterface public String settings(){return getPreferences(0).getString("config","{}");}

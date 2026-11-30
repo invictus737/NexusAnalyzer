@@ -35,6 +35,8 @@ extern "C" {
 extern Word16* new_speech;
 }
 static bool encryptedFixture=false;
+static bool allocatedSlot2=false;
+static bool aachErrors=false;
 static uint64_t toneSample=0;
 static int voiceFirst=1;
 static void voiceBlock(uint32_t scr,uint8_t* out){
@@ -148,7 +150,8 @@ static Bits sysinfoPdu(int hyperframe, int multiframe) {
 // MAC-RESOURCE carrying an LLC BL-UDATA with 'sdu' (MLE PD + PDU); fill bits to the octet
 static Bits macResource(uint32_t ssi, const Bits& sdu) {
     Bits h;
-    int hdr = 2 + 1 + 1 + 2 + 1 + 6 + 3 + 24 + 1 + 1 + 1;
+    bool allocate=allocatedSlot2&&ssi==91;
+    int hdr = 2 + 1 + 1 + 2 + 1 + 6 + 3 + 24 + 1 + 1 + 1+(allocate?25:0);
     int total = hdr + 4 + sdu.size();
     int octets = (total + 7) / 8;
     bool fill = total % 8 != 0;
@@ -160,7 +163,8 @@ static Bits macResource(uint32_t ssi, const Bits& sdu) {
     h.put(octets, 6);           // length indication
     h.put(1, 3);                // address type: SSI
     h.put(ssi, 24);
-    h.put(0, 1); h.put(0, 1); h.put(0, 1);   // power control, slot granting, channel allocation
+    h.put(0, 1); h.put(0, 1); h.put(allocate?1:0, 1);
+    if(allocate){h.put(0,2);h.put(4,4);h.put(1,2);h.put(0,1);h.put(0,1);h.put(1529,12);h.put(0,1);h.put(1,2);} // local DL TS2 allocation
     h.put(2, 4);                // LLC BL-UDATA
     h.b.insert(h.b.end(), sdu.b.begin(), sdu.b.end());
     if (fill) { h.put(1, 1); while (h.size() % 8) { h.put(0, 1); } }
@@ -241,6 +245,7 @@ static Bits dAttachGroups(const std::vector<uint32_t>& g) {
 static std::vector<Bits> planned(int mfCount) {
     static const char* texts[3] = { "Test SDS", "QRV on 9", "73 de synth" };
     std::vector<Bits> q;
+    if(allocatedSlot2){for(int m=0;m<mfCount;m++){q.push_back(macResource(91,dSetup(101,ISSI[0])));q.push_back(macResource(91,dTxGranted(101,ISSI[0])));}return q;}
     for (int m = 0; m < mfCount; m++) {
         int c = m / 6, k = m % 6, call = 101 + c;
         uint32_t talker = ISSI[c % 6], other = ISSI[(c + 3) % 6];
@@ -277,6 +282,8 @@ static void writeWav(const char* path, const std::vector<cf>& x, int fs) {
 int main(int argc, char** argv) {
     if (argc < 2) { fprintf(stderr, "usage: %s out.wav [seconds] [bits.out]\n", argv[0]); return 1; }
     encryptedFixture=argc>4 && std::string(argv[4])=="encrypted";
+    allocatedSlot2=argc>4 && std::string(argv[4]).rfind("slot2",0)==0;
+    aachErrors=argc>4 && std::string(argv[4])=="slot2-aach-errors";
     double seconds = argc > 2 ? atof(argv[2]) : 19.0;
     tetra_rm3014_init();Init_Pre_Process();Init_Coder_Tetra();
     const uint32_t scr = tetra_scramb_get_init(MCC, MNC, CC);
@@ -291,10 +298,12 @@ int main(int argc, char** argv) {
         uint8_t burst[NBITS];
         uint8_t bb[30];
         bool sync = (fn == 18);
-        bool speech=!sync&&tn==1&&s>4*18*3&&fn!=1&&fn!=9;
+        bool speech=!sync&&tn==(allocatedSlot2?2:1)&&s>4*18*3&&fn!=1&&fn!=9;
         if (speech) {
             uint8_t traffic[432];voiceBlock(scr,traffic);
             codeAach((1u<<12)|(4u<<6)|5u,scr,bb);
+            if(aachErrors&&fn==2){bb[0]^=1;bb[3]^=1;bb[9]^=1;}
+            if(aachErrors&&fn==3)for(int k=0;k<4;k++)bb[k]^=1;
             build_norm_c_d_burst(burst,traffic,bb,traffic+216,0);
         }
         else if (sync) {

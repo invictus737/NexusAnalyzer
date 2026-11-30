@@ -1,8 +1,8 @@
 {
   "ipa": "artifacts/NexusAnalyzer-iphone-resignable.ipa",
-  "ipaSha256": "dc15a36a394e99372b22a9b19d83fe339e40e5d99e9d60bd35603bfe3fea1e82",
+  "ipaSha256": "a6bb7bcd7384bc7950ce4c5e8ec68d8738767f9d9328478dac226eb5d205da22",
   "signingKit": "artifacts/NexusAnalyzer-iphone-personal-signing-kit.zip",
-  "kitSha256": "f5121fb5211a183baf8144c1bf27926b9b861e6fd31311d0fe4caffffecf0159",
+  "kitSha256": "55e5e431b34e92cb2d079f0e236fc835ed03799aa65f34ad08ac20ee9cafe673",
   "certificateIncluded": false,
   "provisioningProfileIncluded": false,
   "personalTeamIncluded": false,

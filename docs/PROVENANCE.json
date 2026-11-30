@@ -995,7 +995,7 @@
       "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/tetra_common.h",
       "destination": "vendor/tetra/decoder/tetra_common.h",
       "sourceSha256": "6b3cc6b479b7621afd4d26c99fa10c10e1aa3cb1236f0df473bc89f75d801ac5",
-      "importedSha256": "dd1cf72a466223b45d138da623e5f310a601faa9b922a067858770fe09964bd7",
+      "importedSha256": "766a4096646097b392a332f8d21cd7cb7f7cfd61bb6bd46b2052c94d545ad603",
       "modified": true
     },
     {
@@ -1037,7 +1037,7 @@
       "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/tetra_upper_mac.c",
       "destination": "vendor/tetra/decoder/tetra_upper_mac.c",
       "sourceSha256": "fa37d696885ee5f22d1c0e96215e1766d53cdc41d6b8f7f94610fdad5b79630d",
-      "importedSha256": "dd04369687f76441233d62a55c62ef51ec5c5874bd2dcc3fd1eb179386bb23ca",
+      "importedSha256": "fa0d036cf2a7274a285769d182d988fb1d800ea9c07b7d8a7407cfc72493fb34",
       "modified": true
     },
     {
@@ -1163,14 +1163,14 @@
       "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/lower_mac/tetra_rm3014.h",
       "destination": "vendor/tetra/decoder/lower_mac/tetra_rm3014.h",
       "sourceSha256": "367f76f6a8f45a1a3555857111f54056a5f7da890c2d53c777b6a67ba8a8b760",
-      "importedSha256": "367f76f6a8f45a1a3555857111f54056a5f7da890c2d53c777b6a67ba8a8b760",
-      "modified": false
+      "importedSha256": "54c0e1e4c9c107ca17127bca3a611acdc0f743141c25c8b4acd20a1a8d5cd6a3",
+      "modified": true
     },
     {
       "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/lower_mac/tetra_lower_mac.c",
       "destination": "vendor/tetra/decoder/lower_mac/tetra_lower_mac.c",
       "sourceSha256": "de237383da80f6215d64b4aeb2390b1be244e4dbc8fb2ac2a222348df73f499d",
-      "importedSha256": "a53c497e2e6c24730a965d75949d5979715ccf1b85327c08353eab20ef76d36d",
+      "importedSha256": "85675c01980b73f7a40956a4acc9f9a71b2a44d3a46e80c024b8aa0a8adfda3b",
       "modified": true
     },
     {
@@ -1226,8 +1226,8 @@
       "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/lower_mac/tetra_rm3014.c",
       "destination": "vendor/tetra/decoder/lower_mac/tetra_rm3014.c",
       "sourceSha256": "b20e75ed342bf59e8f327bbe377c0e2db5b1ee80abe8c0d9041585bc9a42075d",
-      "importedSha256": "b20e75ed342bf59e8f327bbe377c0e2db5b1ee80abe8c0d9041585bc9a42075d",
-      "modified": false
+      "importedSha256": "da6ab73aff2c472122ebe97936c6dcb8925a503a6199f7286719a9549cdee2d9",
+      "modified": true
     },
     {
       "source": "upstream/decoder_modules/ch_tetra_demodulator/src/decoder/src/lower_mac/tetra_interleave.h",
@@ -1345,7 +1345,7 @@
       "source": "upstream/e2e/gen/tetra_synth.cpp",
       "destination": "tests/fixture_generator.cpp",
       "sourceSha256": "ad5877b4cbdb2aff200722b06b288cc2a800bfda5bb98c87effe064d77d23783",
-      "importedSha256": "7f208b5e43f4eedd6d31f2c205bb98363ed2404d170cd0057257c770427ee541",
+      "importedSha256": "60a0a0dade36a9dc212315122713664cc43ac3a5c704442736f7ea727a7c7042",
       "modified": true
     },
     {
@@ -1420,7 +1420,9 @@
     "v0.1.2: import NexusMobile ordered asynchronous USB RX request pipeline; namespace changed and fixed staging pool enlarged to128 chunks. New bounded96-chunk pump isolates USB completions from DSP/audio/JSON. Strict N2IQ checks preserved with expected/actual diagnostics. No firmware modified.",
     "v0.1.3: Android RX snapshots retain the native JSON instead of JSONObject parse/reserialize; append fixed, validated scalar metadata; cold formatter warmup before START; synthetic-only JNI instrumentation timing probe. No firmware changes.",
     "v0.1.4: shared peak-preserving spectrum/waterfall pixel geometry, display-only linear-power EMA and relative IQ-time history; remove host LO+50kHz offset on Android/iPhone; centered-LO/DC synthetic TETRA voice tests. Firmware unchanged.",
-    "v0.1.5: correct TETRA TS allocation bit order; qualify downlink allocation by current carrier; filter clear slots before frame pinning; bounded call/TG/SSI state with release/cease handling; live audio mute/filter APIs and playback diagnostics; raw ADC peak/near-rail samples. No firmware changes."
+    "v0.1.5: correct TETRA TS allocation bit order; qualify downlink allocation by current carrier; filter clear slots before frame pinning; bounded call/TG/SSI state with release/cease handling; live audio mute/filter APIs and playback diagnostics; raw ADC peak/near-rail samples. No firmware changes.",
+    "0.1.6 candidate: validate/correct AACH Reed-Muller(30,14), reject invalid AACH traffic state, separate TCH/S speech from SCH/F control parsing, observe raw validated MAC blocks and decoded speech, expose per-slot usage and gate counters. Add generated TS1-control/TS2-group91 speech regression and offline N2IQ-to-WAV/Tracer tool. Live speaker audio remains unconfirmed.",
+    "Build11: per-slot valid AACH observation counters,0.5s IQ-age expiry and frozen-snapshot invalidation; global FREE/BUSY/control/UNKNOWN strip across all tabs. No RF restart on tab changes."
   ],
   "references": {
     "../NexusMobile": "e498ce12144090da77fded26ef305c00457d4dcc",

@@ -21,3 +21,8 @@ __pycache__/
 .DS_Store
 .iphone-signing-audit.json
 android/app/.cxx/
+
+# Private physical RF captures and comparisons stay local.
+ui/real/
+docs/evidence/RF-*.json
+docs/evidence/android-slot-geometry-*.json

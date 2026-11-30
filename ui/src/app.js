@@ -4,6 +4,7 @@ const tr=s=>window.NexusI18n.translate(s);
 const $=id=>document.getElementById(id), ids=['frequency','rate','gain','fft','fps','ppm','top','bottom','dc','invert','audio','slot','talkgroup','listenId','muted','averaging','reference','referenceDbm','language'];
 let traceDirty=false;
 let trace=[],traceId=0,traceMissed=0,tracePaused=false,traceSession=0;
+let slotSnapshotSample=-1,slotSnapshotAt=0;
 let last={},profile={},maxHold=[],previousSamples=-1,active=false,lastReceived=0;
 const spectrumView={key:'',sample:-1,power:null,levels:[]};let waterfallKey='',waterfallSample=-1,waterfallTimes=[];
 const spectral=window.NexusSpectrum;
@@ -31,7 +32,14 @@ window.nexusReceive=function(s){
  $('offset').textContent=val(active?s.carrierOffsetHz:null)+' Hz';$('ppmLive').textContent=val(active?s.symbolPpm:null)+' ppm';
  $('crc').textContent=active?(s.crcOK||0)+' / '+(s.crcFail||0):'—';
  $('encryption').textContent=active&&s.encrypted!=null?(s.encrypted?tr('Encryption supported'):tr('No encryption indicator')):'—';
- if(Array.isArray(s.slots))for(let i=0;i<4;i++){$('slots').children[i].className=s.slots[i]===4?'traffic':s.slots[i]===3?'synchronized':'';$('slots').children[i].textContent='TS'+(i+1)+' '+(['—','N1','N2','SYNC','TCH'][s.slots[i]]||'—');}
+ if(!active||s.samples!==slotSnapshotSample){slotSnapshotSample=s.samples;slotSnapshotAt=Date.now();}const slotStale=Date.now()-slotSnapshotAt>500;
+ for(let i=0;i<4;i++){
+  const cell=$('slots').children[i],usage=Array.isArray(s.slotUsage)?s.slotUsage[i]:null,known=active&&s.locked&&!slotStale&&typeof usage==='number'&&Number.isFinite(usage)&&Math.floor(usage)===usage&&usage>=0&&usage<=63;
+  let state='UNKNOWN',detail=!active?'RX STOPPED':!s.locked?'NO SYNC':slotStale?'STALE':'NO AACH',kind='unknown';
+  if(known){if(usage===0){state='FREE';detail='UNALLOCATED';kind='free';}else if(usage===1||usage===2){state='BUSY';detail=usage===1?'CCH':'MCCH';kind='control';}else if(usage>=4){state='BUSY';detail='TCH '+usage;kind='busy';}else detail='RESERVED';}
+  cell.className=kind;cell.querySelector('strong').textContent=tr(state);cell.querySelector('small').textContent=tr(detail);cell.setAttribute('aria-label','TS'+(i+1)+' '+tr(state)+' · '+tr(detail));
+ }
+
  const pp=powerProfile();metric('power',active&&s.channelPowerDbfs!=null?s.channelPowerDbfs+(pp?pp.offset:0):null);
  $('powerUnit').textContent=pp?tr('dBm · user profile'):tr('dBFS · RRC 0.35');
  $('calibration').textContent=pp?tr('User-measured level profile · ')+pp.date:tr('Relative levels · no absolute calibration');
@@ -138,7 +146,7 @@ function updateVoice(s){
  $('callIdentity').textContent='TG '+(decoded.group||'—')+' · ID '+(decoded.source||'—')+(s.audioSelectedSlot?' · TS'+s.audioSelectedSlot:'');
  let status=!s.running?'Audio stopped':s.audioEnabled===false?'Audio decoding disabled':s.audioMuted?'Muted · decoding continues':decoded.e2e===1||decoded.privacy===2?'Encrypted call · muted':s.audioOutputAvailable===false?'Audio output unavailable':s.audioSystemMuted?'Media stream is muted':s.audioMediaVolume===0?'Media volume is 0':s.audioFocus===false?'Audio focus unavailable':s.audioOutputError<0?'Audio output error':s.audioRecent?'Clear audio':s.audioFilterGroup||s.audioFilterId?'Waiting for selected TG / ID':'Waiting for clear voice';
  const otherCarrier=decoded.carrierHz&&s.channelHz&&Math.abs(decoded.carrierHz-s.channelHz)>2500;if(status==='Waiting for clear voice'||status==='Waiting for selected TG / ID')if(otherCarrier)status='Voice on another carrier';
- $('audioStatus').textContent=tr(status)+' · '+Number(s.audioSamples||0).toLocaleString(window.NexusI18n.language==='ro'?'ro-RO':'en-US')+' PCM · CRC '+(s.voiceCRCOK||0)+' / '+(s.voiceCRCFail||0)+(s.audioRoute?' · '+tr(s.audioRoute):'')+(s.audioMediaMax?' · VOL '+s.audioMediaVolume+'/'+s.audioMediaMax:'')+(s.audioOutputDropped?' · '+tr('Output drops')+' '+s.audioOutputDropped:'')+(status==='Voice on another carrier'?' · '+(decoded.carrierHz/1e6).toFixed(6)+' MHz':'');
+ $('audioStatus').textContent=tr(status)+' · '+Number(s.audioSamples||0).toLocaleString(window.NexusI18n.language==='ro'?'ro-RO':'en-US')+' PCM · CRC '+(s.voiceCRCOK||0)+' / '+(s.voiceCRCFail||0)+(s.audioRoute?' · '+tr(s.audioRoute):'')+(s.audioMediaMax?' · VOL '+s.audioMediaVolume+'/'+s.audioMediaMax:'')+(s.audioOutputDropped?' · '+tr('Output drops')+' '+s.audioOutputDropped:'')+(status==='Voice on another carrier'?' · '+(decoded.carrierHz/1e6).toFixed(6)+' MHz':'')+(Array.isArray(s.voiceCandidates)?' · TCH '+s.voiceCandidates.reduce((a,b)=>a+b,0)+' / '+(s.voiceEligible||[]).reduce((a,b)=>a+b,0):'');
  updateMute();
 }
 $('audioMute').onclick=()=>{if(!$('audio').checked){$('audio').checked=true;$('muted').checked=false;}else $('muted').checked=!$('muted').checked;audioChange();};

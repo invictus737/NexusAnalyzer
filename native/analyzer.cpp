@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "analyzer.h"
 #include "audio_route.h"
+#include "slot_activity.h"
 #include "dsp/pi4dqpsk.h"
 #include "dsp/dqpsk_sym_extr.h"
 #include <dsp/multirate/polyphase_resampler.h>
@@ -19,6 +20,8 @@ extern "C" {
 #include "c-code/source.h"
 #include "tetra_upper_mac.h"
 #include "phy/tetra_burst_sync.h"
+#include "phy/tetra_burst.h"
+#include "lower_mac/tetra_rm3014.h"
 void nexus_decoder_reset(void);
 void cleanup_fragslot(struct fragslot*);
 }
@@ -50,12 +53,22 @@ struct Analyzer {
  std::array<TraceEvent,256> trace{};uint64_t traceCount=0;
  std::array<int16_t,4096> audio{};size_t audioRead=0,audioCount=0;uint64_t audioDropped=0,audioProduced=0;
  bool audioEnabled=true,audioHasRecent=false;int requestedSlot=0,selectedAudioSlot=0;uint32_t filterGroup=0,filterId=0;uint64_t lastVoiceCandidate=0,lastAudioSample=0;
- AudioRoute routing;
+ AudioRoute routing;SlotActivity activity;
+ std::array<uint64_t,4> voiceCandidates{},voiceEligible{};std::array<uint64_t,6> receivedBlocks{};uint64_t routeResets=0;
  void resetCodec(){audioRead=audioCount=0;Init_Decod_Tetra();memset(mac.voice_reordered,0,sizeof(mac.voice_reordered));mac.codec_first_pass=true;}
  void resetSelection(){audioHasRecent=false;selectedAudioSlot=0;lastVoiceCandidate=0;resetCodec();}
  void event(const char* pdu,const char* text,int tn,int encrypted,uint32_t address,uint32_t party,int call){
   auto& e=trace[traceCount%trace.size()];e={};e.id=++traceCount;e.sample=total;e.tn=tn;e.encrypted=encrypted;e.address=address;e.party=party;e.call=call;
   snprintf(e.pdu,sizeof(e.pdu),"%s",pdu);snprintf(e.text,sizeof(e.text),"%s",text);
+ }
+ static void block(void* ctx,int type,int tn,int fn,const uint8_t* bits,int len){
+  auto& a=*static_cast<Analyzer*>(ctx);if(type<0||type>=6||tn<1||tn>4||len<2||len>432)return;a.receivedBlocks[type]++;
+  char hex[109]={};for(int i=0;i<len;i+=4){unsigned nibble=0;for(int b=0;b<4;b++)nibble=nibble*2+(i+b<len?(bits[i+b]&1):0);hex[i/4]="0123456789ABCDEF"[nibble];}
+  char text[256];const char* pdu="MAC-RAW";
+  if(type==TPSAP_T_SB1){pdu="MAC-SYNC";snprintf(text,sizeof(text),"BSCH · FN %d · %d bits · %s",fn,len,hex);}
+  else if(type==TPSAP_T_BBK){pdu="MAC-ACCESS";unsigned hdr=0,dl=0,ul=0;for(int i=0;i<2;i++)hdr=hdr*2+bits[i];for(int i=2;i<8;i++)dl=dl*2+bits[i];for(int i=8;i<14;i++)ul=ul*2+bits[i];snprintf(text,sizeof(text),"AACH · FN %d · header %u · field1 %u · field2 %u · %s",fn,hdr,dl,ul,hex);}
+  else{unsigned mt=bits[0]*2+bits[1];pdu=mt==0?"MAC-RESOURCE-RAW":mt==1?"MAC-FRAG-END-RAW":mt==2?"MAC-BROADCAST":"MAC-SUPPLEMENTARY";snprintf(text,sizeof(text),"CRC-valid · FN %d · %d bits · %s",fn,len,hex);}
+  a.event(pdu,text,tn,-1,0,0,-1);
  }
  static void l3(void* ctx,const tetra_l3_event* ev){auto& a=*static_cast<Analyzer*>(ctx);
   auto old=a.selectedAudioSlot?a.routing.slots[a.selectedAudioSlot-1]:AudioRoute::Slot{};
@@ -71,8 +84,9 @@ struct Analyzer {
   if(a.selectedAudioSlot){const auto& now=a.routing.slots[a.selectedAudioSlot-1];if(now.address!=old.address||now.call!=old.call||!a.routing.permits(a.selectedAudioSlot,a.filterGroup,a.filterId))a.resetSelection();}
  }
  static int allowed(void* ctx,int tn){auto& a=*static_cast<Analyzer*>(ctx);
+  if(tn<1||tn>4)return 0;a.voiceCandidates[tn-1]++;
   if(!a.audioEnabled||a.rx.state!=RX_S_LOCKED||!a.routing.permits(tn,a.filterGroup,a.filterId))return 0;
-  if(a.requestedSlot&&tn!=a.requestedSlot)return 0;
+  a.voiceEligible[tn-1]++;if(a.requestedSlot&&tn!=a.requestedSlot)return 0;
   bool oldValid=a.selectedAudioSlot&&a.routing.permits(a.selectedAudioSlot,a.filterGroup,a.filterId);
   if(!a.selectedAudioSlot||!oldValid||a.total-a.lastVoiceCandidate>uint64_t(a.rate)){
    if(a.selectedAudioSlot!=tn){a.resetCodec();a.selectedAudioSlot=tn;}
@@ -80,7 +94,7 @@ struct Analyzer {
   if(tn!=a.selectedAudioSlot)return 0;a.lastVoiceCandidate=a.total;return 1;
  }
  static void voice(void* ctx,int count,int16_t* pcm){auto& a=*static_cast<Analyzer*>(ctx);if(!a.audioEnabled)return;
-  for(int j=0;j<count;j++){if(a.audioCount==a.audio.size()){a.audioRead=(a.audioRead+1)%a.audio.size();a.audioCount--;a.audioDropped++;}a.audio[(a.audioRead+a.audioCount)%a.audio.size()]=pcm[j];a.audioCount++;}a.audioProduced+=count;if(count){a.lastAudioSample=a.total;a.audioHasRecent=true;}
+  for(int j=0;j<count;j++){if(a.audioCount==a.audio.size()){a.audioRead=(a.audioRead+1)%a.audio.size();a.audioCount--;a.audioDropped++;}a.audio[(a.audioRead+a.audioCount)%a.audio.size()]=pcm[j];a.audioCount++;}a.audioProduced+=count;if(count){a.lastAudioSample=a.total;a.audioHasRecent=true;const auto& route=a.routing.slots[std::max(1,a.selectedAudioSlot)-1];char message[128];snprintf(message,sizeof(message),"TCH/S · %d PCM samples · GSSI %u · talker %u",count,route.group,route.source);a.event("TCH-SPEECH",message,a.selectedAudioSlot,0,route.address,route.source,route.call);}
  }
 
  Analyzer(int fs,double c,double ch,int n,int f,bool d,bool i):rate(fs),fftSize(n),fps(f),center(c),channel(ch),dcRemove(d),invert(i){
@@ -96,9 +110,10 @@ struct Analyzer {
   for(unsigned j=0;j<rtaps.size;j++)rtaps.taps[j]*=interp;
   resampler.init(nullptr,interp,decim,rtaps);
   mac.t_display_st=&display;mac.fragslots=fragments.data();tetra_mac_state_init(&mac);
-  rx.burst_cb_priv=&mac;nexus_decoder_reset();Init_Decod_Tetra();
+  rx.burst_cb_priv=&mac;tetra_rm3014_init();nexus_decoder_reset();Init_Decod_Tetra();
   mac.put_voice_data=voice;mac.put_voice_data_ctx=this;mac.listen_mask=15;
   mac.l3_cb=l3;mac.l3_cb_ctx=this;mac.addr_cb=address;mac.addr_cb_ctx=this;
+  mac.block_cb=block;mac.block_cb_ctx=this;
   mac.voice_allowed=allowed;mac.voice_allowed_ctx=this;
  }
  ~Analyzer(){for(auto& f:fragments)cleanup_fragslot(&f);dsp::taps::free(rtaps);}
@@ -123,8 +138,8 @@ struct Analyzer {
    for(int j=0;j<nb;j++){bits[2*j]=dibits[j]>>1&1;bits[2*j+1]=dibits[j]&1;}
    for(int j=0;j<2*nb;j+=510)tetra_burst_sync_in(&rx,bits.data()+j,std::min(510,2*nb-j));
    demod.setTracking(rx.state==RX_S_LOCKED);
-   if(rx.state!=RX_S_LOCKED){routing.reset();audioHasRecent=false;selectedAudioSlot=0;audioRead=audioCount=0;}
-   total+=n;sinceFFT+=n;
+   if(rx.state!=RX_S_LOCKED){activity.clear();display.dl_usage_seen=0;routeResets++;routing.reset();audioHasRecent=false;selectedAudioSlot=0;audioRead=audioCount=0;}
+   total+=n;sinceFFT+=n;for(int slot=0;slot<4;slot++)activity.update(slot,display.dl_usage_updates[slot],(display.dl_usage_seen&(1u<<slot))!=0,total);
    if(sinceFFT>=uint64_t(rate/fps)&&total>=uint64_t(fftSize)){
     sinceFFT=0;spectrumReady=true;
     std::vector<std::complex<float>> window(fftSize);
@@ -178,6 +193,9 @@ struct Analyzer {
   j["encrypted"]=lock?json(display.air_encryption):json(nullptr);
   j["slots"]=json::array();for(int i=0;i<4;i++)j["slots"].push_back(display.timeslot_content[i]);
   j["spectrumValid"]=spectrumReady;if(!spectrumReady)j["channelPowerDbfs"]=nullptr;
+  j["aachOK"]=display.aach_ok;j["aachBad"]=display.aach_bad;j["aachCorrectedBits"]=display.aach_corrected;j["slotUsage"]=json::array();for(int slot=0;slot<4;slot++){int usage=activity.value(slot,display.last_dl_usage[slot],lock,total,rate);j["slotUsage"].push_back(usage>=0?json(usage):json(nullptr));}j["receivedBlocks"]=receivedBlocks;j["downlinkUsage"]=json::array();for(int slot=0;slot<4;slot++){json row=json::array();for(int usage=0;usage<4;usage++)row.push_back(display.dl_use_cnt[slot][usage]);j["downlinkUsage"].push_back(row);}
+  j["cellDownlinkHz"]=display.sysinfo_valid?json(display.dl_freq):json(nullptr);j["cellUplinkHz"]=display.sysinfo_valid?json(display.ul_freq):json(nullptr);
+  j["voiceCandidates"]=voiceCandidates;j["voiceEligible"]=voiceEligible;j["routeResets"]=routeResets;j["syncLosses"]=rx.stat_sync_lost;
   j["audioSelectedSlot"]=selectedAudioSlot;j["audioRecent"]=audioHasRecent&&audioProduced&&total-lastAudioSample<uint64_t(rate);j["audioEnabled"]=audioEnabled;j["audioFilterGroup"]=filterGroup;j["audioFilterId"]=filterId;
   j["calls"]=json::array();for(int i=0;i<4;i++){const auto& c=routing.slots[i];j["calls"].push_back({{"slot",i+1},{"address",c.address},{"group",c.group},{"source",c.source},{"callId",c.call},{"commType",c.comm},{"privacy",c.privacy},{"e2e",c.e2e}});}
   j["knownCalls"]=json::array();for(const auto& c:routing.calls)if(c.id>=0)j["knownCalls"].push_back({{"address",c.address},{"group",c.group},{"source",c.source},{"callId",c.id},{"commType",c.comm},{"e2e",c.e2e},{"carrierHz",c.carrier},{"active",c.active}});

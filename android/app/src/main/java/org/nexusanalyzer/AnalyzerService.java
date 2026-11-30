@@ -11,6 +11,8 @@ public final class AnalyzerService extends Service {
  static volatile String snapshot="{\"state\":\"Stopped · connect NexusSDR\",\"running\":false}";
  static volatile boolean running=false;
  private static volatile AudioPrefs requestedAudio;
+ private static volatile IqCapture requestedCapture;
+ static synchronized boolean captureIQ(java.io.File dir){if(!BuildConfig.DEBUG||!running||requestedCapture!=null)return false;requestedCapture=new IqCapture(dir);return true;}
  static void updateAudio(String json)throws Exception{requestedAudio=new AudioPrefs(new JSONObject(json));}
  private volatile boolean stop; private Thread worker; private volatile UsbRxPump activeInput;
  static void setStatus(String text,boolean active){try{snapshot=new JSONObject().put("state",text).put("running",active).toString();}catch(Exception ignored){}}
@@ -33,7 +35,7 @@ public final class AnalyzerService extends Service {
   if(n!=expected)throw new IOException("USB control "+op+": "+n+" / "+expected);
  }
  private void receive(String settings){
-  UsbDeviceConnection c=null;UsbInterface iface=null;long core=0;PowerManager.WakeLock wake=null;AudioPlayback audio=null;UsbRxPump input=null;AudioPrefs appliedAudio=null;
+  UsbDeviceConnection c=null;UsbInterface iface=null;long core=0;PowerManager.WakeLock wake=null;AudioPlayback audio=null;UsbRxPump input=null;AudioPrefs appliedAudio=null;IqCapture capture=null;
   try{
    JSONObject cfg=new JSONObject(settings);requestedAudio=new AudioPrefs(cfg);int rate=cfg.optInt("rate",250000),fft=cfg.optInt("fft",2048),fps=cfg.optInt("fps",10);
    double mhz=cfg.optDouble("frequency",435),gain=cfg.optDouble("gain",36),ppm=cfg.optDouble("ppm",0);
@@ -77,6 +79,7 @@ public final class AnalyzerService extends Service {
    if(stop)throw new IOException("Reception stopped before START");
    command(c,3,0,null,0);long next=0,last=SystemClock.elapsedRealtime(),statusAt=last,wakeAt=last;
    while(!stop){
+    if(requestedCapture!=null){if(capture!=null)capture.finish();capture=requestedCapture;requestedCapture=null;}
     AudioPrefs wanted=requestedAudio;
     if(wanted!=null&&wanted!=appliedAudio){
      boolean routeChanged=appliedAudio==null||wanted.enabled!=appliedAudio.enabled||wanted.slot!=appliedAudio.slot||wanted.group!=appliedAudio.group||wanted.id!=appliedAudio.id;
@@ -87,7 +90,7 @@ public final class AnalyzerService extends Service {
     int n=chunk==null?0:chunk.count;
     long now=SystemClock.elapsedRealtime();
     if(now-wakeAt>=30_000){wake.acquire(60_000);wakeAt=now;}
-    try{if(n>0){last=now;if(Native.push(core,chunk.bytes,n)!=0)throw new IOException(new JSONObject(Native.snapshot(core)).optString("error","N2IQ invalid")+" [USB queue high-water="+input.highWater()+", bytes="+input.receivedBytes()+"]");}}
+    try{if(n>0){last=now;if(capture!=null)capture.accept(chunk.bytes,n);if(Native.push(core,chunk.bytes,n)!=0)throw new IOException(new JSONObject(Native.snapshot(core)).optString("error","N2IQ invalid")+" [USB queue high-water="+input.highWater()+", bytes="+input.receivedBytes()+"]");}}
     finally{if(chunk!=null)input.release(chunk);}
     int count=Native.audio(core,pcm);if(audio!=null&&count>0)audio.write(pcm,count);
     if(now-last>1000)throw new IOException("IQ stream lost or USB disconnected");
@@ -99,7 +102,9 @@ public final class AnalyzerService extends Service {
    setStatus("Stopping RX…",false);
   }catch(Exception e){android.util.Log.e("NexusAnalyzer","RX startup/stream failed",e);setStatus(e.getMessage()==null?e.toString():e.getMessage(),false);}
   finally{
+   IqCapture pending; synchronized(AnalyzerService.class){running=false;pending=requestedCapture;requestedCapture=null;}if(pending!=null)pending.finish();
    if(c!=null){try{command(c,4,0,null,0);byte[] stopped=new byte[64];command(c,5,0,stopped,64);ByteBuffer off=ByteBuffer.wrap(stopped).order(ByteOrder.LITTLE_ENDIAN);if(off.getInt(0)!=0x5453324e||off.getInt(8)!=0||off.getInt(12)!=0)throw new IOException("NexusSDR STOP was not confirmed");if(stop)setStatus("Stopped · STOP/IDLE confirmed",false);}catch(Exception e){setStatus("Hardware stop was not confirmed · "+e.getMessage(),false);}/* STOP powers off the RF rail; SPI after STOP could power it up again. */if(input!=null&&!input.finish(1500)){android.util.Log.e("NexusAnalyzer","USB request drain unconfirmed; closing stopped connection");c.close();input.finish(500);}if(iface!=null)c.releaseInterface(iface);c.close();}
+   if(capture!=null)capture.finish();
    if(audio!=null)audio.close();
    if(core!=0)Native.destroy(core);if(wake!=null&&wake.isHeld())wake.release();activeInput=null;running=false;stopForeground(true);stopSelf();
   }

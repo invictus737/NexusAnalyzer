@@ -8,7 +8,8 @@ for(const input of document.querySelectorAll('input[type="checkbox"]'))input.che
 const storage=new Map();
 const bridge={settings:()=> '{}',audio:c=>commands.push(['audio',JSON.parse(c)]),saveSettings:c=>commands.push(['save',JSON.parse(c)]),start:c=>commands.push(['start',JSON.parse(c)]),stop:()=>commands.push(['stop']),exportTrace:c=>commands.push(['export',JSON.parse(c)]),snapshot:()=> '{}'};
 window.Nexus=bridge;window.devicePixelRatio=1;
-const context=vm.createContext({window,document,Nexus:bridge,innerWidth:390,innerHeight:844,console,Number,Date,Math,JSON,Object,Array,String,isFinite,setInterval:()=>0,setTimeout:()=>0,clearTimeout:()=>{},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)}});
+let testNow=Date.now();class TestDate extends Date{static now(){return testNow;}}
+const context=vm.createContext({window,document,Nexus:bridge,innerWidth:390,innerHeight:844,console,Number,Date:TestDate,Math,JSON,Object,Array,String,isFinite,setInterval:()=>0,setTimeout:()=>0,clearTimeout:()=>{},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)}});
 vm.runInContext(fs.readFileSync(path.join(root,'ui/i18n.js'),'utf8'),context);
 vm.runInContext(fs.readFileSync(path.join(root,'ui/app.js'),'utf8'),context);
 const $=id=>document.getElementById(id);
@@ -17,7 +18,7 @@ $('settingsButton').onclick();assert.equal($('settings').hidden,false);$('closeS
 $('start').onclick();assert.equal(commands.at(-1)[0],'start');assert.equal(commands.at(-1)[1].slot,0);assert.equal(commands.at(-1)[1].audio,true);assert.equal(commands.at(-1)[1].averaging,4);
 const event={id:1,sample:250000,seconds:1,tn:1,pdu:'D-SETUP',address:91,party:10000001,text:'<img src=x onerror=alert(1)>',encrypted:0,call:12};
 const live={state:'QA synthetic snapshot',running:true,locked:true,sampleRate:250000,centerHz:435050000,channelHz:435000000,fftSize:2048,spectrumValid:false,samples:250000,merDb:25.4,evmPct:5.1,berPct:0.1,mcc:901,mnc:9999,cc:1,la:1,crcOK:12,crcFail:0,audioEnabled:true,audioSelectedSlot:2,audioRecent:true,audioSamples:480,calls:[{slot:2,address:91,group:91,source:10000001,callId:12,commType:1,privacy:1,e2e:0}],knownCalls:[{address:91,group:91,source:10000001,callId:12,commType:1,active:true}],slots:[4,1,2,3],trace:[event],traceCount:1,channelPowerDbfs:-42,peakDbfs:-12,ppm:0};
-window.nexusReceive(live);const beforeAveraging=commands.length;$('averaging').value='8';$('averaging').onchange();assert.equal(commands.length,beforeAveraging,'display averaging must not restart RF');assert.equal($('averaging').disabled,false);assert.equal($('start').disabled,true);assert.equal($('frequency').disabled,true);assert.equal($('mer').textContent,'25.4');assert.equal($('network').textContent,'901 / 9999');assert.equal($('slots').children[0].textContent,'TS1 TCH');
+window.nexusReceive(live);const beforeAveraging=commands.length;$('averaging').value='8';$('averaging').onchange();assert.equal(commands.length,beforeAveraging,'display averaging must not restart RF');assert.equal($('averaging').disabled,false);assert.equal($('start').disabled,true);assert.equal($('frequency').disabled,true);assert.equal($('mer').textContent,'25.4');assert.equal($('network').textContent,'901 / 9999');assert.equal($('slots').children[0].querySelector('strong').textContent,'UNKNOWN');
 assert.equal($('decodedTG').textContent,'91');assert.equal($('decodedID').textContent,'10000001');assert.equal($('decodedDest').textContent,'91');
 const rfStarts=commands.filter(c=>c[0]==='start').length;
 $('audioMute').onclick();assert.equal(commands.at(-1)[0],'audio');assert.equal(commands.at(-1)[1].muted,true);assert.equal($('audioMute').textContent,'Unmute audio');
@@ -38,3 +39,18 @@ $('language').value='en';$('language').onchange();assert.equal(document.document
 console.log('PASS locale: English default, Romanian option, live switching and persisted preference.');
 
 $('aboutButton').onclick();assert.equal($('about').hidden,false);assert.match($('about').textContent,/Chris YO3TCO/);assert.equal($('about').querySelector('a').textContent,'Dennis DB2OE');assert.equal($('about').querySelector('a').getAttribute('href'),'https://github.com/UnImAtrIXzEr0/sdrpp-air-interface-analyzer');$('closeAbout').onclick();assert.equal($('about').hidden,true);console.log('PASS About: author, credits and exact upstream hyperlink.');
+
+window.nexusReceive({...live,slotUsage:[2,0,4,1],voiceCandidates:[0,0,20,0],voiceEligible:[0,0,18,0]});
+assert.equal($('slots').children[0].querySelector('strong').textContent,'BUSY');assert.equal($('slots').children[0].querySelector('small').textContent,'MCCH');assert.equal($('slots').children[0].className,'control');
+assert.equal($('slots').children[1].querySelector('strong').textContent,'FREE');assert.equal($('slots').children[1].className,'free');
+assert.equal($('slots').children[2].querySelector('strong').textContent,'BUSY');assert.equal($('slots').children[2].querySelector('small').textContent,'TCH 4');assert.equal($('slots').children[2].className,'busy');
+assert.equal($('slots').children[3].querySelector('small').textContent,'CCH');assert.match($('audioStatus').textContent,/TCH 20 \/ 18/);
+window.nexusReceive({...live,slotUsage:[null,3,NaN,64]});for(const cell of $('slots').children)assert.equal(cell.querySelector('strong').textContent,'UNKNOWN');
+window.nexusReceive({...live,locked:false,slotUsage:[0,0,4,2]});for(const cell of $('slots').children)assert.equal(cell.querySelector('strong').textContent,'UNKNOWN');
+window.nexusReceive({running:false,slotUsage:[0,0,4,2]});for(const cell of $('slots').children)assert.equal(cell.querySelector('strong').textContent,'UNKNOWN');
+assert.equal($('slots').closest('.cell'),null);assert.equal($('slots').closest('.tab'),null);
+console.log('PASS AACH occupancy labels and explicit traffic/eligible counters.');
+
+window.nexusReceive({...live,samples:500000,slotUsage:[2,0,4,1]});testNow+=501;window.nexusReceive({...live,samples:500000,slotUsage:[2,0,4,1]});for(const cell of $('slots').children){assert.equal(cell.querySelector('strong').textContent,'UNKNOWN');assert.equal(cell.querySelector('small').textContent,'STALE');}
+window.nexusReceive({...live,samples:500256,slotUsage:[2,0,4,1]});assert.equal($('slots').children[1].querySelector('strong').textContent,'FREE');
+console.log('PASS repeated frozen IQ snapshots expire TS state; fresh IQ restores occupancy.');

@@ -511,6 +511,8 @@ static void rx_aach(struct tetra_tmvsap_prim *tmvp, struct tetra_mac_state *tms)
 	/* timeslot occupancy statistics (frame 18 is always control) */
 	if (tup->tdma_time.fn != 18 && tup->tdma_time.tn >= 1 && tup->tdma_time.tn <= 4) {
 		int t = tup->tdma_time.tn - 1;
+  if(aad.pres & TETRA_ACC_ASS_PRES_DL_USAGE){tms->t_display_st->last_dl_usage[t]=aad.dl_usage;tms->t_display_st->dl_usage_seen|=1u<<t;tms->t_display_st->dl_usage_updates[t]++;}
+  else if(aad.hdr==TETRA_ACC_ASS_DLCC_ULCO){tms->t_display_st->last_dl_usage[t]=2;tms->t_display_st->dl_usage_seen|=1u<<t;tms->t_display_st->dl_usage_updates[t]++;}
 		int dl = -1, ul = -1;
 		if (aad.pres & TETRA_ACC_ASS_PRES_DL_USAGE) {
 			if (aad.dl_usage == TETRA_DL_US_UNALLOC) dl = 0;
@@ -529,7 +531,8 @@ static void rx_aach(struct tetra_tmvsap_prim *tmvp, struct tetra_mac_state *tms)
 		if (ul >= 0) tms->t_display_st->ul_use_cnt[t][ul]++;
 	}
 
-	/* save the state whether the current burst is traffic or not */
+
+ /* save the state whether the current burst is traffic or not */
 	if (aad.dl_usage > 3) {
 		tms->cur_burst.is_traffic = aad.dl_usage;
 	} else {

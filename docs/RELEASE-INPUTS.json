@@ -1,9 +1,9 @@
 {
-  "version": "v0.1.5-test.1",
+  "version": "v0.1.6-test.1",
   "applicationInputsCopiedUnchanged": [
     {
       "path": "CMakeLists.txt",
-      "sha256": "a99c9c61471f3acf70e7ff5562502e5e8e11ed46f01128fdfef89332b31470d2"
+      "sha256": "927d35e301cdeaee300ecff48963aedc2c1e13559781f4f38bebdaa2ff49fb0a"
     },
     {
       "path": "android/app/src/main/AndroidManifest.xml",
@@ -11,7 +11,7 @@
     },
     {
       "path": "android/app/src/main/java/org/nexusanalyzer/MainActivity.java",
-      "sha256": "a3e12ceb5cd7fa6f4334c53a4bdde22af2d1e2776a2f5602df1eb942e57ec4dd"
+      "sha256": "d5e67086c5b5f6f70ca957bf2f0830457a90976c58c3057c5a2fb8bd6b60bbc7"
     },
     {
       "path": "android/app/src/main/java/org/nexusanalyzer/Native.java",
@@ -155,7 +155,7 @@
     },
     {
       "path": "tests/fixture_generator.cpp",
-      "sha256": "7f208b5e43f4eedd6d31f2c205bb98363ed2404d170cd0057257c770427ee541"
+      "sha256": "60a0a0dade36a9dc212315122713664cc43ac3a5c704442736f7ea727a7c7042"
     },
     {
       "path": "tests/fixtures/UPSTREAM-README.md",
@@ -199,7 +199,7 @@
     },
     {
       "path": "ui/style.css",
-      "sha256": "2b15481ad411e62272de016ae2d416536d6f27861b3469ee99362bf9765488a7"
+      "sha256": "dda94578abd55e086a16f409b15fbddc73c520e3ddda30064bc2e112bb294f03"
     },
     {
       "path": "vendor/etsi-patches/README",
@@ -759,15 +759,15 @@
     },
     {
       "path": "vendor/tetra/decoder/lower_mac/tetra_lower_mac.c",
-      "sha256": "a53c497e2e6c24730a965d75949d5979715ccf1b85327c08353eab20ef76d36d"
+      "sha256": "85675c01980b73f7a40956a4acc9f9a71b2a44d3a46e80c024b8aa0a8adfda3b"
     },
     {
       "path": "vendor/tetra/decoder/lower_mac/tetra_rm3014.c",
-      "sha256": "b20e75ed342bf59e8f327bbe377c0e2db5b1ee80abe8c0d9041585bc9a42075d"
+      "sha256": "da6ab73aff2c472122ebe97936c6dcb8925a503a6199f7286719a9549cdee2d9"
     },
     {
       "path": "vendor/tetra/decoder/lower_mac/tetra_rm3014.h",
-      "sha256": "367f76f6a8f45a1a3555857111f54056a5f7da890c2d53c777b6a67ba8a8b760"
+      "sha256": "54c0e1e4c9c107ca17127bca3a611acdc0f743141c25c8b4acd20a1a8d5cd6a3"
     },
     {
       "path": "vendor/tetra/decoder/lower_mac/tetra_scramb.c",
@@ -831,7 +831,7 @@
     },
     {
       "path": "vendor/tetra/decoder/tetra_common.h",
-      "sha256": "dd1cf72a466223b45d138da623e5f310a601faa9b922a067858770fe09964bd7"
+      "sha256": "766a4096646097b392a332f8d21cd7cb7f7cfd61bb6bd46b2052c94d545ad603"
     },
     {
       "path": "vendor/tetra/decoder/tetra_fragslot.h",
@@ -899,7 +899,7 @@
     },
     {
       "path": "vendor/tetra/decoder/tetra_upper_mac.c",
-      "sha256": "dd04369687f76441233d62a55c62ef51ec5c5874bd2dcc3fd1eb179386bb23ca"
+      "sha256": "fa0d036cf2a7274a285769d182d988fb1d800ea9c07b7d8a7407cfc72493fb34"
     },
     {
       "path": "vendor/tetra/decoder/tetra_upper_mac.h",
@@ -973,34 +973,80 @@
   "firmwareIncluded": false,
   "clientTransportIncluded": true,
   "releaseModifications": [
+    "CMakeLists.txt",
+    "README.md",
     "android/app/build.gradle",
     "android/app/src/androidTest/java/org/nexusanalyzer/CpuProbe.java",
     "android/app/src/main/java/org/nexusanalyzer/AnalyzerService.java",
     "android/app/src/main/java/org/nexusanalyzer/AudioPlayback.java",
     "android/app/src/main/java/org/nexusanalyzer/AudioPrefs.java",
+    "android/app/src/main/java/org/nexusanalyzer/IqCapture.java",
+    "android/app/src/main/java/org/nexusanalyzer/MainActivity.java",
     "android/app/src/main/java/org/nexusanalyzer/RxSnapshot.java",
     "android/app/src/main/java/org/nexusanalyzer/UsbRxPipeline.java",
     "android/app/src/main/java/org/nexusanalyzer/UsbRxPump.java",
+    "docs/ARTIFACT-VERIFICATION.json",
+    "docs/BUILD-RECEIPT.json",
+    "docs/IPHONE-SIGNING-VERIFICATION.json",
+    "docs/PROVENANCE.json",
+    "docs/VALIDATION.md",
+    "images/android-spectrum-portret.png",
+    "images/android-tetra-landscape.png",
+    "images/ios-spectrum-portret.png",
+    "images/ios-tetra-landscape.png",
+    "images/overview.png",
     "ios/App/Receiver.swift",
     "ios/NexusAnalyzer.xcodeproj/project.pbxproj",
     "ios/project.yml",
     "native/analyzer.cpp",
     "native/audio_route.h",
+    "native/slot_activity.h",
     "package.json",
     "scripts/build_iphone.py",
     "scripts/test_all.py",
     "scripts/test_usb_rx.py",
+    "tests/aach_test.cpp",
     "tests/analyzer_test.cpp",
     "tests/audio_route_test.cpp",
+    "tests/fixture_generator.cpp",
     "tests/java/org/nexusanalyzer/UsbRxTest.java",
+    "tests/slot_activity_test.cpp",
     "tests/spectrum_test.cjs",
     "tests/ui_test.cjs",
     "tools/build_ui.cjs",
     "tools/preview_fixture.js",
+    "tools/replay_iq.cpp",
     "ui/app.js",
+    "ui/cadre/android/about-landscape.png",
+    "ui/cadre/android/about-portret.png",
+    "ui/cadre/android/settings-landscape.png",
+    "ui/cadre/android/settings-portret.png",
+    "ui/cadre/android/spectrum-landscape.png",
+    "ui/cadre/android/spectrum-portret.png",
+    "ui/cadre/android/tetra-landscape.png",
+    "ui/cadre/android/tetra-portret.png",
+    "ui/cadre/android/tracer-landscape.png",
+    "ui/cadre/android/tracer-portret.png",
+    "ui/cadre/ios/about-landscape.png",
+    "ui/cadre/ios/about-portret.png",
+    "ui/cadre/ios/settings-landscape.png",
+    "ui/cadre/ios/settings-portret.png",
+    "ui/cadre/ios/spectrum-landscape.png",
+    "ui/cadre/ios/spectrum-portret.png",
+    "ui/cadre/ios/tetra-landscape.png",
+    "ui/cadre/ios/tetra-portret.png",
+    "ui/cadre/ios/tracer-landscape.png",
+    "ui/cadre/ios/tracer-portret.png",
+    "ui/cadre/overview.png",
     "ui/i18n.js",
     "ui/index.html",
     "ui/src/app.js",
-    "ui/src/spectrum.js"
+    "ui/src/spectrum.js",
+    "ui/style.css",
+    "vendor/tetra/decoder/lower_mac/tetra_lower_mac.c",
+    "vendor/tetra/decoder/lower_mac/tetra_rm3014.c",
+    "vendor/tetra/decoder/lower_mac/tetra_rm3014.h",
+    "vendor/tetra/decoder/tetra_common.h",
+    "vendor/tetra/decoder/tetra_upper_mac.c"
   ]
 }

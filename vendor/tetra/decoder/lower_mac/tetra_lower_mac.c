@@ -35,6 +35,7 @@
 #include <phy/tetra_burst_sync.h>
 #include <lower_mac/crc_simple.h>
 #include <lower_mac/tetra_scramb.h>
+#include <lower_mac/tetra_rm3014.h>
 #include <lower_mac/tetra_interleave.h>
 #include <lower_mac/tetra_conv_enc.h>
 #include <tetra_prim.h>
@@ -269,7 +270,9 @@ void tp_sap_udata_ind(enum tp_sap_data_type type, int blk_num, const uint8_t *bi
 	DEBUGP("%s %s type5: %s\n", tbp->name, tetra_tdma_time_dump(&tcd->time),
 		osmo_ubit_dump(bits, tbp->type345_bits));
 
-	/* De-scramble, pay special attention to SB1 pre-defined scrambling */
+	/* A damaged access assignment must not make voice look like signaling. */
+ if(type!=TPSAP_T_SB1 && type!=TPSAP_T_BBK && !tms->cur_burst.aach_valid){free(msg);free(ttp);return;}
+ /* De-scramble, pay special attention to SB1 pre-defined scrambling */
 	memcpy(type4, bits, tbp->type345_bits);
 	if (type == TPSAP_T_SB1) {
 		tetra_scramb_bits(SCRAMB_INIT, type4, tbp->type345_bits);
@@ -304,6 +307,13 @@ void tp_sap_udata_ind(enum tp_sap_data_type type, int blk_num, const uint8_t *bi
 		if (selected)
 			decode_voice_slot(tms, NULL, 2);
 	}
+
+ /* A full TCH/S slot is speech, not SCH/F signaling. Never run control
+  * Viterbi/CRC parsing over speech bits: a coincidental CRC could invent MAC. */
+ if(type==TPSAP_T_SCH_F && tms->cur_burst.is_traffic){
+  if(voice_slot_selected(tms))decode_voice_slot(tms,type4,0);
+  free(msg);free(ttp);return;
+ }
 
 	if (tbp->interleave_a) {
 		/* Run block deinterleaving: type-3 bits */
@@ -350,12 +360,12 @@ void tp_sap_udata_ind(enum tp_sap_data_type type, int blk_num, const uint8_t *bi
 			tms->t_display_st->last_crc_fail = true;
 		}
 	} else if (type == TPSAP_T_BBK) {
-		/* FIXME: RM3014-decode */
-		tup->crc_ok = 1;
-		tms->t_display_st->last_crc_fail = false;
-		memcpy(type2, type4, tbp->type2_bits);
-		DEBUGP("%s %s type1: %s\n", tbp->name, time_str,
-			osmo_ubit_dump(type2, tbp->type1_bits));
+  uint32_t word=0;uint16_t decoded=0;for(int i=0;i<30;i++)word=(word<<1)|(type4[i]&1);
+  int corrected=tetra_rm3014_decode(word,&decoded);
+  tup->crc_ok=corrected>=0;tms->cur_burst.aach_valid=corrected>=0;
+  if(corrected<0){tms->t_display_st->aach_bad++;tms->cur_burst.is_traffic=0;tms->cur_burst.blk1_stolen=false;tms->cur_burst.blk2_stolen=false;}
+  else{tms->t_display_st->aach_ok++;tms->t_display_st->aach_corrected+=corrected;for(int i=0;i<14;i++)type2[i]=(decoded>>(13-i))&1;}
+  tms->t_display_st->last_crc_fail=corrected<0;
 	}
 
 	/* Set whether BLK1 or BLK2 in downlink burst (or 0 if not applicable) */
@@ -410,16 +420,16 @@ void tp_sap_udata_ind(enum tp_sap_data_type type, int blk_num, const uint8_t *bi
 		break;
 	case TPSAP_T_SCH_F:
 		tup->lchan = TETRA_LC_SCH_F;
-		//Process voice frame
-		if (tms->cur_burst.is_traffic && voice_slot_selected(tms))
-			decode_voice_slot(tms, type4, 0);
+
 		break;
 	default:
 		/* FIXME: do something */
 		break;
 	}
 
-	int pdu_bits = 0;
+	if(tms->block_cb && tup->crc_ok && !(type==TPSAP_T_SCH_F && tms->cur_burst.is_traffic))
+  tms->block_cb(tms->block_cb_ctx,type,tcd->time.tn,tcd->time.fn,type2,tbp->type1_bits);
+ int pdu_bits = 0;
 	uint32_t offset = 0;
 	uint8_t *orig_head = msg->head; /* The true start of the timeslot */
 	uint8_t *orig_tail = msg->tail; /* The true end of the timeslot */
