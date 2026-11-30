@@ -1,5 +1,5 @@
 {
-  "version": "v0.1.1-test.1",
+  "version": "v0.1.4-test.1",
   "applicationInputsCopiedUnchanged": [
     {
       "path": "CMakeLists.txt",
@@ -98,10 +98,6 @@
       "sha256": "6122411f42c6e069e7abfb965b486638e1f78e1ac70d440e0853bcdeea871f91"
     },
     {
-      "path": "native/analyzer.cpp",
-      "sha256": "3fabad3f6191d1129c9b543bd9d212f2901e1e0312011d1f0fb50eb86a4463ab"
-    },
-    {
       "path": "native/analyzer.h",
       "sha256": "358fc2e2a059d1f53ba0a67bda5b5ae5d4394a684422ab1ce03e545be92d8b56"
     },
@@ -130,10 +126,6 @@
       "sha256": "59d6eb1259fddc2e64511c1746893c95811bc5bb021f1fc76e5ab4861170b34a"
     },
     {
-      "path": "package.json",
-      "sha256": "7615c219399b0a1f34a595fd2a070a50d88a5f0dfa62c5d7b12480214bd820e8"
-    },
-    {
       "path": "scripts/build_android.py",
       "sha256": "547f8505f83a2634269eaf1361d9e3ad90222278bb695bbf8963ba3d7fe8b37f"
     },
@@ -158,16 +150,8 @@
       "sha256": "60351df9d831aac02c79cdd551cf28714d5caee70de1cf54c80c9b95e52a09e7"
     },
     {
-      "path": "scripts/test_all.py",
-      "sha256": "f3cb0193d0b95bbb3be89749e352f0679e9601401d63126dcda66679199dcb21"
-    },
-    {
       "path": "scripts/verify_artifacts.py",
       "sha256": "21be7ee586f101ccd71b0c9d460ae874b1385379fc206588dafaa765b99ff24d"
-    },
-    {
-      "path": "tests/analyzer_test.cpp",
-      "sha256": "e41451fad36e46e71e931378d53992a69ab50f464f9a94aa5d8252cd09c730d9"
     },
     {
       "path": "tests/fixture_generator.cpp",
@@ -198,24 +182,12 @@
       "sha256": "5f8695388fb04ce41501776a140ca587f6a12053077f989ecabea8d3f25acc29"
     },
     {
-      "path": "tests/ui_test.cjs",
-      "sha256": "0577f6a2555b3d84595185db0b3ee084eee1c4cf7871a71e71d6cda792c47145"
-    },
-    {
       "path": "tools/build_preview_gallery.py",
       "sha256": "f3e8f86d8db7a3520581865e5fff2f321c5058abcf056380349e172c7b08ebfe"
     },
     {
-      "path": "tools/build_ui.cjs",
-      "sha256": "6f0a980d2b56711379094c46426cd4a573613501b4076e57501f8d358c84fbbb"
-    },
-    {
       "path": "tools/preview_contact_sheet.swift",
       "sha256": "8d88328e156ea0ac712bb637a95612f306bbfdad5acc7b1ca375395c81e2afb2"
-    },
-    {
-      "path": "tools/preview_fixture.js",
-      "sha256": "d46a5790fd62845384dcb5cff811dbf3d2e985b4259041905f5d78b8d1dced8e"
     },
     {
       "path": "tools/render_previews.swift",
@@ -224,114 +196,6 @@
     {
       "path": "ui/NOTICE.html",
       "sha256": "e32bd9881d33e049072b37bee207bff6c3645121ab76f0ae385ad62b7a8b4beb"
-    },
-    {
-      "path": "ui/app.js",
-      "sha256": "a4aa1ee8cc36bed5110e3793add0044e66e865a17df78e574a385ba8c9965c6e"
-    },
-    {
-      "path": "ui/cadre/README.txt",
-      "sha256": "aeb9055da4f07c9730a53bacef0c5e5af0a9e7768fabb7eecdadb27ab028665d"
-    },
-    {
-      "path": "ui/cadre/android/about-landscape.png",
-      "sha256": "d36491655d70c570918cfb988555b258f3ec09d32af25ddb9da3ff30b7326a63"
-    },
-    {
-      "path": "ui/cadre/android/about-portret.png",
-      "sha256": "c17de516cb7ac2c637b6e5d05998dc1bbf1deb339e6f6f4802855ec924409ca7"
-    },
-    {
-      "path": "ui/cadre/android/settings-landscape.png",
-      "sha256": "351dcf765c48ec36f60afae0805c2b91d71348c32d34a1bf7875ba0138259213"
-    },
-    {
-      "path": "ui/cadre/android/settings-portret.png",
-      "sha256": "cc90bc0d9cb2a299b08c06e1c46789d3ff4885126d79a93f663c638193a5082d"
-    },
-    {
-      "path": "ui/cadre/android/spectrum-landscape.png",
-      "sha256": "0cf649901b9652f7afb4cc7ecde8afb0cdb4f12213488a1f5fac1a864030a4ca"
-    },
-    {
-      "path": "ui/cadre/android/spectrum-portret.png",
-      "sha256": "f76d289586e20456a1fea6c7650b8a9e25c914751c882a133c095885102199ce"
-    },
-    {
-      "path": "ui/cadre/android/tetra-landscape.png",
-      "sha256": "5ed46ef3cf63f5a10a97784634cf5015dc7cd07a725e8700448c51c819ed33ef"
-    },
-    {
-      "path": "ui/cadre/android/tetra-portret.png",
-      "sha256": "072742deae9bbc38b9d2b9ea6370380eeaca5fa1fb9f56dc8be8e0ff0b39dd18"
-    },
-    {
-      "path": "ui/cadre/android/tracer-landscape.png",
-      "sha256": "04e56893db35d35a147740bef9946ebf33a11300a33b9e139238f18dcbcf8dcc"
-    },
-    {
-      "path": "ui/cadre/android/tracer-portret.png",
-      "sha256": "71526f761486eb574115e51b9e969cef7bf56e3615b6e35d3a9a68298bd20d01"
-    },
-    {
-      "path": "ui/cadre/index.html",
-      "sha256": "79a1704c2bc226ec5c9a82585c42b80d115e4c7fac484e30afe2b63048073fd9"
-    },
-    {
-      "path": "ui/cadre/ios/about-landscape.png",
-      "sha256": "6dd5dc43b3aa475c4646028e0b2f6284cfdaa5400965bec2d8c26776a80f3ab2"
-    },
-    {
-      "path": "ui/cadre/ios/about-portret.png",
-      "sha256": "aa60090ea028ffd9a1f467a595cc02c294927bef4201deb87672190c15372512"
-    },
-    {
-      "path": "ui/cadre/ios/settings-landscape.png",
-      "sha256": "0044b869b8a928b1b02252dfd51a8c8955145e61c51b2b9a7d9758097ea11318"
-    },
-    {
-      "path": "ui/cadre/ios/settings-portret.png",
-      "sha256": "fc919f48c329dc9c396379885020bf28cbd0bdf1f0d94b29ccc3052aac76cac9"
-    },
-    {
-      "path": "ui/cadre/ios/spectrum-landscape.png",
-      "sha256": "eb412fd46d59cfca2f6781868f45e62c14b053ff553f64ed154d17b798926158"
-    },
-    {
-      "path": "ui/cadre/ios/spectrum-portret.png",
-      "sha256": "afe60c8794c6b34a39cabcaeb5c3242668710a1d2646c04b076291f6801f004e"
-    },
-    {
-      "path": "ui/cadre/ios/tetra-landscape.png",
-      "sha256": "faea67d816674a0eb5656ee312861e35cb856fd3cfe01ccc0828f868f39f0bf1"
-    },
-    {
-      "path": "ui/cadre/ios/tetra-portret.png",
-      "sha256": "072742deae9bbc38b9d2b9ea6370380eeaca5fa1fb9f56dc8be8e0ff0b39dd18"
-    },
-    {
-      "path": "ui/cadre/ios/tracer-landscape.png",
-      "sha256": "9250f3ddd3143ff57588506a0f5d7b264ef7ae3d33e6eeb62edae2dd95abc91b"
-    },
-    {
-      "path": "ui/cadre/ios/tracer-portret.png",
-      "sha256": "71526f761486eb574115e51b9e969cef7bf56e3615b6e35d3a9a68298bd20d01"
-    },
-    {
-      "path": "ui/cadre/manifest.json",
-      "sha256": "4e6d95fe18b26c18d9d5720a484860989b2a3a1a894845f415c4d5d452ebad7d"
-    },
-    {
-      "path": "ui/cadre/overview.png",
-      "sha256": "dadf96f23f56de5821180fc9f8e3371e214c363d9de9581e71b1da505f12c5ff"
-    },
-    {
-      "path": "ui/i18n.js",
-      "sha256": "8ad2ca52e427006535cc01ee23cb95790bdf1cecf86e8f78b15b11f23991182e"
-    },
-    {
-      "path": "ui/src/app.js",
-      "sha256": "8df2f56c0c15d50404f1c917dc06f425c4e8ec54348b38500790ac7a2d3f47c4"
     },
     {
       "path": "ui/style.css",
@@ -1109,12 +973,30 @@
   "firmwareIncluded": false,
   "clientTransportIncluded": true,
   "releaseModifications": [
-    "android/app/src/main/java/org/nexusanalyzer/AnalyzerService.java",
     "android/app/build.gradle",
+    "android/app/src/androidTest/java/org/nexusanalyzer/CpuProbe.java",
+    "android/app/src/main/java/org/nexusanalyzer/AnalyzerService.java",
+    "android/app/src/main/java/org/nexusanalyzer/RxSnapshot.java",
+    "android/app/src/main/java/org/nexusanalyzer/UsbRxPipeline.java",
+    "android/app/src/main/java/org/nexusanalyzer/UsbRxPump.java",
     "ios/App/Receiver.swift",
-    "scripts/build_iphone.py",
-    "ios/project.yml",
     "ios/NexusAnalyzer.xcodeproj/project.pbxproj",
-    "ui/index.html"
+    "ios/project.yml",
+    "native/analyzer.cpp",
+    "package.json",
+    "scripts/build_iphone.py",
+    "scripts/test_all.py",
+    "scripts/test_usb_rx.py",
+    "tests/analyzer_test.cpp",
+    "tests/java/org/nexusanalyzer/UsbRxTest.java",
+    "tests/spectrum_test.cjs",
+    "tests/ui_test.cjs",
+    "tools/build_ui.cjs",
+    "tools/preview_fixture.js",
+    "ui/app.js",
+    "ui/i18n.js",
+    "ui/index.html",
+    "ui/src/app.js",
+    "ui/src/spectrum.js"
   ]
 }

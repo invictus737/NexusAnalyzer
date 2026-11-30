@@ -134,7 +134,9 @@ struct Analyzer {
    uint32_t ep=u32(b+8),seq=u32(b+12);uint64_t first=uint64_t(u32(b+16))|uint64_t(u32(b+20))<<32;
    if(first>UINT64_MAX-ns)return fail("N2IQ sample index overflow");
    if(epochExpected&&ep!=configuredEpoch)return fail("Unexpected configured N2IQ epoch");
-   if(framed&&(ep!=epoch||seq!=nextSequence||first!=nextSample))return fail("N2IQ epoch/sequence/sample discontinuity");
+   if(framed&&(ep!=epoch||seq!=nextSequence||first!=nextSample)){
+    char detail[256];snprintf(detail,sizeof(detail),"N2IQ discontinuity: epoch %u/%u, seq %u/%u, sample %llu/%llu (actual/expected)",ep,epoch,seq,nextSequence,(unsigned long long)first,(unsigned long long)nextSample);return fail(detail);
+   }
    framed=true;epoch=ep;nextSequence=seq+1;nextSample=first+ns;
    std::array<int16_t,512> iq;for(unsigned j=0;j<ns*2;j++)iq[j]=int16_t(u16(b+40+j*2));
    feed(iq.data(),ns);packets++;used+=length;

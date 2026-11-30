@@ -34,7 +34,7 @@ final class Receiver {
     let frequency=number("frequency",435),gain=number("gain",36),ppm=number("ppm",0)
     let rate=Int(number("rate",250000)),fft=Int(number("fft",2048)),fps=Int(number("fps",10))
     guard frequency.isFinite,(400.1...509.9).contains(frequency),gain.isFinite,(0...78).contains(gain),ppm.isFinite,abs(ppm)<=100,[250000,500000].contains(rate),[1024,2048,4096].contains(fft),[5,10,15].contains(fps) else{throw AnalyzerError(message:"Invalid RF settings")}
-    let channel=frequency*1e6,center=channel+50000,lo=center*(1+ppm/1e6)
+    let channel=frequency*1e6,center=channel,lo=center*(1+ppm/1e6)
     let session=try USBNetworkSession(address:"192.168.7.1");link=session
     let ready=DispatchSemaphore(value:0)
     session.onState={if $0{ready.signal()}}

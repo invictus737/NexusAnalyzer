@@ -1,4 +1,3 @@
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
@@ -10,6 +9,66 @@ function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" !=
 function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t.return || t.return(); } finally { if (u) throw o; } } }; }
 function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+(function (root, factory) {
+  if ((typeof module === "undefined" ? "undefined" : _typeof(module)) === 'object' && module.exports) module.exports = factory();else root.NexusSpectrum = factory();
+})(typeof window !== 'undefined' ? window : this, function () {
+  function geometry(width, dpr) {
+    var left = Math.round(36 * dpr),
+      right = Math.round((width - 36) * dpr);
+    return {
+      left: left,
+      right: right,
+      columns: Math.max(1, right - left),
+      dpr: dpr
+    };
+  }
+  function frequencyAt(column, columns, center, rate) {
+    return center + (column / columns - .5) * rate;
+  }
+  function columnForBin(bin, bins, columns) {
+    return Math.min(columns - 1, Math.floor(bin * columns / bins));
+  }
+  function columns(levels, width) {
+    var out = new Float64Array(width),
+      n = levels.length;
+    for (var p = 0; p < width; p++) {
+      var a = width <= n ? Math.ceil(p * n / width) : Math.min(n - 1, Math.floor(p * n / width)),
+        b = width <= n ? Math.ceil((p + 1) * n / width) : a + 1,
+        peak = -Infinity;
+      for (var k = a; k < b; k++) if (typeof levels[k] === 'number' && isFinite(levels[k])) peak = Math.max(peak, levels[k]);
+      out[p] = peak;
+    }
+    return out;
+  }
+  function average(levels, prior, frames) {
+    var power = new Float64Array(levels.length),
+      db = new Float64Array(levels.length),
+      alpha = 1 / Math.max(1, frames);
+    for (var i = 0; i < levels.length; i++) {
+      var v = levels[i];
+      if (typeof v !== 'number' || !isFinite(v)) {
+        power[i] = NaN;
+        db[i] = NaN;
+        continue;
+      }
+      var p = Math.pow(10, v / 10);
+      power[i] = frames > 1 && prior && prior.length === levels.length && isFinite(prior[i]) ? prior[i] + alpha * (p - prior[i]) : p;
+      db[i] = 10 * Math.log(Math.max(1e-30, power[i])) / Math.LN10;
+    }
+    return {
+      power: power,
+      db: db
+    };
+  }
+  return {
+    geometry: geometry,
+    frequencyAt: frequencyAt,
+    columnForBin: columnForBin,
+    columns: columns,
+    average: average
+  };
+});
 if (!Number.isFinite) Number.isFinite = function (v) {
   return typeof v === "number" && isFinite(v);
 };
@@ -20,7 +79,7 @@ var tr = function tr(s) {
 var $ = function $(id) {
     return document.getElementById(id);
   },
-  ids = ['frequency', 'rate', 'gain', 'fft', 'fps', 'ppm', 'top', 'bottom', 'dc', 'invert', 'audio', 'slot', 'reference', 'referenceDbm', 'language'];
+  ids = ['frequency', 'rate', 'gain', 'fft', 'fps', 'ppm', 'top', 'bottom', 'dc', 'invert', 'audio', 'slot', 'averaging', 'reference', 'referenceDbm', 'language'];
 var traceDirty = false;
 var trace = [],
   traceId = 0,
@@ -33,6 +92,16 @@ var last = {},
   previousSamples = -1,
   active = false,
   lastReceived = 0;
+var spectrumView = {
+  key: '',
+  sample: -1,
+  power: null,
+  levels: []
+};
+var waterfallKey = '',
+  waterfallSample = -1,
+  waterfallTimes = [];
+var spectral = window.NexusSpectrum;
 var isIOS = !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.nexus);
 function send(action, config) {
   if (isIOS) window.webkit.messageHandlers.nexus.postMessage({
@@ -92,7 +161,7 @@ function showProfile() {
 }
 function powerProfile() {
   var p = profile.power;
-  return p && p.frequency === Number($('frequency').value) && p.gain === Number($('gain').value) && p.rate === Number($('rate').value) && p.ppm === Number($('ppm').value) && p.dc === $('dc').checked && p.invert === $('invert').checked ? p : null;
+  return p && p.frequency === Number($('frequency').value) && p.gain === Number($('gain').value) && p.rate === Number($('rate').value) && p.ppm === Number($('ppm').value) && p.tuning === 'centered-v1' && p.dc === $('dc').checked && p.invert === $('invert').checked ? p : null;
 }
 function val(x) {
   var n = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 1;
@@ -176,14 +245,14 @@ window.nexusReceive = function (s) {
     $('rbw').textContent = 'FFT ' + s.fftSize + ' · Δf ' + (s.sampleRate / s.fftSize).toFixed(1) + ' Hz';
   }
   if (active && s.spectrumValid && Array.isArray(s.spectrum) && s.samples !== previousSamples) {
+    prepareSpectrum(s);
     drawSpectrum(s);
     drawWaterfall(s);
     drawConstellation(s);
     previousSamples = s.samples;
   }
   if (!active) {
-    maxHold = [];
-    previousSamples = -1;
+    resetSpectrum();
     drawIdle();
   }
 };
@@ -219,6 +288,44 @@ function range() {
     lo: lo
   };
 }
+function resetSpectrum() {
+  maxHold = [];
+  previousSamples = -1;
+  spectrumView.key = '';
+  spectrumView.sample = -1;
+  spectrumView.power = null;
+  spectrumView.levels = [];
+  waterfallKey = '';
+  waterfallSample = -1;
+  waterfallTimes = [];
+}
+function prepareSpectrum(s) {
+  var frames = Number($('averaging').value) || 1,
+    key = [s.centerHz, s.sampleRate, s.fftSize, frames].join(':');
+  if (spectrumView.key !== key) {
+    spectrumView.key = key;
+    spectrumView.sample = -1;
+    spectrumView.power = null;
+    maxHold = [];
+    waterfallKey = '';
+  }
+  if (spectrumView.sample !== s.samples) {
+    var averaged = spectral.average(s.spectrum, spectrumView.power, frames);
+    spectrumView.power = averaged.power;
+    spectrumView.levels = averaged.db;
+    spectrumView.sample = s.samples;
+    if ($('hold').checked) {
+      if (maxHold.length !== averaged.db.length) maxHold = Array.prototype.slice.call(averaged.db);else for (var i = 0; i < maxHold.length; i++) maxHold[i] = Math.max(maxHold[i], averaged.db[i]);
+    } else maxHold = [];
+  }
+  return spectrumView.levels;
+}
+function centerReadout(x, width, frequency) {
+  x.textAlign = 'center';
+  x.fillStyle = '#dcebee';
+  x.font = '600 12px Menlo,Consolas,monospace';
+  x.fillText('CF ' + (frequency / 1e6).toFixed(6) + ' MHz', width / 2, 18);
+}
 function drawIdle() {
   for (var _i4 = 0, _arr3 = ['spectrumCanvas', 'waterfall', 'constellation']; _i4 < _arr3.length; _i4++) {
     var id = _arr3[_i4];
@@ -230,76 +337,97 @@ function drawIdle() {
     z.x.font = '12px -apple-system,sans-serif';
     z.x.textAlign = 'center';
     z.x.fillText(tr('Waiting for live IQ data'), z.w / 2, z.h / 2);
+    if (id === 'spectrumCanvas') centerReadout(z.x, z.w, Number($('frequency').value) * 1e6);
   }
 }
 function drawSpectrum(s) {
+  if (!s.spectrumValid || !Array.isArray(s.spectrum) || !s.spectrum.length) {
+    drawIdle();
+    return;
+  }
   var z = canvas('spectrumCanvas');
   if (!z) return;
   var x = z.x,
     w = z.w,
     h = z.h,
+    d = z.d,
     _range = range(),
     hi = _range.hi,
     lo = _range.lo,
-    l = 42,
-    r = 12,
-    t = 14,
-    b = 28,
-    pw = w - l - r,
-    ph = h - t - b;
+    g = spectral.geometry(w, d),
+    l = g.left / d,
+    r = g.right / d,
+    t = 32,
+    b = 25,
+    pw = r - l,
+    ph = Math.max(1, h - t - b),
+    levels = prepareSpectrum(s);
   x.clearRect(0, 0, w, h);
   x.fillStyle = '#06121b';
   x.fillRect(0, 0, w, h);
-  x.font = '9px -apple-system,sans-serif';
+  centerReadout(x, w, s.centerHz);
+  x.font = '9px Menlo,Consolas,monospace';
+  x.lineWidth = 1 / d;
   for (var i = 0; i <= 5; i++) {
     var y = t + ph * i / 5;
-    x.strokeStyle = '#2e4858';
+    x.strokeStyle = '#1d3542';
     x.beginPath();
     x.moveTo(l, y);
-    x.lineTo(w - r, y);
+    x.lineTo(r, y);
     x.stroke();
     x.fillStyle = '#afc5cf';
     x.textAlign = 'right';
-    x.fillText(Math.round(hi - (hi - lo) * i / 5), l - 7, y + 3);
+    x.fillText(Math.round(hi - (hi - lo) * i / 5), l - 5, y + 3);
   }
-  for (var _i5 = 0; _i5 <= 4; _i5++) {
-    var px = l + pw * _i5 / 4;
-    x.strokeStyle = '#223e50';
+  var divisions = pw < 360 ? 2 : 4;
+  for (var _i5 = 0; _i5 <= divisions; _i5++) {
+    var px = l + pw * _i5 / divisions;
+    x.strokeStyle = '#172f3d';
     x.beginPath();
     x.moveTo(px, t);
-    x.lineTo(px, h - b);
+    x.lineTo(px, t + ph);
     x.stroke();
     x.fillStyle = '#afc5cf';
-    x.textAlign = 'center';
-    x.fillText(((s.centerHz + s.sampleRate * (_i5 / 4 - .5)) / 1e6).toFixed(4), Math.max(28, Math.min(w - 29, px)), h - 9);
+    x.textAlign = _i5 === 0 ? 'left' : _i5 === divisions ? 'right' : 'center';
+    x.fillText((spectral.frequencyAt(_i5, divisions, s.centerHz, s.sampleRate) / 1e6).toFixed(4), px, h - 8);
   }
   var channelX = l + pw * (.5 + (s.channelHz - s.centerHz) / s.sampleRate),
     hw = pw * 12500 / s.sampleRate;
-  x.fillStyle = '#26a7cf14';
+  x.save();
+  x.beginPath();
+  x.rect(l, t, pw, ph);
+  x.clip();
+  x.fillStyle = '#26a7cf0d';
   x.fillRect(channelX - hw, t, hw * 2, ph);
-  x.strokeStyle = '#26a7cf77';
+  x.strokeStyle = '#26a7cf55';
   x.beginPath();
   x.moveTo(channelX, t);
   x.lineTo(channelX, t + ph);
   x.stroke();
   function trace(data, color) {
+    var values = spectral.columns(data, g.columns);
     x.strokeStyle = color;
-    x.lineWidth = 1.2;
+    x.lineWidth = 1 / d;
+    x.lineJoin = 'round';
     x.beginPath();
-    for (var j = 0; j < data.length; j++) {
-      var _y = t + ph * (hi - Math.max(lo, Math.min(hi, data[j]))) / (hi - lo),
-        _px = l + pw * j / (data.length - 1);
-      j ? x.lineTo(_px, _y) : x.moveTo(_px, _y);
+    var connected = false;
+    for (var col = 0; col < values.length; col++) {
+      var v = values[col];
+      if (!Number.isFinite(v)) {
+        connected = false;
+        continue;
+      }
+      var _y = t + ph * (hi - Math.max(lo, Math.min(hi, v))) / (hi - lo),
+        _px = (g.left + col + .5) / d;
+      if (connected) x.lineTo(_px, _y);else x.moveTo(_px, _y);
+      connected = true;
     }
     x.stroke();
   }
-  if ($('hold').checked) {
-    if (maxHold.length !== s.spectrum.length) maxHold = s.spectrum.slice();else maxHold = maxHold.map(function (v, i) {
-      return Math.max(v, s.spectrum[i]);
-    });
-    trace(maxHold, '#56c9f099');
-  } else maxHold = [];
-  trace(s.spectrum, '#f3db57');
+  if ($('hold').checked && maxHold.length) trace(maxHold, '#56c9f077');
+  trace(levels, '#f3db57');
+  x.restore();
+  $('rbw').textContent = 'FFT ' + s.fftSize + ' · Δf ' + (s.sampleRate / s.fftSize).toFixed(1) + ' Hz · AVG ' + (Number($('averaging').value) || 1) + ' / PK';
 }
 function color(t) {
   t = Math.max(0, Math.min(1, t));
@@ -311,7 +439,10 @@ function color(t) {
     return Math.round(v + (stops[i + 1][k] - v) * a);
   });
 }
+var waterfallPalette = [];
+for (var i = 0; i < 256; i++) waterfallPalette.push(color(i / 255));
 function drawWaterfall(s) {
+  if (!s.spectrumValid || !Array.isArray(s.spectrum) || !s.spectrum.length) return;
   var z = canvas('waterfall');
   if (!z) return;
   var c = z.c,
@@ -321,23 +452,49 @@ function drawWaterfall(s) {
     d = z.d,
     _range2 = range(),
     hi = _range2.hi,
-    lo = _range2.lo;
+    lo = _range2.lo,
+    g = spectral.geometry(w, d),
+    step = Math.max(1, Math.round(d)),
+    key = [spectrumView.key, c.width, c.height, hi, lo].join(':');
   x.setTransform(1, 0, 0, 1, 0, 0);
-  x.drawImage(c, 0, 0, c.width, c.height, 0, 2, c.width, c.height);
-  var row = x.createImageData(c.width, 2);
-  for (var j = 0; j < c.width; j++) {
-    var v = s.spectrum[Math.min(s.spectrum.length - 1, Math.floor(j / c.width * s.spectrum.length))],
-      rgb = color((v - lo) / (hi - lo));
-    for (var y = 0; y < 2; y++) {
-      var k = 4 * (y * c.width + j);
-      row.data[k] = rgb[0];
-      row.data[k + 1] = rgb[1];
-      row.data[k + 2] = rgb[2];
-      row.data[k + 3] = 255;
-    }
+  if (waterfallKey !== key) {
+    x.fillStyle = '#06121b';
+    x.fillRect(0, 0, c.width, c.height);
+    waterfallTimes = [];
+    waterfallSample = -1;
+    waterfallKey = key;
   }
-  x.putImageData(row, 0, 0);
+  if (waterfallSample !== s.samples) {
+    var values = spectral.columns(spectrumView.levels, g.columns);
+    x.drawImage(c, g.left, 0, g.columns, Math.max(1, c.height - step), g.left, step, g.columns, Math.max(1, c.height - step));
+    var row = x.createImageData(g.columns, step);
+    for (var col = 0; col < g.columns; col++) {
+      var v = values[col],
+        rgb = Number.isFinite(v) ? waterfallPalette[Math.max(0, Math.min(255, Math.round((v - lo) * 255 / (hi - lo))))] : [6, 18, 27];
+      for (var y = 0; y < step; y++) {
+        var k = 4 * (y * g.columns + col);
+        row.data[k] = rgb[0];
+        row.data[k + 1] = rgb[1];
+        row.data[k + 2] = rgb[2];
+        row.data[k + 3] = 255;
+      }
+    }
+    x.putImageData(row, g.left, 0);
+    waterfallTimes.unshift(s.samples / s.sampleRate);
+    waterfallTimes.length = Math.min(waterfallTimes.length, Math.ceil(c.height / step));
+    waterfallSample = s.samples;
+  }
+  x.fillStyle = '#06121b';
+  x.fillRect(0, 0, g.left, c.height);
+  x.fillRect(g.right, 0, c.width - g.right, c.height);
   x.setTransform(d, 0, 0, d, 0, 0);
+  x.fillStyle = '#8ba7b5';
+  x.font = '8px Menlo,Consolas,monospace';
+  x.textAlign = 'right';
+  x.fillText('0 s', g.left / d - 5, 10);
+  if (waterfallTimes.length > 1) x.fillText((waterfallTimes[0] - waterfallTimes[waterfallTimes.length - 1]).toFixed(1) + ' s', g.left / d - 5, h - 4);
+  $('waterLow').textContent = lo;
+  $('waterHigh').textContent = hi + ' dBFS/bin';
 }
 function drawConstellation(s) {
   var z = canvas('constellation');
@@ -396,6 +553,10 @@ try {
       if (b.dataset.tab === 'tracer') renderTrace();
       if (last.running) {
         drawSpectrum(last);
+        if (b.dataset.tab === 'spectrum') {
+          waterfallKey = '';
+          drawWaterfall(last);
+        }
         drawConstellation(last);
       } else drawIdle();
     };
@@ -425,8 +586,7 @@ $('start').onclick = function () {
     toast(tr('Check frequency, gain and LO correction.'));
     return;
   }
-  maxHold = [];
-  previousSamples = -1;
+  resetSpectrum();
   traceSession++;
   traceId = 0;
   try {
@@ -463,6 +623,7 @@ $('calPower').onclick = function () {
     return;
   }
   profile.power = {
+    tuning: 'centered-v1',
     offset: dbm - last.channelPowerDbfs,
     frequency: Number($('frequency').value),
     gain: Number($('gain').value),
@@ -507,7 +668,11 @@ setInterval(function () {
 }, 100);
 window.addEventListener('resize', function () {
   if (innerWidth > innerHeight && innerWidth >= 600) window.scrollTo(0, 0);
-  if (active && last.spectrum) drawSpectrum(last);else drawIdle();
+  if (active && last.spectrum) {
+    drawSpectrum(last);
+    drawWaterfall(last);
+    drawConstellation(last);
+  } else drawIdle();
 });
 $('mode').textContent = isIOS ? tr('Local USB Ethernet · firmware boots from flash') : tr('Local USB · firmware boots from flash');
 drawIdle();
@@ -580,4 +745,15 @@ $('aboutButton').onclick = function () {
 $('closeAbout').onclick = function () {
   $('about').hidden = true;
   $('aboutBackdrop').hidden = true;
+};
+$('frequency').oninput = function () {
+  if (!active) drawIdle();
+};
+$('averaging').onchange = function () {
+  spectrumView.key = '';
+  if (active && last.spectrum) {
+    prepareSpectrum(last);
+    drawSpectrum(last);
+    drawWaterfall(last);
+  }
 };

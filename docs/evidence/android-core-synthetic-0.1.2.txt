@@ -1,0 +1,23 @@
+PASS transport fragments, CRC, gap, epoch, single ownership
+PASS spectrum FFT shift, tone frequency, dBFS normalization, metric validity
+fixture 250000 samples=2000000 locked=70 crc=522 traces=28 PCM=0 nonzero=0 cell=1
+PASS eight-state constellation (before pi/4 derotation)
+PASS synthetic TETRA signaling, Tracer, audio policy, mute @ 250000
+fixture 500000 samples=4000000 locked=70 crc=522 traces=28 PCM=0 nonzero=0 cell=1
+PASS eight-state constellation (before pi/4 derotation)
+PASS synthetic TETRA signaling, Tracer, audio policy, mute @ 500000
+fixture 250000 samples=2000000 locked=70 crc=447 traces=26 PCM=35040 nonzero=34934 cell=1
+PASS eight-state constellation (before pi/4 derotation)
+audio 1kHz energy ratio=0.872874
+PASS synthetic TETRA signaling, Tracer, audio policy, mute @ 250000
+fixture 500000 samples=4000000 locked=70 crc=449 traces=26 PCM=35040 nonzero=34934 cell=1
+PASS eight-state constellation (before pi/4 derotation)
+audio 1kHz energy ratio=0.872874
+PASS synthetic TETRA signaling, Tracer, audio policy, mute @ 500000
+fixture 250000 samples=2000000 locked=70 crc=449 traces=13 PCM=0 nonzero=0 cell=1
+PASS eight-state constellation (before pi/4 derotation)
+PASS synthetic TETRA signaling, Tracer, audio policy, mute @ 250000
+fixture 250000 samples=2000000 locked=70 crc=447 traces=26 PCM=35040 nonzero=34934 cell=1
+PASS eight-state constellation (before pi/4 derotation)
+audio 1kHz energy ratio=0.872874
+PASS synthetic TETRA signaling, Tracer, audio policy, mute @ 250000

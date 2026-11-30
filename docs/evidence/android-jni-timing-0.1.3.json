@@ -1,0 +1,31 @@
+{
+  "device": "Samsung XCover5 SM-G525F",
+  "android": "14",
+  "input": "synthetic uniform IQ noise, four IQ seconds per rate, no USB/RF or speaker output",
+  "baselineLegacy250k": {
+    "iqSeconds": 4.000768,
+    "wallMs": 5409.193496,
+    "pushMs": 1475.993561,
+    "snapshotMs": 3430.236727,
+    "maxSnapshotMs": 394.809115
+  },
+  "optimizedWithPreStartWarmup250k": {
+    "iqSeconds": 4.000768,
+    "warmupMs": 16.923692,
+    "wallMs": 2344.829729,
+    "pushMs": 1476.031016,
+    "snapshotMs": 241.661889,
+    "nativeSnapshotMs": 103.343734,
+    "maxSnapshotMs": 51.714423
+  },
+  "optimizedWithPreStartWarmup500k": {
+    "iqSeconds": 4.000256,
+    "warmupMs": 1.941846,
+    "wallMs": 2610.51146,
+    "pushMs": 1843.62729,
+    "snapshotMs": 176.664806,
+    "nativeSnapshotMs": 102.544269,
+    "maxSnapshotMs": 4.778577
+  },
+  "interpretation": "legacy Java JSONObject parse/serialize dominates snapshot CPU cost; preserving the native JSON removes that redundant work. This is a synthetic CPU timing observation, not sustained USB/RF or thermal/battery qualification."
+}

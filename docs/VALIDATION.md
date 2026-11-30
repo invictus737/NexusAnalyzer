@@ -1,10 +1,17 @@
 # Validation status
 
-This is v0.1.1 experimental mobile software, not full desktop feature parity. Android installation and launch were checked on Samsung XCover5 (SM-G525F), Android14. The first physical Start RX attempt on v0.1.0 produced STATUS fault; the v0.1.1 startup-order correction remains pending a new physical RX test. No successful RF reception or phone-specific background continuity is claimed.
+This is v0.1.4 experimental mobile software, not full desktop feature parity. Android installation and launch were checked on Samsung XCover5 (SM-G525F), Android14. The first physical Start RX attempt on v0.1.0 produced STATUS fault; v0.1.1 then delivered N2IQ data but stopped on a continuity violation. The v0.1.2 pipeline then reached its bounded processing queue limit. A synthetic JNI timing probe isolated redundant Java snapshot parsing/serialization; v0.1.3 removes that work. The user confirmed0.1.3 RX works. Version0.1.4 changes RF tuning to centered LO and the spectrum renderer; a new live spectrum/tuning check remains pending. No quantified zero-loss RF, calibration or phone-specific background continuity is claimed.
 
 | Check | Recorded result |
 |---|---|
-| Android installation/launch | v0.1.1 build2 installed and opened on SM-G525F/Android14; RX not started during ADB deployment |
+| Android installation/launch | v0.1.4 build5 installed and opened on SM-G525F/Android14; RX not started during ADB deployment |
+| USB controller model | Priming/order/stable copies/slow DSP/overflow/cancellation and partial-start tests pass |
+| ARM64 core on Samsung | Synthetic-IQ suite passes on SM-G525F/Android14; no SDR or speaker output used |
+| JNI noise timing on Samsung | Legacy250k:4 IQ seconds /5.41s wall; optimized after warmup:2.34s wall; single synthetic observation, not live RX |
+| Snapshot envelope | Cross-language JSON check preserves arrays, escaped text and unknown fields |
+| Spectrum geometry | Full span/edge/center carrier and peak preservation across portrait/landscape,DPR1/1.5/2 PASS |
+| Centered LO + DC | Synthetic TETRA/clear voice regression PASS at250/500kS/s |
+| Display averaging | Linear-power math and UI changes without RF restart PASS |
 | Android build and lint | API23 minimum; ARMv7/ARM64 debug APK; zero lint errors, three warnings |
 | APK audit | Signature verified; ELF load segments aligned to16KB; packaged UI matches source |
 | iPhone package | ARM64 iOS executable, minimum16.0; unsigned, no embedded personal profile or Team ID |

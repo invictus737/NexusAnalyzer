@@ -1,0 +1,3 @@
+rate=250000 IQsec=4.000768 warmupMs=16.923692 wallMs=2344.829729 pushMs=1476.031016 snapshotMs=241.661889 nativeSnapshotMs=103.343734 audioMs=10.458974 maxPushMs=1.391307 maxSnapshotMs=51.714423
+rate=72000 IQsec=4.0 warmupMs=1.838692 wallMs=1460.067191 pushMs=1196.759074 snapshotMs=173.210265 nativeSnapshotMs=100.616767 audioMs=3.172897 maxPushMs=2.030577 maxSnapshotMs=4.659961
+rate=500000 IQsec=4.000256 warmupMs=1.941846 wallMs=2610.51146 pushMs=1843.62729 snapshotMs=176.664806 nativeSnapshotMs=102.544269 audioMs=18.330325 maxPushMs=1.1885 maxSnapshotMs=4.778577

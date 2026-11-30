@@ -1,0 +1,7 @@
+{
+  "model": "SamsungSM-G525F",
+  "android": "14",
+  "kind": "synthetic IQ core tests on ARM64 device CPU; no RF or USB reception",
+  "exitCode": 0,
+  "wallSeconds": 26.232383333612233
+}

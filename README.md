@@ -10,23 +10,35 @@ A local, receive-only NexusSDR companion for Android and iPhone: spectrum/waterf
 
 All images below are renders of the shared interface using **synthetic data**. They are not captures from physical Android or iPhone devices.
 
-## Startup fix in v0.1.1
+## Spectrum alignment and centered tuning in v0.1.4
 
-RF setup now follows the firmware CONFIG command, which resets SX1255. This addresses a startup defect found after a Samsung STATUS fault report. iPhone no longer sends a second CONFIG after RF setup. Hardware fault messages now include state/error/rate/epoch. The repaired sequence still needs a new physical NexusSDR RX test.
+Spectrum and waterfall now use the same device-pixel columns, plot margins and full IQ frequency span. The selected channel is the nominal LO/FFT center on Android and iPhone; the former+50kHz LO offset is removed. The central readout shows CF in MHz, with the complete250/500kHz selected span around it.
+
+The trace retains single-bin peaks when reducing the FFT to display pixels, rather than connecting thousands of bins into an overdrawn line. Optional linear-power exponential averaging (Off/4/8/16, default4) is display-only; native level/MER/EVM/BER measurements are unchanged. The waterfall uses the identical reduced levels and resets on frequency/span/size changes. Its age labels use relative IQ sample time.
+
+Existing absolute-level profiles measured with the old LO layout are not silently reused; capture a new reference profile for centered tuning. The new layout was numerically tested and rendered in portrait/landscape with synthetic data; phone reception after this tuning change still needs live recheck.
+
+## RX throughput correction in v0.1.3
+
+Android retains16 asynchronous USB IN requests and an independent, bounded192KiB handoff. It now preserves the native snapshot JSON instead of parsing and serializing thousands of spectrum/constellation values in Java. Cold formatter initialization is performed before firmware START without publishing an RX-active state.
+
+The Samsung synthetic-JNI probe exposed the bottleneck: at250kS/s, four IQ seconds took5.41seconds with the legacy snapshot path, then2.34seconds after the correction and warmup. Snapshot work fell from3.43seconds to0.24seconds. These are single synthetic CPU observations, not USB/RF, thermal or battery qualification; see [recorded timings](docs/evidence/android-jni-timing-0.1.3.json).
+
+CRC, epoch, sequence and sample-index checks remain enforced. Invalid streams or a full queue stop the session explicitly. The earlier CONFIG/RF-order correction is retained. The user confirmed RX works on Samsung with0.1.3; this is not a zero-loss, calibration or background qualification.
 
 ## Included files
 
-- [Android APK](https://github.com/invictus737/NexusAnalyzer/releases/download/v0.1.1-test.1/NexusAnalyzer-android-debug.apk) — ARMv7/ARM64, signed with a development key.
-- [iPhone IPA](https://github.com/invictus737/NexusAnalyzer/releases/download/v0.1.1-test.1/NexusAnalyzer-iphone-resignable.ipa) — unsigned; sign with your own identity and profile.
-- [Personal signing kit](https://github.com/invictus737/NexusAnalyzer/releases/download/v0.1.1-test.1/NexusAnalyzer-iphone-personal-signing-kit.zip) — IPA, macOS signing helper and instructions. The helper is a standalone utility; it contains no SDR transport or firmware implementation.
+- [Android APK](https://github.com/invictus737/NexusAnalyzer/releases/download/v0.1.4-test.1/NexusAnalyzer-android-debug.apk) — ARMv7/ARM64, signed with a development key.
+- [iPhone IPA](https://github.com/invictus737/NexusAnalyzer/releases/download/v0.1.4-test.1/NexusAnalyzer-iphone-resignable.ipa) — unsigned; sign with your own identity and profile.
+- [Personal signing kit](https://github.com/invictus737/NexusAnalyzer/releases/download/v0.1.4-test.1/NexusAnalyzer-iphone-personal-signing-kit.zip) — IPA, macOS signing helper and instructions. The helper is a standalone utility; it contains no SDR transport or firmware implementation.
 - [Android procedure](procedures/ANDROID.md), [iPhone procedure](procedures/IPHONE.md), [personal signing procedure](procedures/IPHONE-PERSONAL-SIGNING.md).
-- [SHA256SUMS](https://github.com/invictus737/NexusAnalyzer/releases/download/v0.1.1-test.1/SHA256SUMS) — integrity checksums for the Release assets.
+- [SHA256SUMS](https://github.com/invictus737/NexusAnalyzer/releases/download/v0.1.4-test.1/SHA256SUMS) — integrity checksums for the Release assets.
 
 ## Verification status
 
 | Package | Requirements | Current status |
 |---|---|---|
-| Android APK | Android 6.0 / API23 or later, ARMv7 or ARM64, USB host | Build/lint and installation/launch checked on Samsung XCover5 Android14; NexusSDR RX remains unvalidated |
+| Android APK | Android 6.0 / API23 or later, ARMv7 or ARM64, USB host | Build/lint, install/launch and synthetic-IQ core tests checked on Samsung XCover5 Android14; RX works per user confirmation on0.1.3;0.1.4 visual/tuning update needs live recheck |
 | Resignable iPhone IPA | iOS16 or later, ARM64, personal signing and provisioning | Compiled, unsigned and unencrypted; personal signing, installation and physical USB tests pending |
 
 Android 6 is the minimum application requirement. Newer Android versions are intended targets, subject to device and OS validation; a successful build does not establish compatibility with every newer release. Intel/x86 Android devices are not included. Neither package is a store release.
@@ -119,4 +131,4 @@ The application source, including the client-side NexusSDR Ethernet IQ and contr
 
 [Browse all 20 synthetic preview frames](ui/cadre/index.html) or open their PNG files under ui/cadre. GitHub displays the HTML gallery as source; download the repository and open the file locally for the gallery view.
 
-The matching source snapshot is attached to the Release as `NexusAnalyzer-v0.1.1-test.1-source.tar.gz`, alongside the APK, IPA and signing kit. See [Releases](https://github.com/invictus737/NexusAnalyzer/releases).
+The matching source snapshot is attached to the Release as `NexusAnalyzer-v0.1.4-test.1-source.tar.gz`, alongside the APK, IPA and signing kit. See [Releases](https://github.com/invictus737/NexusAnalyzer/releases).
