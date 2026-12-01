@@ -2,7 +2,7 @@
 """Render the actual shared UI with labeled synthetic data; never opens SDR hardware."""
 from pathlib import Path
 import subprocess,json,html
-root=Path(__file__).resolve().parents[1];output=root/'UI/cadre';build=root/'.local/preview-render';build.mkdir(parents=True,exist_ok=True)
+root=Path(__file__).resolve().parents[1];output=root/'ui/cadre';build=root/'.local/preview-render';build.mkdir(parents=True,exist_ok=True)
 def run(args):subprocess.run([str(x) for x in args],cwd=root,check=True)
 run(['npm','run','build'])
 run(['xcrun','swiftc',root/'tools/render_previews.swift','-o',build/'renderer','-framework','AppKit','-framework','WebKit'])

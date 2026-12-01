@@ -54,3 +54,25 @@ console.log('PASS AACH occupancy labels and explicit traffic/eligible counters.'
 window.nexusReceive({...live,samples:500000,slotUsage:[2,0,4,1]});testNow+=501;window.nexusReceive({...live,samples:500000,slotUsage:[2,0,4,1]});for(const cell of $('slots').children){assert.equal(cell.querySelector('strong').textContent,'UNKNOWN');assert.equal(cell.querySelector('small').textContent,'STALE');}
 window.nexusReceive({...live,samples:500256,slotUsage:[2,0,4,1]});assert.equal($('slots').children[1].querySelector('strong').textContent,'FREE');
 console.log('PASS repeated frozen IQ snapshots expire TS state; fresh IQ restores occupancy.');
+
+window.nexusReceive({...live,berRecentPct:0,berWindowErrors:0,berWindowBits:20000,berPct:.0123});
+assert.equal($('ber').textContent,'0.000');assert.match($('berDetail').textContent,/0\/20000 errors · 1 s · session 0.0123%/);
+window.nexusReceive({...live,berRecentPct:null,berWindowErrors:null,berWindowBits:null});assert.equal($('ber').textContent,'—');assert.match($('berDetail').textContent,/Waiting/);
+const priorStarts=commands.filter(c=>c[0]==='start').length;
+$('spectrumExpand').onclick();assert.equal(document.body.classList.contains('plotExpanded'),true);assert.equal($('spectrumExpand').getAttribute('aria-pressed'),'true');
+$('spectrumExpand').onclick();assert.equal(document.body.classList.contains('plotExpanded'),false);
+$('autoReference').onchange();assert.equal(commands.filter(c=>c[0]==='start').length,priorStarts);
+console.log('PASS recent/session BER distinction and expand/reference actions without RF restart.');
+
+window.nexusReceive(live);const beforeRbwStarts=commands.filter(c=>c[0]==='start').length;$('rbw').value='1000';$('rbw').onchange();assert.equal(commands.filter(c=>c[0]==='start').length,beforeRbwStarts);assert.equal(commands.at(-1)[1].rbw,1000);console.log('PASS RBW control persists measurement bandwidth without RF restart.');
+
+window.nexusSettings({rate:500000});assert.equal(Number($('rate').value),250000);
+window.nexusSettings({rate:1000000});assert.equal(Number($('rate').value),250000);
+assert.equal($('rate').querySelectorAll('option').length,1);assert.equal($('rate1m'),null);
+console.log('PASS removed wide-rate choices and migrated stored 500k/1M settings to250k.');
+
+window.nexusReceive({...live,crcChannels:[{ok:99,fail:1,recentOK:8,recentFail:1}],syncLosses:2});
+assert.equal($('crcChannels').children[0].children[1].textContent,'1 / 9');
+assert.equal($('crcChannels').children[0].children[2].textContent,'1 / 100');
+assert.equal($('crcChannels').children[1].children[1].textContent,'—');
+assert.equal($('syncLosses').textContent,'2');

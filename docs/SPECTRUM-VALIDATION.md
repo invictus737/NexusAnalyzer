@@ -4,13 +4,13 @@ The application renders measured NexusSDR IQ. Public UI preview fixtures are syn
 
 ## Units
 
-The trace is power per FFT bin in dBFS/bin. Bin spacing is sample rate divided by FFT size. The Blackman–Harris window has a different equivalent noise bandwidth; neither value should be confused with a calibrated input power. Channel power separately integrates the measured spectrum with the specified RRC weighting. Changing FFT size changes per-bin levels without implying a change in total channel power.
+Raw FFT mode shows dBFS/bin. Selecting 1, 3 or 10 kHz applies Gaussian resolution-bandwidth power integration and displays dBFS/RBW. Compare traces at the same RBW and averaging. The tuned frequency is centered and the channel overlay spans ±12.5 kHz. Bin spacing is sample rate divided by FFT size. The Blackman–Harris window has a different equivalent noise bandwidth; neither value should be confused with a calibrated input power. Channel power separately integrates the measured spectrum with the specified RRC weighting. Changing FFT size changes per-bin levels without implying a change in total channel power.
 
 Calibration requires a known reference, controlled input path, fixed receiver settings and verification across levels. A different receiver's RSSI cannot be copied into a dBFS-to-dBm offset without a justified calibration. Antenna/propagation differences, IF filters, detector types and averaging affect comparisons. No factory calibration, absolute uncertainty or transmitter-conformance certification is claimed.
 
 ## Reproducible offline checks
 
-The core tests check tone frequency, FFT shift, integrated power and validity gates. Shared UI tests check identical spectrum/waterfall geometry, peak preservation, linear-power averaging and portrait/landscape scaling. Additional physical comparison results are retained privately.
+The core tests check tone frequency, FFT shift, integrated power and validity gates. Shared UI tests check identical spectrum/waterfall geometry, peak preservation, linear-power averaging and scaling at different viewport sizes. Additional physical comparison results are retained privately.
 
 The host tool can replay an explicitly supplied private capture without USB, network or audio-device access:
 

@@ -30,7 +30,20 @@ namespace {
 std::atomic<bool> owned{false};
 uint32_t u32(const uint8_t* p){return uint32_t(p[0])|uint32_t(p[1])<<8|uint32_t(p[2])<<16|uint32_t(p[3])<<24;}
 uint16_t u16(const uint8_t* p){return uint16_t(p[0])|uint16_t(p[1])<<8;}
-uint32_t crc(const uint8_t* p,size_t n){uint32_t c=~0u;for(size_t i=0;i<n;i++){c^=p[i];for(int j=0;j<8;j++)c=(c>>1)^((c&1)?0xedb88320u:0);}return ~c;}
+constexpr std::array<uint32_t,256> crcTable(){
+ std::array<uint32_t,256> table{};
+ for(unsigned i=0;i<table.size();i++){
+  uint32_t v=i;
+  for(unsigned bit=0;bit<8;bit++)v=(v>>1)^((v&1)?0xedb88320u:0);
+  table[i]=v;
+ }
+ return table;
+}
+constexpr auto ieeeCrc32=crcTable();
+uint32_t crc(const uint8_t* p,size_t n){
+ uint32_t v=~0u;for(size_t i=0;i<n;i++)v=(v>>8)^ieeeCrc32[(v^p[i])&255];
+ return ~v;
+}
 struct Analyzer {
  std::mutex mutex;
  int rate,fftSize,fps;double center,channel;bool dcRemove,invert;
@@ -44,8 +57,15 @@ struct Analyzer {
  std::array<uint8_t,8192> bits{};std::array<uint8_t,4096> dibits{};
  std::vector<uint8_t> pending;
  std::vector<std::complex<float>> spectrumRing;
- std::vector<double> spectrum;
+ std::vector<double> spectrum,channelWeights;
+ std::vector<float> window;
+ std::vector<std::complex<float>> fftWork;
+ double fftNorm=0,channelPower=0;
+ bool displayEnabled=true;
+ uint64_t crcWindowStart=0;
+ std::array<uint32_t,4> previousOK{},previousBad{},windowOK{},windowBad{};
  size_t spectrumPos=0;uint64_t total=0,sinceFFT=0,packets=0,errors=0,adcRailSamples=0;double adcPeak=0;
+ uint64_t berWindowStart=0;uint32_t berPreviousBits=0,berPreviousErrors=0,berWindowBits=0,berWindowErrors=0;bool berWindowReady=false;
  bool framed=false,fault=false,epochExpected=false,spectrumReady=false;uint32_t configuredEpoch=0;uint32_t epoch=0,nextSequence=0;uint64_t nextSample=0;
  std::complex<double> oscillator{1,0},rotation,dc{};
  std::string json,lastError;
@@ -100,6 +120,15 @@ struct Analyzer {
  Analyzer(int fs,double c,double ch,int n,int f,bool d,bool i):rate(fs),fftSize(n),fps(f),center(c),channel(ch),dcRemove(d),invert(i){
   if((fs!=72000&&fs!=250000&&fs!=500000)||!std::isfinite(c)||!std::isfinite(ch)||std::abs(ch-c)>fs/2.0-15000||n<512||n>4096||(n&(n-1))||f<1||f>20)throw std::invalid_argument("invalid configuration");
   routing.localCarrier=ch>=0&&ch<=4294967295.0?uint32_t(std::llround(ch)):0;
+  window.resize(n);fftWork.resize(n);channelWeights.resize(n);
+  double sumSquares=0;
+  for(int k=0;k<n;k++){
+   double t=2*TxMath::PI*k/(n-1);
+   window[k]=float(.35875-.48829*cos(t)+.14128*cos(2*t)-.01168*cos(3*t));
+   sumSquares+=double(window[k])*window[k];
+   channelWeights[k]=TxMath::rcWeight((k-n/2)*double(fs)/n-(ch-c));
+  }
+  fftNorm=1./(n*sumSquares);
   spectrumRing.assign(n,{});spectrum.assign(n,-200);pending.reserve(65536);
   double angle=-2*TxMath::PI*(ch-c)/fs;rotation=std::polar(1.,angle);
   double bw=.025,damp=sqrt(2.)/2,den=1+2*damp*bw+bw*bw;
@@ -127,7 +156,7 @@ struct Analyzer {
     adcPeak=std::max(adcPeak,std::max(std::abs(x.real()),std::abs(x.imag())));if(std::abs(int(iq[2*(start+j)]))>=32760||std::abs(int(iq[2*(start+j)+1]))>=32760)adcRailSamples++;
     if(invert)x=std::conj(x);
     if(dcRemove){dc+=.00001*(x-dc);x-=dc;}
-    spectrumRing[spectrumPos]=std::complex<float>(x);spectrumPos=(spectrumPos+1)%fftSize;
+    spectrumRing[spectrumPos]=std::complex<float>(x);spectrumPos=(spectrumPos+1)&(fftSize-1);
     x*=oscillator;oscillator*=rotation;
     input[j]={float(x.real()),float(x.imag())};
    }
@@ -140,12 +169,28 @@ struct Analyzer {
    demod.setTracking(rx.state==RX_S_LOCKED);
    if(rx.state!=RX_S_LOCKED){activity.clear();display.dl_usage_seen=0;routeResets++;routing.reset();audioHasRecent=false;selectedAudioSlot=0;audioRead=audioCount=0;}
    total+=n;sinceFFT+=n;for(int slot=0;slot<4;slot++)activity.update(slot,display.dl_usage_updates[slot],(display.dl_usage_seen&(1u<<slot))!=0,total);
-   if(sinceFFT>=uint64_t(rate/fps)&&total>=uint64_t(fftSize)){
+   if(rx.state!=RX_S_LOCKED){berWindowReady=false;berWindowStart=total;berPreviousBits=rx.stat_known_bits;berPreviousErrors=rx.stat_known_err;}
+   else if(total-berWindowStart>=uint64_t(rate)){
+    berWindowBits=uint32_t(rx.stat_known_bits-berPreviousBits);berWindowErrors=uint32_t(rx.stat_known_err-berPreviousErrors);
+    berWindowReady=true;berWindowStart=total;berPreviousBits=rx.stat_known_bits;berPreviousErrors=rx.stat_known_err;
+   }
+   if(total-crcWindowStart>=uint64_t(rate)){
+    for(int k=0;k<4;k++){
+     windowOK[k]=display.crc_ok[k]-previousOK[k];previousOK[k]=display.crc_ok[k];
+     windowBad[k]=display.crc_fail[k]-previousBad[k];previousBad[k]=display.crc_fail[k];
+    }
+    crcWindowStart=total;
+   }
+   if(displayEnabled&&sinceFFT>=uint64_t(rate/fps)&&total>=uint64_t(fftSize)){
     sinceFFT=0;spectrumReady=true;
-    std::vector<std::complex<float>> window(fftSize);
-    for(int j=0;j<fftSize;j++)window[j]=spectrumRing[(spectrumPos+j)%fftSize];
-    double enbw;TxMath::welch(window,fftSize,spectrum,enbw);
-    for(auto& v:spectrum)v=10*log10(std::max(v,1e-20));
+    for(int j=0;j<fftSize;j++)fftWork[j]=spectrumRing[(spectrumPos+j)&(fftSize-1)]*window[j];
+    TxMath::fft(fftWork);
+    channelPower=0;
+    for(int k=0;k<fftSize;k++){
+     double power=double(std::norm(fftWork[(k+fftSize/2)&(fftSize-1)]))*fftNorm;
+     channelPower+=power*channelWeights[k];
+     spectrum[k]=10*log10(std::max(power,1e-20));
+    }
    }
   }
   return 0;
@@ -174,13 +219,16 @@ struct Analyzer {
   }
   pending.erase(pending.begin(),pending.begin()+used);return 0;
  }
- const char* snapshot(){
+ const char* snapshot(int views=3){
   using nlohmann::json;bool lock=rx.state==RX_S_LOCKED&&!fault;
   uint64_t ok=0,bad=0;for(int i=0;i<4;i++){ok+=display.crc_ok[i];bad+=display.crc_fail[i];}
-  double channelPower=0;for(int k=0;k<fftSize;k++){double hz=(k-fftSize/2)*double(rate)/fftSize-(channel-center);channelPower+=pow(10.,spectrum[k]/10.)*TxMath::rcWeight(hz);}
-  json j={{"channelPowerDbfs",10*log10(std::max(channelPower,1e-20))},{"sampleRate",rate},{"centerHz",center},{"channelHz",channel},{"samples",total},{"packets",packets},{"errors",errors},{"fault",fault},{"error",lastError},{"locked",lock},{"bursts",rx.stat_bursts},{"levelDbfs",demod.getLevelDbfs()},{"peakDbfs",adcPeak>0?json(20*log10(adcPeak)):json(nullptr)},{"channelPeakDbfs",demod.getPeakDbfs()},{"adcRailSamples",adcRailSamples},{"crcOK",ok},{"crcFail",bad},{"fftSize",fftSize},{"spectrum",spectrum},{"spectrumUnit","dBFS/bin"},{"calibrated",false}};
+
+  json j={{"channelPowerDbfs",10*log10(std::max(channelPower,1e-20))},{"sampleRate",rate},{"centerHz",center},{"channelHz",channel},{"samples",total},{"packets",packets},{"errors",errors},{"fault",fault},{"error",lastError},{"locked",lock},{"bursts",rx.stat_bursts},{"levelDbfs",demod.getLevelDbfs()},{"peakDbfs",adcPeak>0?json(20*log10(adcPeak)):json(nullptr)},{"channelPeakDbfs",demod.getPeakDbfs()},{"adcRailSamples",adcRailSamples},{"crcOK",ok},{"crcFail",bad},{"fftSize",fftSize},{"spectrumUnit","dBFS/bin"},{"calibrated",false}};
+  if(views&1)j["spectrum"]=spectrum;
+  for(int k=0;k<4;k++)j["crcChannels"].push_back({{"ok",display.crc_ok[k]},{"fail",display.crc_fail[k]},
+      {"recentOK",windowOK[k]},{"recentFail",windowBad[k]}});
   std::array<dsp::complex_t,256> points;
-  int pointCount=demod.copyConstellation(points.data(),int(points.size()));
+  int pointCount=(views&2)?demod.copyConstellation(points.data(),int(points.size())):0;
   j["constellation"]=json::array();
   for(int i=0;i<pointCount;i++)j["constellation"].push_back({points[i].re,points[i].im});
   j["constellationView"]="pi/4-DQPSK before symbol derotation";
@@ -188,6 +236,10 @@ struct Analyzer {
   j["carrierOffsetHz"]=lock?json(demod.getCarrierOffsetHz()):json(nullptr);
   j["symbolPpm"]=lock?json(demod.getSymbolRatePpm()):json(nullptr);
   j["berPct"]=lock&&rx.stat_known_bits?json(100.*rx.stat_known_err/rx.stat_known_bits):json(nullptr);
+  j["berKnownBits"]=rx.stat_known_bits;j["berKnownErrors"]=rx.stat_known_err;
+  j["berWindowBits"]=lock&&berWindowReady?json(berWindowBits):json(nullptr);
+  j["berWindowErrors"]=lock&&berWindowReady?json(berWindowErrors):json(nullptr);
+  j["berRecentPct"]=lock&&berWindowReady&&berWindowBits?json(100.*berWindowErrors/berWindowBits):json(nullptr);
   j["mcc"]=lock&&display.crc_ok[0]?json(display.mcc):json(nullptr);j["mnc"]=lock&&display.crc_ok[0]?json(display.mnc):json(nullptr);
   j["cc"]=lock&&display.crc_ok[0]?json(display.cc):json(nullptr);j["la"]=lock&&display.sysinfo_valid?json(display.la):json(nullptr);
   j["encrypted"]=lock?json(display.air_encryption):json(nullptr);
@@ -211,7 +263,19 @@ extern "C" void* na_create(int r,double c,double ch,int n,int fps,int dc,int inv
 extern "C" void na_destroy(void* p){if(p){delete static_cast<Analyzer*>(p);owned=false;}}
 extern "C" int na_push(void* p,const uint8_t* b,size_t n){if(!p||(!b&&n))return -1;try{auto& a=*static_cast<Analyzer*>(p);std::lock_guard<std::mutex> g(a.mutex);return a.push(b,n);}catch(...){return -1;}}
 extern "C" int na_push_iq(void* p,const int16_t* iq,size_t n){if(!p||!iq||n>4096)return -1;try{auto& a=*static_cast<Analyzer*>(p);std::lock_guard<std::mutex> g(a.mutex);return a.feed(iq,n);}catch(...){return -1;}}
-extern "C" const char* na_snapshot(void* p){if(!p)return "{}";try{auto& a=*static_cast<Analyzer*>(p);std::lock_guard<std::mutex> g(a.mutex);return a.snapshot();}catch(...){return "{}";}}
+extern "C" void na_rx_counters(void* p,uint64_t counters[6]){
+ auto& a=*static_cast<Analyzer*>(p);std::lock_guard<std::mutex> g(a.mutex);
+ counters[0]=a.total;counters[1]=a.packets;counters[2]=a.errors;
+ counters[3]=a.rx.state==RX_S_LOCKED&&!a.fault;counters[4]=a.rx.stat_sync_lost;
+ counters[5]=a.audioProduced;
+}
+extern "C" void na_display(void* p,int enabled){
+ if(!p)return;
+ auto& a=*static_cast<Analyzer*>(p);std::lock_guard<std::mutex> g(a.mutex);
+ a.displayEnabled=enabled!=0;if(!enabled)a.spectrumReady=false;
+}
+extern "C" const char* na_snapshot(void* p){return na_view_snapshot(p,3);}
+extern "C" const char* na_view_snapshot(void* p,int views){if(!p)return "{}";try{auto& a=*static_cast<Analyzer*>(p);std::lock_guard<std::mutex> g(a.mutex);return a.snapshot(views);}catch(...){return "{}";}}
 
 extern "C" int na_set_audio(void* p,int enabled,int slot){if(!p||slot<0||slot>4)return -1;auto& a=*static_cast<Analyzer*>(p);std::lock_guard<std::mutex> g(a.mutex);if(a.audioEnabled==(enabled!=0)&&a.requestedSlot==slot)return 0;a.audioEnabled=enabled!=0;a.requestedSlot=slot;a.mac.listen_mask=slot?1<<(slot-1):15;a.resetSelection();return 0;}
 extern "C" int na_set_audio_filter(void* p,uint32_t group,uint32_t id){if(!p||group>0xffffff||id>0xffffff)return -1;auto& a=*static_cast<Analyzer*>(p);std::lock_guard<std::mutex> g(a.mutex);if(a.filterGroup==group&&a.filterId==id)return 0;a.filterGroup=group;a.filterId=id;a.resetSelection();return 0;}

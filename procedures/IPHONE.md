@@ -2,8 +2,7 @@
 
 ## iPhone — signing and installation
 
-![iPhone portrait](../images/ios-spectrum-portret.png)
-![iPhone landscape TETRA analyzer](../images/ios-tetra-landscape.png)
+<img src="../ui/cadre/ios/spectrum-portrait.png" width="250" alt="Portrait spectrum with synthetic telemetry">
 
 ### Model and connector requirements
 
@@ -30,10 +29,10 @@ Reference: [iOS App Signer instructions](https://dantheman827.github.io/ios-app-
 
 1. NexusSDR must expose the required local USB Ethernet/NCM runtime. Android's vendor-bulk firmware interface alone is not sufficient for the iPhone transport.
 2. For USB-C, use a data-capable cable and, where needed, a powered USB hub. For Lightning, evaluate a powered Lightning-to-USB3 Camera Adapter and data cable. Both paths require actual NexusSDR/iPhone testing before being considered supported.
-3. Verify the USB network interface is enumerated. The current transport expects NexusSDR at192.168.7.1, host192.168.7.2/30, UDP30500. These addresses belong to the direct USB link; the application does not fall back to Wi-Fi or cellular.
+3. Verify the USB network interface is enumerated. The current transport expects NexusSDR at 192.168.7.1, host 192.168.7.2/30, UDP 30500. These addresses belong to the direct USB link; the application does not fall back to Wi-Fi or cellular.
 4. Grant Local Network permission when requested. If denied, review the application's permission in iOS Settings.
 5. Keep the app in the foreground while receiving. Moving it to the background stops reception; continuous operation with the screen locked is not provided.
-6. Disable Portrait Orientation Lock when using landscape. Choose Spectrum or TETRA to use the wide layout.
+6. Use portrait orientation. Scroll to see additional measurements and events.
 7. Stop reception, then disconnect. If enumeration or session setup fails, verify firmware, power, cable, permission and USB-network addressing before retrying.
 
 

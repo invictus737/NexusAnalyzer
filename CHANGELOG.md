@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.1.16 · Android and iPhone build 22
+
+- Ship the signed Android release and a certificate-free iPhone IPA plus personal signing kit.
+- Use portrait on both phones and a fixed 250 kS/s input. Add a centered 25 kHz overlay, selectable RBW, recent BER and control-channel CRC counters.
+- Separate Android USB completion and status work, bound the receive queues and update graphs for the visible instrument.
+- Refresh installation guides and replace the image gallery with ten synthetic portrait frames.
+
 ## v0.1.4-test.1
 
 - Align spectrum and waterfall with shared device-pixel geometry and frequency-bin projection; clear incompatible waterfall history on resize/tuning/range changes.

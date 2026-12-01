@@ -30,8 +30,8 @@ targets:
         INFOPLIST_KEY_CFBundleDisplayName: Nexus Analyzer
         INFOPLIST_KEY_NSLocalNetworkUsageDescription: 'Receive IQ and control NexusSDR connected locally through USB Ethernet.'
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
-        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: 'UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight'
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: 'UIInterfaceOrientationPortrait'
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
-        MARKETING_VERSION: '0.1.6'
-        CURRENT_PROJECT_VERSION: '11'
+        MARKETING_VERSION: '0.1.16'
+        CURRENT_PROJECT_VERSION: '22'
         CODE_SIGNING_ALLOWED: NO

@@ -50,11 +50,22 @@ void fixture(const char* path,int fs,bool speech,bool viaWire=false,bool zeroIF=
   if(i%(128*25)==0){auto j=json::parse(na_snapshot(h));if(j["locked"]==true)locked++;if(j["mcc"]==901&&j["mnc"]==9999)cell=true;traces=std::max(traces,j["traceCount"].get<uint64_t>());for(const auto& e:j["trace"])if(e["pdu"].get<std::string>().rfind("D-",0)==0)l3seen=true;}
  }
  auto j=json::parse(na_snapshot(h));std::cout<<"fixture "<<fs<<" samples="<<samples<<" locked="<<locked<<" crc="<<j["crcOK"]<<" traces="<<traces<<" PCM="<<audio<<" nonzero="<<nonzero<<" cell="<<cell<<"\n";
+ check(j["berKnownBits"].get<uint32_t>()>0,"training bit denominator absent");
+ if(!j["berWindowBits"].is_null()&&j["berWindowBits"].get<uint32_t>()){
+  double expected=100.*j["berWindowErrors"].get<uint32_t>()/j["berWindowBits"].get<uint32_t>();
+  check(std::abs(j["berRecentPct"].get<double>()-expected)<1e-10,"recent BER does not match error/bit counts");
+ }
  std::array<int,8> angularBins{};
  for(const auto& point:j["constellation"]){double x=point[0],y=point[1];if(x*x+y*y>.05){int bin=int(std::llround(std::atan2(y,x)/(3.141592653589793/4)));angularBins[(bin+16)%8]++;}}
  for(int bin:angularBins)check(bin>=3,"constellation is missing a pi/4-DQPSK state");
  check(j["constellationView"]=="pi/4-DQPSK before symbol derotation","wrong constellation observation point");
  std::cout<<"PASS eight-state constellation (before pi/4 derotation)\n";
+ uint64_t channelOK=0,channelBad=0;
+ for(const auto& ch:j["crcChannels"]){channelOK+=ch["ok"].get<uint32_t>();channelBad+=ch["fail"].get<uint32_t>();}
+ check(j["crcChannels"].size()==4&&channelOK==j["crcOK"]&&channelBad==j["crcFail"],"CRC totals do not match channel breakdown");
+ auto compact=json::parse(na_view_snapshot(h,2));
+ check(!compact.contains("spectrum")&&!compact["constellation"].empty(),"TETRA view mask");
+ na_display(h,0);check(!json::parse(na_snapshot(h))["spectrumValid"].get<bool>(),"background retained a valid old FFT");
  check(locked>10,"TETRA never locked");check(cell,"synthetic cell not decoded");check(j["crcOK"].get<uint64_t>()>20,"CRC signaling absent");check(j["aachOK"].get<uint64_t>()>20,"AACH code validation absent");check(j["receivedBlocks"][0].get<uint64_t>()>0&&j["receivedBlocks"][3].get<uint64_t>()>0,"raw SYNC/AACH Tracer absent");check(traces>10,"Tracer absent");if(!strstr(path,"encrypted"))check(l3seen,"semantic L3 decode absent behind raw Tracer");if(strstr(path,"aach_errors")){check(j["aachBad"].get<unsigned>()>0&&j["aachCorrectedBits"].get<unsigned>()>0,"AACH corruption not exercised");}if(strstr(path,"slot2")){check(j["audioSelectedSlot"]==2,"allocated speech was not selected on TS2");check(j["audioFilterGroup"]==91,"TS2 test lost TG filter");}if(speech&&audio==0){auto dbg=j;dbg.erase("spectrum");dbg.erase("constellation");std::cerr<<"NO AUDIO "<<dbg.dump()<<"\n";}if(speech)check(audio>8000&&nonzero>0&&j["voiceCRCOK"].get<uint64_t>()>5,"clear speech PCM/CRC absent");else check(audio==0,"signaling invented PCM");
  if(speech){
   double energy=0,re=0,im=0;size_t first=std::min<size_t>(2400,captured.size()/2),n=captured.size()-first;

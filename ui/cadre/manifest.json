@@ -1,7 +1,7 @@
 [
   {
-    "file" : "ios\/spectrum-portret.png",
-    "orientation" : "portret",
+    "file" : "ios\/spectrum-portrait.png",
+    "orientation" : "portrait",
     "pixels" : [
       780,
       1688
@@ -16,8 +16,8 @@
     ]
   },
   {
-    "file" : "ios\/tetra-portret.png",
-    "orientation" : "portret",
+    "file" : "ios\/tetra-portrait.png",
+    "orientation" : "portrait",
     "pixels" : [
       780,
       1688
@@ -32,8 +32,8 @@
     ]
   },
   {
-    "file" : "ios\/tracer-portret.png",
-    "orientation" : "portret",
+    "file" : "ios\/tracer-portrait.png",
+    "orientation" : "portrait",
     "pixels" : [
       780,
       1688
@@ -48,8 +48,8 @@
     ]
   },
   {
-    "file" : "ios\/settings-portret.png",
-    "orientation" : "portret",
+    "file" : "ios\/settings-portrait.png",
+    "orientation" : "portrait",
     "pixels" : [
       780,
       1688
@@ -64,8 +64,8 @@
     ]
   },
   {
-    "file" : "ios\/about-portret.png",
-    "orientation" : "portret",
+    "file" : "ios\/about-portrait.png",
+    "orientation" : "portrait",
     "pixels" : [
       780,
       1688
@@ -80,88 +80,8 @@
     ]
   },
   {
-    "file" : "ios\/spectrum-landscape.png",
-    "orientation" : "landscape",
-    "pixels" : [
-      1688,
-      780
-    ],
-    "platform" : "iOS",
-    "renderer" : "macOS WKWebView rendering the shared HTML\/CSS; not a device screenshot",
-    "screen" : "spectrum",
-    "synthetic" : true,
-    "viewport" : [
-      844,
-      390
-    ]
-  },
-  {
-    "file" : "ios\/tetra-landscape.png",
-    "orientation" : "landscape",
-    "pixels" : [
-      1688,
-      780
-    ],
-    "platform" : "iOS",
-    "renderer" : "macOS WKWebView rendering the shared HTML\/CSS; not a device screenshot",
-    "screen" : "tetra",
-    "synthetic" : true,
-    "viewport" : [
-      844,
-      390
-    ]
-  },
-  {
-    "file" : "ios\/tracer-landscape.png",
-    "orientation" : "landscape",
-    "pixels" : [
-      1688,
-      780
-    ],
-    "platform" : "iOS",
-    "renderer" : "macOS WKWebView rendering the shared HTML\/CSS; not a device screenshot",
-    "screen" : "tracer",
-    "synthetic" : true,
-    "viewport" : [
-      844,
-      390
-    ]
-  },
-  {
-    "file" : "ios\/settings-landscape.png",
-    "orientation" : "landscape",
-    "pixels" : [
-      1688,
-      780
-    ],
-    "platform" : "iOS",
-    "renderer" : "macOS WKWebView rendering the shared HTML\/CSS; not a device screenshot",
-    "screen" : "settings",
-    "synthetic" : true,
-    "viewport" : [
-      844,
-      390
-    ]
-  },
-  {
-    "file" : "ios\/about-landscape.png",
-    "orientation" : "landscape",
-    "pixels" : [
-      1688,
-      780
-    ],
-    "platform" : "iOS",
-    "renderer" : "macOS WKWebView rendering the shared HTML\/CSS; not a device screenshot",
-    "screen" : "about",
-    "synthetic" : true,
-    "viewport" : [
-      844,
-      390
-    ]
-  },
-  {
-    "file" : "android\/spectrum-portret.png",
-    "orientation" : "portret",
+    "file" : "android\/spectrum-portrait.png",
+    "orientation" : "portrait",
     "pixels" : [
       720,
       1328
@@ -176,8 +96,8 @@
     ]
   },
   {
-    "file" : "android\/tetra-portret.png",
-    "orientation" : "portret",
+    "file" : "android\/tetra-portrait.png",
+    "orientation" : "portrait",
     "pixels" : [
       720,
       1328
@@ -192,8 +112,8 @@
     ]
   },
   {
-    "file" : "android\/tracer-portret.png",
-    "orientation" : "portret",
+    "file" : "android\/tracer-portrait.png",
+    "orientation" : "portrait",
     "pixels" : [
       720,
       1328
@@ -208,8 +128,8 @@
     ]
   },
   {
-    "file" : "android\/settings-portret.png",
-    "orientation" : "portret",
+    "file" : "android\/settings-portrait.png",
+    "orientation" : "portrait",
     "pixels" : [
       720,
       1328
@@ -224,8 +144,8 @@
     ]
   },
   {
-    "file" : "android\/about-portret.png",
-    "orientation" : "portret",
+    "file" : "android\/about-portrait.png",
+    "orientation" : "portrait",
     "pixels" : [
       720,
       1328
@@ -237,86 +157,6 @@
     "viewport" : [
       360,
       664
-    ]
-  },
-  {
-    "file" : "android\/spectrum-landscape.png",
-    "orientation" : "landscape",
-    "pixels" : [
-      1384,
-      672
-    ],
-    "platform" : "Android",
-    "renderer" : "macOS WKWebView rendering the shared HTML\/CSS; not a device screenshot",
-    "screen" : "spectrum",
-    "synthetic" : true,
-    "viewport" : [
-      692,
-      336
-    ]
-  },
-  {
-    "file" : "android\/tetra-landscape.png",
-    "orientation" : "landscape",
-    "pixels" : [
-      1384,
-      672
-    ],
-    "platform" : "Android",
-    "renderer" : "macOS WKWebView rendering the shared HTML\/CSS; not a device screenshot",
-    "screen" : "tetra",
-    "synthetic" : true,
-    "viewport" : [
-      692,
-      336
-    ]
-  },
-  {
-    "file" : "android\/tracer-landscape.png",
-    "orientation" : "landscape",
-    "pixels" : [
-      1384,
-      672
-    ],
-    "platform" : "Android",
-    "renderer" : "macOS WKWebView rendering the shared HTML\/CSS; not a device screenshot",
-    "screen" : "tracer",
-    "synthetic" : true,
-    "viewport" : [
-      692,
-      336
-    ]
-  },
-  {
-    "file" : "android\/settings-landscape.png",
-    "orientation" : "landscape",
-    "pixels" : [
-      1384,
-      672
-    ],
-    "platform" : "Android",
-    "renderer" : "macOS WKWebView rendering the shared HTML\/CSS; not a device screenshot",
-    "screen" : "settings",
-    "synthetic" : true,
-    "viewport" : [
-      692,
-      336
-    ]
-  },
-  {
-    "file" : "android\/about-landscape.png",
-    "orientation" : "landscape",
-    "pixels" : [
-      1384,
-      672
-    ],
-    "platform" : "Android",
-    "renderer" : "macOS WKWebView rendering the shared HTML\/CSS; not a device screenshot",
-    "screen" : "about",
-    "synthetic" : true,
-    "viewport" : [
-      692,
-      336
     ]
   }
 ]

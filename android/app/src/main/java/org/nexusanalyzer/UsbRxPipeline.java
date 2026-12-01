@@ -12,7 +12,7 @@ import java.util.concurrent.TimeoutException;
 
 /** One completion owner; fixed IN requests and bounded ordered staging. */
 final class UsbRxPipeline {
-    static final int DEPTH=16, BYTES=2048, STAGING=128;
+    static final int DEPTH=64, BYTES=2048, STAGING=UsbRxPump.CAPACITY+DEPTH+2;
     interface Driver {
         boolean submit(int slot,ByteBuffer buffer)throws IOException;
         int waitCompletion(long timeoutMs)throws IOException,TimeoutException;

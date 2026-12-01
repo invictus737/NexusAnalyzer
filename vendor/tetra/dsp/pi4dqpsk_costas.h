@@ -26,6 +26,11 @@ namespace dsp {
             using base_type = PLL;
         public:
             int process(int count, complex_t* in, complex_t* out);
+            void reset() {
+                PLL::reset();
+                derotationIndex = 0;
+                constellationHead = constellationCount = 0;
+            }
             float getFreq() { return pcl.freq; }
             // Same DSP owner only: display the carrier-corrected symbols before
             // the pi/4 symbol derotation used for QPSK decisions.
@@ -39,7 +44,7 @@ namespace dsp {
 
         protected:
             float errorFunction(complex_t val);
-            float ph2 = 0;
+            unsigned derotationIndex = 0;
             complex_t constellationRing[256] = {};
             int constellationHead = 0;
             int constellationCount = 0;

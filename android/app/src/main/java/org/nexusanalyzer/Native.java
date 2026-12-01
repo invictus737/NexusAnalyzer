@@ -8,5 +8,8 @@ final class Native {
  static native int audio(long h,short[] pcm);
  static native void destroy(long h);
  static native int push(long h,byte[] bytes,int count);
+ static native void counters(long h,long[] out);
+ static native String view(long h,int plots);
+ static native void display(long h,boolean enabled);
  static native String snapshot(long h);
 }

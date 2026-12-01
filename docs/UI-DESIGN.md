@@ -2,7 +2,7 @@
 
 English is the default language. Romanian remains selectable and persistent under Settings → Language.
 
-The layout is an original mobile RF instrument console with compact softkeys, a frequency readout, bounded measurement strips, a dark graticule, yellow spectrum trace and green synchronized/traffic states. Portrait remains vertically scrollable; phone landscape places controls on a side rail and the measurement area across the remaining width. TETRA constellation and cell information sit side by side in landscape.
+The layout is an original mobile RF instrument console with compact softkeys, a frequency readout, bounded measurement strips, a dark graticule, yellow spectrum trace and green synchronized/traffic states. Portrait scrolls vertically on both platforms. Spectrum, TETRA and Tracer share the four-slot display.
 
 Palette references:
 
@@ -11,7 +11,7 @@ Palette references:
 
 About states Author: Chris YO3TCO, Credits: Dennis DB2OE. The credit is a clickable hyperlink to https://github.com/UnImAtrIXzEr0/sdrpp-air-interface-analyzer, opened in the system browser only on a user click. Third-party license notices remain available.
 
-`python3 scripts/export_ui_previews.py` exports 20 PNG frames and the HTML gallery to `UI/cadre`. Preview data is deterministic and synthetic. The offscreen macOS WKWebView renderer loads the actual shared HTML/CSS/JS; these are layout previews, not hardware-device screenshots or RF measurements. Preview scripts are outside the product asset whitelist.
+`python3 scripts/export_ui_previews.py` exports 10 portrait PNG frames and the HTML gallery to `ui/cadre`. Preview data is deterministic and synthetic. The offscreen macOS WKWebView renderer loads the actual shared HTML/CSS/JS; these are layout previews, not hardware-device screenshots or RF measurements. Preview scripts are outside the product asset whitelist.
 
 The constellation view displays the carrier-corrected symbols before pi/4 symbol derotation: the alternating QPSK sets yield eight observed phase states. A256-symbol bounded DSP ring supplies snapshots. The original derotated output continues to drive symbol decisions and MER/EVM. Synthetic-IQ tests at250/500kS/s verify all eight angular states alongside CRC, Tracer and audio regressions; the same suite passes AddressSanitizer.
 

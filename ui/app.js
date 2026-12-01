@@ -26,6 +26,19 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
   function frequencyAt(column, columns, center, rate) {
     return center + (column / columns - .5) * rate;
   }
+  function channelBand(left, width, center, rate, channel) {
+    var bandwidthHz = 25000,
+      lowerHz = channel - bandwidthHz / 2,
+      upperHz = channel + bandwidthHz / 2;
+    return {
+      left: left + width * (.5 + (lowerHz - center) / rate),
+      right: left + width * (.5 + (upperHz - center) / rate),
+      center: left + width * (.5 + (channel - center) / rate),
+      lowerHz: lowerHz,
+      upperHz: upperHz,
+      bandwidthHz: bandwidthHz
+    };
+  }
   function columnForBin(bin, bins, columns) {
     return Math.min(columns - 1, Math.floor(bin * columns / bins));
   }
@@ -61,12 +74,120 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       db: db
     };
   }
+  function ordinate(value, hi, lo, top, height) {
+    return top + height * (hi - value) / (hi - lo);
+  }
+  function referenceLevel(levels, previous) {
+    var peak = -Infinity;
+    for (var i = 0; i < levels.length; i++) if (typeof levels[i] === 'number' && isFinite(levels[i])) peak = Math.max(peak, levels[i]);
+    if (!isFinite(peak)) return typeof previous === 'number' && isFinite(previous) ? previous : -20;
+    return typeof previous === 'number' && isFinite(previous) && peak <= previous - 5 && peak >= previous - 25 ? previous : Math.ceil((peak + 10) / 10) * 10;
+  }
   return {
     geometry: geometry,
     frequencyAt: frequencyAt,
+    channelBand: channelBand,
     columnForBin: columnForBin,
     columns: columns,
-    average: average
+    average: average,
+    referenceLevel: referenceLevel,
+    ordinate: ordinate
+  };
+});
+(function (root, factory) {
+  if ((typeof module === "undefined" ? "undefined" : _typeof(module)) === 'object' && module.exports) module.exports = factory();else root.NexusRbw = factory();
+})(typeof window !== 'undefined' ? window : this, function () {
+  var cache = {};
+  function fft(re, im, inverse) {
+    var n = re.length;
+    for (var i = 1, j = 0; i < n; i++) {
+      var b = n >> 1;
+      for (; j & b; b >>= 1) j ^= b;
+      j ^= b;
+      if (i < j) {
+        var t = re[i];
+        re[i] = re[j];
+        re[j] = t;
+        t = im[i];
+        im[i] = im[j];
+        im[j] = t;
+      }
+    }
+    for (var len = 2; len <= n; len *= 2) {
+      var a = (inverse ? 2 : -2) * Math.PI / len,
+        cr = Math.cos(a),
+        ci = Math.sin(a);
+      for (var start = 0; start < n; start += len) {
+        var wr = 1,
+          wi = 0;
+        for (var _j = 0; _j < len / 2; _j++) {
+          var u = start + _j,
+            v = u + len / 2,
+            vr = re[v] * wr - im[v] * wi,
+            vi = re[v] * wi + im[v] * wr;
+          re[v] = re[u] - vr;
+          im[v] = im[u] - vi;
+          re[u] += vr;
+          im[u] += vi;
+          var _t = wr * cr - wi * ci;
+          wi = wr * ci + wi * cr;
+          wr = _t;
+        }
+      }
+    }
+    if (inverse) for (var _i = 0; _i < n; _i++) {
+      re[_i] /= n;
+      im[_i] /= n;
+    }
+  }
+  function measure(levels, fs, rbw) {
+    var n = levels.length;
+    if (!n || n & n - 1 || !(fs > 0) || !(rbw > 0) || rbw > fs / 4) throw Error('Invalid digital RBW configuration');
+    var key = [n, fs, rbw].join(':');
+    var k = cache[key];
+    if (!k) {
+      var _re = new Float64Array(n),
+        _im = new Float64Array(n);
+      var sum = 0;
+      for (var j = 0; j < n; j++) {
+        var f = Math.min(j, n - j) * fs / n;
+        _re[j] = Math.exp(-4 * Math.LN2 * f * f / (rbw * rbw));
+        sum += _re[j];
+      }
+      fft(_re, _im, false);
+      k = {
+        re: _re,
+        im: _im,
+        enbw: sum * fs / n
+      };
+      for (var old in cache) delete cache[old];
+      cache[key] = k;
+    }
+    var re = new Float64Array(n),
+      im = new Float64Array(n);
+    for (var _j2 = 0; _j2 < n; _j2++) {
+      if (!Number.isFinite(levels[_j2])) throw Error('Invalid PSD bin');
+      re[_j2] = Math.pow(10, levels[_j2] / 10);
+    }
+    fft(re, im, false);
+    for (var _j3 = 0; _j3 < n; _j3++) {
+      var a = re[_j3] * k.re[_j3] - im[_j3] * k.im[_j3];
+      im[_j3] = re[_j3] * k.im[_j3] + im[_j3] * k.re[_j3];
+      re[_j3] = a;
+    }
+    fft(re, im, true);
+    var db = new Float64Array(n);
+    for (var _j4 = 0; _j4 < n; _j4++) {
+      db[_j4] = re[_j4] > 0 ? 10 * Math.log(re[_j4]) / Math.LN10 : NaN;
+    }
+    return {
+      db: db,
+      power: re,
+      enbwHz: k.enbw
+    };
+  }
+  return {
+    measure: measure
   };
 });
 if (!Number.isFinite) Number.isFinite = function (v) {
@@ -79,7 +200,7 @@ var tr = function tr(s) {
 var $ = function $(id) {
     return document.getElementById(id);
   },
-  ids = ['frequency', 'rate', 'gain', 'fft', 'fps', 'ppm', 'top', 'bottom', 'dc', 'invert', 'audio', 'slot', 'talkgroup', 'listenId', 'muted', 'averaging', 'reference', 'referenceDbm', 'language'];
+  ids = ['frequency', 'rate', 'gain', 'fft', 'fps', 'ppm', 'top', 'bottom', 'dc', 'invert', 'audio', 'slot', 'talkgroup', 'listenId', 'muted', 'autoReference', 'rbw', 'averaging', 'reference', 'referenceDbm', 'language'];
 var traceDirty = false;
 var trace = [],
   traceId = 0,
@@ -98,13 +219,16 @@ var spectrumView = {
   key: '',
   sample: -1,
   power: null,
-  levels: []
+  levels: [],
+  reference: null
 };
 var waterfallKey = '',
   waterfallSample = -1,
   waterfallTimes = [];
-var spectral = window.NexusSpectrum;
+var spectral = window.NexusSpectrum,
+  rbwPower = window.NexusRbw;
 var isIOS = !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.nexus);
+if (window.Nexus && typeof Nexus.version === 'function') $('versionName').textContent = Nexus.version();
 function send(action, config) {
   if (isIOS) window.webkit.messageHandlers.nexus.postMessage({
     action: action,
@@ -136,9 +260,10 @@ function settings() {
   return c;
 }
 function restore(c) {
+  c.rate = 250000;
   if (!c.audioRoutingVersion && (c.slot === undefined || Number(c.slot) === 1)) c.slot = 0;
-  for (var _i = 0, _arr = ['talkgroup', 'listenId']; _i < _arr.length; _i++) {
-    var id = _arr[_i];
+  for (var _i2 = 0, _arr = ['talkgroup', 'listenId']; _i2 < _arr.length; _i2++) {
+    var id = _arr[_i2];
     if (Number(c[id]) > 0) addVoiceOption(id, Number(c[id]));
   }
   window.NexusI18n.apply(c.language === 'ro' ? 'ro' : 'en');
@@ -190,6 +315,7 @@ function metric(id, x) {
   $(id).textContent = val(x, n);
 }
 window.nexusReceive = function (s) {
+  $('slots').classList.remove('stale');
   lastReceived = Date.now();
   last = s;
   active = !!s.running;
@@ -197,20 +323,23 @@ window.nexusReceive = function (s) {
   $('led').className = active && !s.fault ? 'on' : '';
   $('start').disabled = active;
   $('stop').disabled = !active;
-  for (var _i2 = 0, _arr2 = ['frequency', 'rate', 'gain', 'fft', 'fps', 'ppm', 'dc', 'invert']; _i2 < _arr2.length; _i2++) {
-    var id = _arr2[_i2];
+  for (var _i3 = 0, _arr2 = ['frequency', 'rate', 'gain', 'fft', 'fps', 'ppm', 'dc', 'invert']; _i3 < _arr2.length; _i3++) {
+    var id = _arr2[_i3];
     $(id).disabled = active;
   }
-  $('integrity').textContent = s.fault ? tr('Invalid stream') : active ? tr('Transport CRC verified') : tr('Stream stopped');
+  $('integrity').textContent = s.fault ? tr('Invalid stream') : active && s.packets > 0 ? tr('Transport CRC verified') : active ? tr('Waiting for IQ') : tr('Stream stopped');
   $('sync').className = active && s.locked ? 'locked' : '';
   $('sync').textContent = active && s.locked ? tr('TETRA SYNCHRONIZED') : tr('NOT SYNCHRONIZED');
-  for (var _i3 = 0, _arr3 = [['mer', 'merDb', 1], ['evm', 'evmPct', 1], ['ber', 'berPct', 3], ['peak', 'peakDbfs', 1]]; _i3 < _arr3.length; _i3++) {
-    var _arr3$_i = _slicedToArray(_arr3[_i3], 3),
+  for (var _i4 = 0, _arr3 = [['mer', 'merDb', 1], ['evm', 'evmPct', 1], ['peak', 'peakDbfs', 1]]; _i4 < _arr3.length; _i4++) {
+    var _arr3$_i = _slicedToArray(_arr3[_i4], 3),
       _id2 = _arr3$_i[0],
       key = _arr3$_i[1],
       n = _arr3$_i[2];
     metric(_id2, active ? s[key] : null, n);
   }
+  var recent = Object.prototype.hasOwnProperty.call(s, 'berRecentPct');
+  metric('ber', active ? recent ? s.berRecentPct : s.berPct : null, 3);
+  $('berDetail').textContent = active && recent ? s.berWindowBits != null ? s.berWindowErrors + '/' + s.berWindowBits + ' ' + tr('errors · 1 s') + ' · ' + tr('session') + ' ' + val(s.berPct, 4) + '%' : tr('Waiting for 1 s of training bits') : tr('% · session training bits');
   $('adcHint').textContent = s.adcRailSamples ? tr('ADC near rail') + ' · ' + s.adcRailSamples : tr('dBFS · watch levels above −1');
   $('adcHint').classList.toggle('overload', !!s.adcRailSamples);
   $('network').textContent = active && s.mcc != null ? s.mcc + ' / ' + s.mnc : '—';
@@ -219,15 +348,28 @@ window.nexusReceive = function (s) {
   $('offset').textContent = val(active ? s.carrierOffsetHz : null) + ' Hz';
   $('ppmLive').textContent = val(active ? s.symbolPpm : null) + ' ppm';
   $('crc').textContent = active ? (s.crcOK || 0) + ' / ' + (s.crcFail || 0) : '—';
+  metric('syncLosses', active ? s.syncLosses : null, 0);
+  var rows = $('crcChannels').children;
+  for (var i = 0; i < rows.length; i++) {
+    var ch = active && s.crcChannels ? s.crcChannels[i] : null;
+    for (var _i5 = 0, _arr4 = [[1, 'recentOK', 'recentFail'], [2, 'ok', 'fail']]; _i5 < _arr4.length; _i5++) {
+      var _arr4$_i = _slicedToArray(_arr4[_i5], 3),
+        col = _arr4$_i[0],
+        ok = _arr4$_i[1],
+        fail = _arr4$_i[2];
+      var seen = ch ? ch[ok] + ch[fail] : 0;
+      rows[i].children[col].textContent = seen > 0 ? ch[fail] + ' / ' + seen : '—';
+    }
+  }
   $('encryption').textContent = active && s.encrypted != null ? s.encrypted ? tr('Encryption supported') : tr('No encryption indicator') : '—';
   if (!active || s.samples !== slotSnapshotSample) {
     slotSnapshotSample = s.samples;
     slotSnapshotAt = Date.now();
   }
   var slotStale = Date.now() - slotSnapshotAt > 500;
-  for (var i = 0; i < 4; i++) {
-    var cell = $('slots').children[i],
-      usage = Array.isArray(s.slotUsage) ? s.slotUsage[i] : null,
+  for (var _i6 = 0; _i6 < 4; _i6++) {
+    var cell = $('slots').children[_i6],
+      usage = Array.isArray(s.slotUsage) ? s.slotUsage[_i6] : null,
       known = active && s.locked && !slotStale && typeof usage === 'number' && Number.isFinite(usage) && Math.floor(usage) === usage && usage >= 0 && usage <= 63;
     var state = 'UNKNOWN',
       detail = !active ? 'RX STOPPED' : !s.locked ? 'NO SYNC' : slotStale ? 'STALE' : 'NO AACH',
@@ -250,7 +392,7 @@ window.nexusReceive = function (s) {
     cell.className = kind;
     cell.querySelector('strong').textContent = tr(state);
     cell.querySelector('small').textContent = tr(detail);
-    cell.setAttribute('aria-label', 'TS' + (i + 1) + ' ' + tr(state) + ' · ' + tr(detail));
+    cell.setAttribute('aria-label', 'TS' + (_i6 + 1) + ' ' + tr(state) + ' · ' + tr(detail));
   }
   var pp = powerProfile();
   metric('power', active && s.channelPowerDbfs != null ? s.channelPowerDbfs + (pp ? pp.offset : 0) : null);
@@ -289,16 +431,15 @@ window.nexusReceive = function (s) {
     if (fresh.length) traceDirty = true;
   }
   if (s.sampleRate) {
-    $('span').textContent = s.sampleRate / 1000 + ' kHz · Blackman–Harris';
-    $('rbw').textContent = 'FFT ' + s.fftSize + ' · Δf ' + (s.sampleRate / s.fftSize).toFixed(1) + ' Hz';
+    $('span').textContent = s.sampleRate / 1000 + ' kHz · ' + (Number($('rbw').value) ? 'RBW ' + Number($('rbw').value) / 1000 + ' kHz' : 'Raw FFT');
   }
-  if (active && s.spectrumValid && Array.isArray(s.spectrum) && s.samples !== previousSamples) {
+  if (active && $('spectrum').classList.contains('active') && s.spectrumValid && Array.isArray(s.spectrum) && s.samples !== previousSamples) {
     prepareSpectrum(s);
     drawSpectrum(s);
     drawWaterfall(s);
-    drawConstellation(s);
     previousSamples = s.samples;
   }
+  if (active && $('tetra').classList.contains('active')) drawConstellation(s);
   if (!active) {
     resetSpectrum();
     drawIdle();
@@ -306,7 +447,7 @@ window.nexusReceive = function (s) {
 };
 function canvas(id) {
   var c = $(id),
-    d = Math.min(window.devicePixelRatio || 1, 2),
+    d = Math.min(window.devicePixelRatio || 1, 3),
     w = c.clientWidth,
     h = c.clientHeight;
   if (w < 1 || h < 1) return null;
@@ -331,6 +472,12 @@ function range() {
     hi = -20;
     lo = -120;
   }
+  if ($('autoReference').checked && spectrumView.levels.length) {
+    var span = hi - lo;
+    spectrumView.reference = spectral.referenceLevel(spectrumView.levels, spectrumView.reference);
+    hi = spectrumView.reference;
+    lo = hi - span;
+  }
   return {
     hi: hi,
     lo: lo
@@ -349,21 +496,25 @@ function resetSpectrum() {
 }
 function prepareSpectrum(s) {
   var frames = Number($('averaging').value) || 1,
-    key = [s.centerHz, s.sampleRate, s.fftSize, frames].join(':');
+    rbw = Number($('rbw').value) || 0,
+    key = [s.centerHz, s.sampleRate, s.fftSize, frames, rbw].join(':');
   if (spectrumView.key !== key) {
     spectrumView.key = key;
     spectrumView.sample = -1;
     spectrumView.power = null;
+    spectrumView.reference = null;
     maxHold = [];
     waterfallKey = '';
   }
   if (spectrumView.sample !== s.samples) {
     var averaged = spectral.average(s.spectrum, spectrumView.power, frames);
     spectrumView.power = averaged.power;
-    spectrumView.levels = averaged.db;
+    var measured = rbw ? rbwPower.measure(averaged.db, s.sampleRate, rbw) : null;
+    spectrumView.levels = measured ? measured.db : averaged.db;
+    spectrumView.enbwHz = measured ? measured.enbwHz : null;
     spectrumView.sample = s.samples;
     if ($('hold').checked) {
-      if (maxHold.length !== averaged.db.length) maxHold = Array.prototype.slice.call(averaged.db);else for (var i = 0; i < maxHold.length; i++) maxHold[i] = Math.max(maxHold[i], averaged.db[i]);
+      if (maxHold.length !== averaged.db.length) maxHold = Array.prototype.slice.call(spectrumView.levels);else for (var i = 0; i < maxHold.length; i++) maxHold[i] = Math.max(maxHold[i], spectrumView.levels[i]);
     } else maxHold = [];
   }
   return spectrumView.levels;
@@ -375,8 +526,8 @@ function centerReadout(x, width, frequency) {
   x.fillText('CF ' + (frequency / 1e6).toFixed(6) + ' MHz', width / 2, 18);
 }
 function drawIdle() {
-  for (var _i4 = 0, _arr4 = ['spectrumCanvas', 'waterfall', 'constellation']; _i4 < _arr4.length; _i4++) {
-    var id = _arr4[_i4];
+  for (var _i7 = 0, _arr5 = ['spectrumCanvas', 'waterfall', 'constellation']; _i7 < _arr5.length; _i7++) {
+    var id = _arr5[_i7];
     var z = canvas(id);
     if (!z) continue;
     z.x.fillStyle = '#06121b';
@@ -414,40 +565,56 @@ function drawSpectrum(s) {
   x.fillStyle = '#06121b';
   x.fillRect(0, 0, w, h);
   centerReadout(x, w, s.centerHz);
+  x.font = '8px Menlo,Consolas,monospace';
+  x.textAlign = 'left';
+  x.fillStyle = '#86a8b7';
+  x.fillText((Number($('rbw').value) ? 'dBFS / RBW' : 'dBFS/bin') + ' · ' + tr('RF uncalibrated'), l, 29);
   x.font = '9px Menlo,Consolas,monospace';
   x.lineWidth = 1 / d;
-  var horizontalDivisions = Math.max(2, Math.min(5, Math.floor(ph / 22)));
-  for (var i = 0; i <= horizontalDivisions; i++) {
-    var y = t + ph * i / horizontalDivisions;
-    x.strokeStyle = '#1d3542';
+  var tickStep = 10,
+    labelStep = ph * 10 / (hi - lo) >= 14 ? 10 : 20;
+  for (var v = Math.ceil(lo / tickStep) * tickStep; v <= hi; v += tickStep) {
+    var y = t + ph * (hi - v) / (hi - lo);
+    x.strokeStyle = '#102936';
     x.beginPath();
     x.moveTo(l, y);
     x.lineTo(r, y);
     x.stroke();
     x.fillStyle = '#afc5cf';
     x.textAlign = 'right';
-    x.fillText(Math.round(hi - (hi - lo) * i / horizontalDivisions), l - 5, y + 3);
+    if (v % labelStep === 0) x.fillText(v, l - 5, y + 3);
   }
   var divisions = pw < 360 ? 2 : 4;
-  for (var _i5 = 0; _i5 <= divisions; _i5++) {
-    var px = l + pw * _i5 / divisions;
-    x.strokeStyle = '#172f3d';
+  for (var i = 0; i <= divisions; i++) {
+    var px = l + pw * i / divisions;
+    x.strokeStyle = '#102936';
     x.beginPath();
     x.moveTo(px, t);
     x.lineTo(px, t + ph);
     x.stroke();
     x.fillStyle = '#afc5cf';
-    x.textAlign = _i5 === 0 ? 'left' : _i5 === divisions ? 'right' : 'center';
-    x.fillText((spectral.frequencyAt(_i5, divisions, s.centerHz, s.sampleRate) / 1e6).toFixed(4), px, h - 8);
+    x.textAlign = i === 0 ? 'left' : i === divisions ? 'right' : 'center';
+    x.fillText((spectral.frequencyAt(i, divisions, s.centerHz, s.sampleRate) / 1e6).toFixed(4), px, h - 8);
   }
-  var channelX = l + pw * (.5 + (s.channelHz - s.centerHz) / s.sampleRate),
-    hw = pw * 12500 / s.sampleRate;
+  var band = spectral.channelBand(l, pw, s.centerHz, s.sampleRate, s.channelHz),
+    channelX = band.center;
   x.save();
   x.beginPath();
   x.rect(l, t, pw, ph);
   x.clip();
-  x.fillStyle = '#26a7cf0d';
-  x.fillRect(channelX - hw, t, hw * 2, ph);
+  x.fillStyle = '#26a7cf16';
+  x.fillRect(band.left, t, band.right - band.left, ph);
+  x.strokeStyle = '#26a7cf88';
+  x.beginPath();
+  x.moveTo(band.left, t);
+  x.lineTo(band.left, t + ph);
+  x.moveTo(band.right, t);
+  x.lineTo(band.right, t + ph);
+  x.stroke();
+  x.fillStyle = '#85c6da';
+  x.font = '8px Menlo,Consolas,monospace';
+  x.textAlign = 'center';
+  x.fillText('25 kHz', channelX, t + 11);
   x.strokeStyle = '#26a7cf55';
   x.beginPath();
   x.moveTo(channelX, t);
@@ -461,12 +628,12 @@ function drawSpectrum(s) {
     x.beginPath();
     var connected = false;
     for (var col = 0; col < values.length; col++) {
-      var v = values[col];
-      if (!Number.isFinite(v)) {
+      var _v = values[col];
+      if (!Number.isFinite(_v)) {
         connected = false;
         continue;
       }
-      var _y = t + ph * (hi - Math.max(lo, Math.min(hi, v))) / (hi - lo),
+      var _y = spectral.ordinate(_v, hi, lo, t, ph),
         _px = (g.left + col + .5) / d;
       if (connected) x.lineTo(_px, _y);else x.moveTo(_px, _y);
       connected = true;
@@ -476,7 +643,12 @@ function drawSpectrum(s) {
   if ($('hold').checked && maxHold.length) trace(maxHold, '#56c9f077');
   trace(levels, '#f3db57');
   x.restore();
-  $('rbw').textContent = 'FFT ' + s.fftSize + ' · Δf ' + (s.sampleRate / s.fftSize).toFixed(1) + ' Hz · AVG ' + (Number($('averaging').value) || 1) + ' / PK';
+  $('traceChannel').textContent = val(s.channelPowerDbfs, 1) + ' dBFS';
+  $('traceAdc').textContent = val(s.peakDbfs, 1) + ' dBFS';
+  $('traceOffset').textContent = val(s.locked ? s.carrierOffsetHz : null, 0) + ' Hz';
+  $('rbwReadout').textContent = (Number($('rbw').value) ? 'RBW ' + Number($('rbw').value) / 1000 + ' kHz' : 'BIN ' + (s.sampleRate / s.fftSize).toFixed(1) + ' Hz') + ' · AVG ' + (Number($('averaging').value) || 1) + ' / PK';
+  $('traceUnit').textContent = Number($('rbw').value) ? 'dBFS/RBW' : 'dBFS/bin';
+  $('rbwInfo').textContent = spectrumView.enbwHz ? 'Gaussian power · ENBW ' + (spectrumView.enbwHz / 1000).toFixed(3) + ' kHz' : '';
 }
 function color(t) {
   t = Math.max(0, Math.min(1, t));
@@ -543,7 +715,7 @@ function drawWaterfall(s) {
   x.fillText('0 s', g.left / d - 5, 10);
   if (waterfallTimes.length > 1) x.fillText((waterfallTimes[0] - waterfallTimes[waterfallTimes.length - 1]).toFixed(1) + ' s', g.left / d - 5, h - 4);
   $('waterLow').textContent = lo;
-  $('waterHigh').textContent = hi + ' dBFS/bin';
+  $('waterHigh').textContent = hi + (Number($('rbw').value) ? ' dBFS/RBW' : ' dBFS/bin');
 }
 function drawConstellation(s) {
   var z = canvas('constellation');
@@ -564,6 +736,13 @@ function drawConstellation(s) {
   x.beginPath();
   x.arc(w / 2, h / 2, scale, 0, Math.PI * 2);
   x.stroke();
+  x.strokeStyle = '#8ba7b5';
+  for (var _i8 = 0; _i8 < 8; _i8++) {
+    var a = _i8 * Math.PI / 4,
+      cx = w / 2 + Math.cos(a) * scale,
+      cy = h / 2 - Math.sin(a) * scale;
+    x.strokeRect(cx - 3, cy - 3, 6, 6);
+  }
   x.fillStyle = s.locked ? '#80e843dd' : '#8ca4ad88';
   var _iterator4 = _createForOfIteratorHelper(s.constellation || []),
     _step4;
@@ -599,14 +778,16 @@ try {
       b.classList.add('active');
       $(b.dataset.tab).classList.add('active');
       if (innerWidth > innerHeight && innerWidth >= 600) window.scrollTo(0, 0);
+      if (window.Nexus && typeof Nexus.plots === 'function') Nexus.plots(b.dataset.tab === 'spectrum' ? 1 : b.dataset.tab === 'tetra' ? 2 : 0);
       if (b.dataset.tab === 'tracer') renderTrace();
       if (last.running) {
-        drawSpectrum(last);
-        if (b.dataset.tab === 'spectrum') {
+        if (b.dataset.tab === 'spectrum' && last.spectrumValid && Array.isArray(last.spectrum)) {
+          prepareSpectrum(last);
+          drawSpectrum(last);
           waterfallKey = '';
           drawWaterfall(last);
         }
-        drawConstellation(last);
+        if (b.dataset.tab === 'tetra') drawConstellation(last);
       } else drawIdle();
     };
   };
@@ -705,7 +886,13 @@ setInterval(function () {
   if (document.hidden) return;
   if (isIOS) send('poll');else if (window.Nexus) {
     try {
-      nexusReceive(JSON.parse(Nexus.snapshot()));
+      var raw = typeof Nexus.poll === 'function' ? Nexus.poll() : Nexus.snapshot();
+      if (raw) nexusReceive(JSON.parse(raw));else if (active && lastReceived && slotSnapshotAt && Date.now() - slotSnapshotAt > 500 && !$('slots').classList.contains('stale')) {
+        var seen = lastReceived;
+        nexusReceive(last);
+        lastReceived = seen;
+        $('slots').classList.add('stale');
+      }
     } catch (e) {
       toast(tr('Telemetry unavailable'));
     }
@@ -739,8 +926,8 @@ function renderTrace() {
       var _tr = document.createElement('tr');
       if (e.encrypted > 0) _tr.className = 'encrypted';
       var values = [e.seconds.toFixed(3) + ' s', e.tn || '—', e.pdu + (e.encrypted > 0 ? ' 🔒' : ''), [e.address, e.party].filter(Boolean).join(' / ') || '—', e.text || '—'];
-      for (var _i6 = 0, _values = values; _i6 < _values.length; _i6++) {
-        var v = _values[_i6];
+      for (var _i9 = 0, _values = values; _i9 < _values.length; _i9++) {
+        var v = _values[_i9];
         var td = document.createElement('td');
         td.textContent = v;
         _tr.appendChild(td);
@@ -886,10 +1073,40 @@ $('audioMute').onclick = function () {
   } else $('muted').checked = !$('muted').checked;
   audioChange();
 };
-for (var _i7 = 0, _arr5 = ['talkgroup', 'listenId', 'slot', 'audio']; _i7 < _arr5.length; _i7++) {
-  var id = _arr5[_i7];
+for (var _i0 = 0, _arr6 = ['talkgroup', 'listenId', 'slot', 'audio']; _i0 < _arr6.length; _i0++) {
+  var id = _arr6[_i0];
   $(id).onchange = audioChange;
 }
 $('state').onclick = function () {
   return toast($('state').textContent);
+};
+function expandSpectrum(on) {
+  document.body.classList.toggle('plotExpanded', on);
+  $('spectrumExpand').setAttribute('aria-pressed', String(on));
+  $('spectrumExpand').textContent = tr(on ? 'Restore plot' : 'Expand plot');
+  if (active && last.spectrum) {
+    drawSpectrum(last);
+    waterfallKey = '';
+    drawWaterfall(last);
+  } else drawIdle();
+}
+$('spectrumExpand').onclick = function () {
+  return expandSpectrum(!document.body.classList.contains('plotExpanded'));
+};
+$('autoReference').onchange = function () {
+  spectrumView.reference = null;
+  if (active && last.spectrum) {
+    drawSpectrum(last);
+    drawWaterfall(last);
+  }
+  send('save', settings());
+};
+$('rbw').onchange = function () {
+  resetSpectrum();
+  if (active && last.spectrum) {
+    prepareSpectrum(last);
+    drawSpectrum(last);
+    drawWaterfall(last);
+  }
+  send('save', settings());
 };

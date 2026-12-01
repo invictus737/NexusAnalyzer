@@ -11,14 +11,16 @@ namespace dsp {
                 constellationRing[constellationHead] = x;
                 constellationHead = (constellationHead + 1) % 256;
                 constellationCount = std::min(256, constellationCount + 1);
-                //perform pi/4 shift on every symbol
-                ph2 += -FL_M_PI/4.0f;
-                if(ph2 >= 2*FL_M_PI) {
-                    ph2-=2*FL_M_PI;
-                } else if(ph2 <= -2*FL_M_PI) {
-                    ph2+=2*FL_M_PI;
-                }
-                x = x * math::phasor(ph2);
+                // A finite eight-phase cycle cannot accumulate angle rounding.
+                // The old repeatedly wrapped float angle drifted with uptime,
+                // rotating the pre-derotation constellation despite good decisions.
+                static constexpr float q = 0.7071067811865475244f;
+                static constexpr complex_t phases[8] = {
+                    {1,0},{q,-q},{0,-1},{-q,-q},
+                    {-1,0},{-q,q},{0,1},{q,q}
+                };
+                derotationIndex = (derotationIndex + 1) & 7;
+                x = x * phases[derotationIndex];
                 pcl.advance(errorFunction(x));
                 out[i] = x;
             }

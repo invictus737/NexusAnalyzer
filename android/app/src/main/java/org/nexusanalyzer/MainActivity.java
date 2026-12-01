@@ -22,7 +22,7 @@ public final class MainActivity extends Activity {
  @Override public void onCreate(Bundle b){super.onCreate(b);setVolumeControlStream(android.media.AudioManager.STREAM_MUSIC);
   IntentFilter filter=new IntentFilter(permission);
   if(Build.VERSION.SDK_INT>=33)registerReceiver(receiver,filter,Context.RECEIVER_NOT_EXPORTED);else registerReceiver(receiver,filter);
-  web=new WebView(this);web.setBackgroundColor(0xff080f18);web.getSettings().setJavaScriptEnabled(true);
+  WebView.setWebContentsDebuggingEnabled(BuildConfig.DEBUG);AnalyzerService.plotMask=1;web=new WebView(this);web.setBackgroundColor(0xff080f18);web.getSettings().setJavaScriptEnabled(true);
   web.getSettings().setAllowFileAccess(false);web.getSettings().setAllowContentAccess(false);
   web.setWebViewClient(new WebViewClient(){
    @Override public boolean shouldOverrideUrlLoading(WebView v,String url){return routeUrl(url);}
@@ -43,7 +43,11 @@ public final class MainActivity extends Activity {
   }catch(Exception e){AnalyzerService.setStatus(e.toString(),false);}
  }
  final class Bridge {
+  private String delivered;
+  @JavascriptInterface public String poll(){String value=AnalyzerService.snapshot;if(value==delivered)return null;delivered=value;return value;}
+  @JavascriptInterface public void plots(int mask){AnalyzerService.plotMask=mask&3;}
   @JavascriptInterface public void audio(String json){runOnUiThread(()->{try{AnalyzerService.updateAudio(json);getPreferences(0).edit().putString("config",json).apply();}catch(Exception e){android.util.Log.e("NexusAnalyzer","Invalid live audio settings",e);}});}
+  @JavascriptInterface public String version(){return BuildConfig.VERSION_NAME;}
   @JavascriptInterface public boolean captureIQ(){return AnalyzerService.captureIQ(getFilesDir());}
   @JavascriptInterface public String snapshot(){return AnalyzerService.snapshot;}
   @JavascriptInterface public void saveSettings(String json){try{new JSONObject(json);getPreferences(0).edit().putString("config",json).apply();}catch(Exception ignored){}}
@@ -61,10 +65,10 @@ public final class MainActivity extends Activity {
    }catch(Exception e){AnalyzerService.setStatus(e.getMessage(),false);}
   });}
   @JavascriptInterface public void exportTrace(String json){runOnUiThread(()->{try{new JSONObject(json);exportBytes=json.getBytes(java.nio.charset.StandardCharsets.UTF_8);Intent save=new Intent(Intent.ACTION_CREATE_DOCUMENT).setType("application/json").addCategory(Intent.CATEGORY_OPENABLE).putExtra(Intent.EXTRA_TITLE,"nexus-tetra-trace.json");startActivityForResult(save,42);}catch(Exception e){AnalyzerService.setStatus(e.toString(),false);}});}
-  @JavascriptInterface public void stop(){runOnUiThread(()->stopService(new Intent(MainActivity.this,AnalyzerService.class)));}
+  @JavascriptInterface public void stop(){runOnUiThread(()->AnalyzerService.requestStop());}
  }
  @Override protected void onActivityResult(int request,int result,Intent data){super.onActivityResult(request,result,data);if(request==42&&result==RESULT_OK&&data!=null&&exportBytes!=null){try(java.io.OutputStream out=getContentResolver().openOutputStream(data.getData())){if(out!=null)out.write(exportBytes);}catch(Exception ignored){}finally{exportBytes=null;}}}
- @Override protected void onPause(){super.onPause();web.onPause();}
- @Override protected void onResume(){super.onResume();if(web!=null)web.onResume();}
+ @Override protected void onPause(){AnalyzerService.visible=false;super.onPause();web.onPause();}
+ @Override protected void onResume(){super.onResume();AnalyzerService.visible=true;if(web!=null)web.onResume();}
  @Override protected void onDestroy(){unregisterReceiver(receiver);web.removeJavascriptInterface("Nexus");web.destroy();super.onDestroy();}
 }

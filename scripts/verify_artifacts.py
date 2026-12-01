@@ -2,7 +2,7 @@
 """Inspect built packages; no install, USB access or RF operation."""
 from pathlib import Path
 import zipfile,struct,subprocess,json,hashlib,plistlib,os
-root=Path(__file__).resolve().parents[1];out=root/'artifacts';apk=out/'NexusAnalyzer-android-debug.apk';ipa=out/'NexusAnalyzer-iphone-unsigned.ipa'
+root=Path(__file__).resolve().parents[1];out=root/'artifacts';apk=out/'NexusAnalyzer-android-release.apk';ipa=out/'NexusAnalyzer-iphone-unsigned.ipa'
 receipt={'android':{},'iphone':{}}
 with zipfile.ZipFile(apk) as z:
  for abi in ['arm64-v8a','armeabi-v7a']:
@@ -22,10 +22,24 @@ with zipfile.ZipFile(ipa) as z:
  assert 'Payload/NexusAnalyzer.app/AppIcon60x60@3x.png' in z.namelist()
  assert not any('_CodeSignature' in n or n.endswith('embedded.mobileprovision') for n in z.namelist())
  receipt['iphone']['signed']=False;receipt['iphone']['bundleIdentifier']=info['CFBundleIdentifier']
+resignable=out/'NexusAnalyzer-iphone-resignable.ipa'
+assert resignable.read_bytes()==ipa.read_bytes()
+with zipfile.ZipFile(out/'NexusAnalyzer-iphone-personal-signing-kit.zip') as kit:
+ prefix='NexusAnalyzer-personal-signing/'
+ members=['NexusAnalyzer.ipa','sign_iphone.py','README.md','unsigned-audit.json','SHA256SUMS']
+ assert sorted(kit.namelist())==sorted(prefix+n for n in members)
+ assert kit.read(prefix+'NexusAnalyzer.ipa')==resignable.read_bytes()
+ for line in kit.read(prefix+'SHA256SUMS').decode().splitlines():
+  digest,name=line.split('  ');assert hashlib.sha256(kit.read(prefix+name)).hexdigest()==digest
+from sign_iphone import inspect_ipa
+audit=inspect_ipa(resignable)
+assert not any(audit[k] for k in ['embeddedSignatureCommand','embeddedProfile','personalTeamMetadata','fairPlayEncrypted'])
+assert info['UISupportedInterfaceOrientations']==['UIInterfaceOrientationPortrait']
+receipt['iphone'].update(version=info['CFBundleShortVersionString'],build=info['CFBundleVersion'],personalSigningKitIpaIdentical=True,signingKitInventory=members)
 app=out/'iphone/Payload/NexusAnalyzer.app/NexusAnalyzer'
 commands={'file':['file',str(app)],'loadCommands':['otool','-l',str(app)],'libraries':['otool','-L',str(app)]}
 for name,args in commands.items():
- p=subprocess.run(args,capture_output=True,text=True,check=True)
+ p=subprocess.run(args,capture_output=True,text=True,check=True);p.stdout=p.stdout.replace(str(root)+'/','')
  if name=='loadCommands':
   lines=p.stdout.splitlines();text='\n'.join('\n'.join(lines[i:i+8]) for i,x in enumerate(lines) if 'LC_BUILD_VERSION' in x);assert 'platform 2' in text and 'minos 16.0' in text
  else:text=p.stdout

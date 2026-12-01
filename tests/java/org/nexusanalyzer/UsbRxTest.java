@@ -34,20 +34,20 @@ public final class UsbRxTest {
   synchronized void awaitSubmitted(int n)throws Exception {long end=System.nanoTime()+2_000_000_000L;while(submitted<n){long ms=(end-System.nanoTime())/1_000_000L;if(ms<=0)throw new AssertionError("USB reader stalled behind consumer");wait(ms);}}
  }
  static void orderedAndCopied()throws Exception {
-  Controller c=new Controller(0);UsbRxPipeline p=new UsbRxPipeline(c);p.start();check(c.submitted==16,"all16 requests must prime before START");
+  Controller c=new Controller(0);UsbRxPipeline p=new UsbRxPipeline(c);p.start();check(c.submitted==UsbRxPipeline.DEPTH,"all requests must prime before START");
   c.complete(1);c.complete(0);UsbRxPipeline.Chunk a=p.next(100),b=p.next(100);
   check(a.ticket==0&&b.ticket==1&&a.bytes[0]==0&&b.bytes[0]==1,"completion order leaked into IQ order");
-  check(c.submitted==18,"requests not requeued before processing");
+  check(c.submitted==UsbRxPipeline.DEPTH+2,"requests not requeued before processing");
   c.buffers[0].put(0,(byte)99);check(a.bytes[0]==0,"queued direct buffer reused before stable byte copy");
   p.release(a);p.release(b);try{p.release(a);throw new AssertionError("double release accepted");}catch(IllegalStateException expected){}
   check(p.finish(1000)&&c.closed,"ordered cancellation did not drain requests");
  }
  static void slowConsumer()throws Exception {
-  Controller c=new Controller(40);UsbRxPump pump=new UsbRxPump(new UsbRxPipeline(c),()->{});pump.start(1000);
-  c.awaitSubmitted(16+40); // No consumer has run; controller must still complete/requeue40 transfers.
-  check(pump.highWater()>=39,"USB reader ran only when DSP consumer polled");
-  for(int i=0;i<40;i++){UsbRxPipeline.Chunk x=pump.next(1000);check(x!=null&&x.ticket==i&&(x.bytes[0]&255)==i,"slow DSP lost/reordered bytes");pump.release(x);}
-  check(pump.receivedBytes()==40,"byte accounting");check(pump.finish(1500)&&c.closed,"pump cancellation leaked ownership");
+  int burst=300;Controller c=new Controller(burst);UsbRxPump pump=new UsbRxPump(new UsbRxPipeline(c),()->{});pump.start(1000);
+  c.awaitSubmitted(UsbRxPipeline.DEPTH+burst); // No consumer has run; controller must still complete/requeue40 transfers.
+  check(pump.highWater()>=burst-1,"USB reader ran only when DSP consumer polled");
+  for(int i=0;i<burst;i++){UsbRxPipeline.Chunk x=pump.next(1000);check(x!=null&&x.ticket==i&&(x.bytes[0]&255)==(i&255),"slow DSP lost/reordered bytes");pump.release(x);}
+  check(pump.receivedBytes()==burst,"byte accounting");check(pump.finish(1500)&&c.closed,"pump cancellation leaked ownership");
  }
  static void boundedOverflow()throws Exception {
   Controller c=new Controller(0);UsbRxPump pump=new UsbRxPump(new UsbRxPipeline(c),()->{});pump.start(1000);c.enable(UsbRxPump.CAPACITY+1);

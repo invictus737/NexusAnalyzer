@@ -1,0 +1,6 @@
+const A=require('node:assert/strict'),S=require('../ui/src/rbw_power.js'),fs=require('fs');
+let white=S.measure(Array(4096).fill(-130),250000,10000),want=-130+10*Math.log10(white.enbwHz/(250000/4096));A(Math.max(...white.db)-Math.min(...white.db)<1e-8);A(Math.abs(white.db[0]-want)<1e-8);console.log('White noise per-bin to defined 10kHz filter:',want,'dBFS; ENBW',white.enbwHz);
+let tone=Array(4096).fill(-160);tone[2048]=-20;let t=S.measure(tone,250000,10000);A(Math.abs(t.db[2048]+20)<1e-8);A(Math.abs(t.db[2048+82]-t.db[2048]+3.0103)<.03);console.log('Tone power and -3dB full bandwidth PASS');
+let v=Array.from({length:64},(_,i)=>-20-(i%11)*4),b=S.measure(v,64000,6000);for(let i=0;i<64;i++){let p=0;for(let j=0;j<64;j++){let d=Math.abs(i-j);d=Math.min(d,64-d)*1000;p+=10**(v[j]/10)*Math.exp(-4*Math.LN2*(d/6000)**2);}A(Math.abs(b.db[i]-10*Math.log10(p))<1e-8);}console.log('FFT convolution matches independent direct power summation');
+
+const density=1e-12;let a=S.measure(Array(1024).fill(10*Math.log10(density*250000/1024)),250000,1000),b2=S.measure(Array(4096).fill(10*Math.log10(density*250000/4096)),250000,1000);A(Math.abs(a.db[512]-b2.db[2048])<1e-7,'same PSD and RBW must give same noise level regardless of FFT length');console.log('PASS RBW noise measurement independent of FFT bin width');

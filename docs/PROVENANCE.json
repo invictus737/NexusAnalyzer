@@ -891,14 +891,16 @@
       "destination": "vendor/tetra/dsp/pi4dqpsk_costas.h",
       "sourceSha256": "2783348a320c3e80f41bf6a6981c4329b84f3c21dfe82e813425d7ed30544681",
       "importedSha256": "c99e0da38236edc8abd47da400b6e85984b75ceb9493eaa64f48354fb240bba3",
-      "modified": true
+      "modified": true,
+      "releaseSha256": "c4cce26218c183f739dfa50c2dae8543da23319aa67aa4fff813494db01bc2c0"
     },
     {
       "source": "upstream/decoder_modules/ch_tetra_demodulator/src/dsp/pi4dqpsk_costas.cpp",
       "destination": "vendor/tetra/dsp/pi4dqpsk_costas.cpp",
       "sourceSha256": "3e8b1884ea33790df84ba3e8b4cec500d7fbbfa07fbf6d6ff55fe75592021cbb",
       "importedSha256": "484f70ed62465931e001cdac94a4019166eba4255ecce1a15adface0a6272a42",
-      "modified": true
+      "modified": true,
+      "releaseSha256": "0434bc6712b169aad4d6db9048efba294da3bddb0175be9600c85e923591eac9"
     },
     {
       "source": "upstream/decoder_modules/ch_tetra_demodulator/src/dsp/fll.h",
@@ -1403,7 +1405,8 @@
       "destination": "android/app/src/main/java/org/nexusanalyzer/UsbRxPipeline.java",
       "sourceSha256": "fd9fad4f535f3fc2cd689feef30799b571b6be3382e1149ac3e2e70389c8cd49",
       "importedSha256": "abbc8d6f6addf11e3aa88de66a32de328a855c3d995fe8b83fd3f921b97b0673",
-      "modified": true
+      "modified": true,
+      "releaseSha256": "7eab2c281ae6dc42c09583731667e08e5a9a874f4c86ec9da80c81e9396c206d"
     }
   ],
   "modifications": [
@@ -1422,7 +1425,8 @@
     "v0.1.4: shared peak-preserving spectrum/waterfall pixel geometry, display-only linear-power EMA and relative IQ-time history; remove host LO+50kHz offset on Android/iPhone; centered-LO/DC synthetic TETRA voice tests. Firmware unchanged.",
     "v0.1.5: correct TETRA TS allocation bit order; qualify downlink allocation by current carrier; filter clear slots before frame pinning; bounded call/TG/SSI state with release/cease handling; live audio mute/filter APIs and playback diagnostics; raw ADC peak/near-rail samples. No firmware changes.",
     "0.1.6 candidate: validate/correct AACH Reed-Muller(30,14), reject invalid AACH traffic state, separate TCH/S speech from SCH/F control parsing, observe raw validated MAC blocks and decoded speech, expose per-slot usage and gate counters. Add generated TS1-control/TS2-group91 speech regression and offline N2IQ-to-WAV/Tracer tool. Live speaker audio remains unconfirmed.",
-    "Build11: per-slot valid AACH observation counters,0.5s IQ-age expiry and frozen-snapshot invalidation; global FREE/BUSY/control/UNKNOWN strip across all tabs. No RF restart on tab changes."
+    "Build11: per-slot valid AACH observation counters,0.5s IQ-age expiry and frozen-snapshot invalidation; global FREE/BUSY/control/UNKNOWN strip across all tabs. No RF restart on tab changes.",
+    "v0.1.16: portrait-only mobile clients at 250 kS/s, ARM64 FIR optimization, bounded Android USB pipeline, shared RBW and recent CRC/BER display, eight-position phase plot."
   ],
   "references": {
     "../NexusMobile": "e498ce12144090da77fded26ef305c00457d4dcc",

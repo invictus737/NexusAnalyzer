@@ -21,10 +21,12 @@ The preparation script downloads the source dependency from ETSI. npm/Gradle/too
 Set `ANDROID_HOME` and `JAVA_HOME` for your SDK/JDK17, then run:
 
 ```sh
-python3 scripts/build_android.py
+export NEXUS_ANALYZER_KEYSTORE=/path/outside/repository/release.p12
+export NEXUS_ANALYZER_PASSWORD_FILE=/path/outside/repository/store.pass
+python3 scripts/build_android.py --release
 ```
 
-On macOS JAVA_HOME can be discovered by the script. On other hosts set it explicitly. The script creates an ignored android/local.properties and runs assembleDebug plus lintDebug. The output is artifacts/NexusAnalyzer-android-debug.apk for ARMv7 and ARM64, minAPI23. It uses a local Android development key; reproducing a bit-identical APK is not promised because signing and build metadata can differ.
+On macOS JAVA_HOME can be discovered by the script. On other hosts set it explicitly. The release build runs assembleRelease and lintRelease. The output is artifacts/NexusAnalyzer-android-release.apk for ARMv7 and ARM64, minimum API 23. Provide your own key with alias nexusanalyzer or set NEXUS_ANALYZER_KEY_ALIAS. For a development APK, omit --release.
 
 ## iPhone
 
@@ -32,7 +34,7 @@ On macOS with a working iPhoneOS SDK:
 
 ```sh
 python3 scripts/build_iphone.py
-python3 scripts/verify_artifacts.py
+python3 scripts/verify_artifacts.py  # run after building both release packages
 ```
 
 The iPhone build invokes CMake, Swift and the installed SDK directly; no author's signing identity is needed. The validated build used Xcode26.5/iPhoneOS SDK26.5 with deployment target iOS16, JDK17 and the Android tools listed above. The installed xcodebuild destination setup was unavailable, so direct SDK compilation was used; this is not an installation or launch test. The output is an unsigned ARM64 IPA and a personal-signing kit. Recipients sign using their own certificate/private key and provisioning profile; see [signing procedure](../procedures/IPHONE-PERSONAL-SIGNING.md).
@@ -43,7 +45,7 @@ The iPhone build invokes CMake, Swift and the installed SDK directly; no author'
 python3 scripts/export_ui_previews.py
 ```
 
-This macOS-only offscreen WKWebView renderer creates synthetic previews in UI/cadre. On the development Mac UI and ui refer to the same directory. On a case-sensitive filesystem the renderer creates UI/cadre separately. Only whitelisted app resources are packaged; preview data is not used for real reception.
+This macOS-only offscreen WKWebView renderer creates synthetic previews in ui/cadre. Both phone formats use portrait orientation. Only whitelisted app resources are packaged; preview data is not used for real reception.
 
 Original imported revisions, file hashes and modifications are recorded in [PROVENANCE.json](PROVENANCE.json). Existing third-party headers and notices remain applicable. The root LICENSE is AGPL-3.0; files inherited under GPL-3.0, GPL-2.0-or-later, MIT and ETSI retain their own notices. New application work is AGPL-3.0-or-later. See [licensing overview](../licenses/README.md).
 

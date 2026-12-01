@@ -1,6 +1,6 @@
 # Audio and slot validation — 0.1.6
 
-**The user subsequently confirmed working Android live speech and slot indications.** The Samsung build was also checked in portrait and landscape while RX continued. Synthetic tests alone are not treated as live RF qualification. Version0.1.5 had good synchronization but no decoded PCM during the reported problem. Private N2IQ captures are kept outside the source distribution.
+**The user subsequently confirmed working Android live speech and slot indications.** These observations apply to the historical build tested on Samsung. Synthetic tests alone are not treated as live RF qualification. Version0.1.5 had good synchronization but no decoded PCM during the reported problem. Private N2IQ captures are kept outside the source distribution.
 
 ## Corrections and observability
 

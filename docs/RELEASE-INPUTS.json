@@ -1,25 +1,63 @@
 {
-  "version": "v0.1.6-test.1",
-  "applicationInputsCopiedUnchanged": [
+  "version": "v0.1.16",
+  "firmwareIncluded": false,
+  "clientTransportIncluded": true,
+  "applicationInputs": [
     {
       "path": "CMakeLists.txt",
-      "sha256": "927d35e301cdeaee300ecff48963aedc2c1e13559781f4f38bebdaa2ff49fb0a"
+      "sha256": "1142b407907e606fe254520f5662e4d37d07742bcb67dd15526102e5773d5d95"
+    },
+    {
+      "path": "android/app/build.gradle",
+      "sha256": "d091711c53d3177773ecac6561dde9737c453699a9cf871dd4fa3bfed05d3757"
+    },
+    {
+      "path": "android/app/src/androidTest/java/org/nexusanalyzer/CpuProbe.java",
+      "sha256": "959d76d250812aa4a2ef470d8f1c64d327334bb4fe02bfe0b5bfd91fc1f34df7"
     },
     {
       "path": "android/app/src/main/AndroidManifest.xml",
-      "sha256": "2a49ca27b2de1a26cafbbb61304c63218f70c02702d548eb337c3dfa061d08d5"
+      "sha256": "a2fe5379626314f8c62a98fcf3c8e00e46139b1f85fced8179701d3d058c0a47"
+    },
+    {
+      "path": "android/app/src/main/java/org/nexusanalyzer/AnalyzerService.java",
+      "sha256": "0db378be5fbe929942fa9dcac292bf462c5f1137be32e703447113b6c7d0e101"
+    },
+    {
+      "path": "android/app/src/main/java/org/nexusanalyzer/AudioPlayback.java",
+      "sha256": "9ac23b0f9bb5e3ee2dd11899fc2a7d10a75fbf26294936220aad494a1a69927a"
+    },
+    {
+      "path": "android/app/src/main/java/org/nexusanalyzer/AudioPrefs.java",
+      "sha256": "56b25057090aee52ecbac5caad7afff6fa975889bbffff1689fb189d3ad15698"
+    },
+    {
+      "path": "android/app/src/main/java/org/nexusanalyzer/IqCapture.java",
+      "sha256": "8df367c529849e61764181c5d59a0dca1e9a0ed3483acfd9174eee5c5a8dc9cb"
     },
     {
       "path": "android/app/src/main/java/org/nexusanalyzer/MainActivity.java",
-      "sha256": "d5e67086c5b5f6f70ca957bf2f0830457a90976c58c3057c5a2fb8bd6b60bbc7"
+      "sha256": "8be7a180d492023bb83d4d2b61057220eb757c64f12e62841053f77271590594"
     },
     {
       "path": "android/app/src/main/java/org/nexusanalyzer/Native.java",
-      "sha256": "7535566831f77a9c958be331ed1fca2db2d3efcf1b4cf3ed01038c77228f9c7e"
+      "sha256": "9adb580f6d132d98260ddcc0c2797670535cd90d3237101c5defd6427dbe3f17"
+    },
+    {
+      "path": "android/app/src/main/java/org/nexusanalyzer/RxSnapshot.java",
+      "sha256": "666faf25b150fdbe1ba3a28ca1be18d5a4ebb88ab718351999aa1b394f0f4b8a"
     },
     {
       "path": "android/app/src/main/java/org/nexusanalyzer/Sx1255.java",
       "sha256": "449321a751e7d2c0e8d2e36a7c3455cfeb548c77b80f2b6af8abec83fc797560"
+    },
+    {
+      "path": "android/app/src/main/java/org/nexusanalyzer/UsbRxPipeline.java",
+      "sha256": "7eab2c281ae6dc42c09583731667e08e5a9a874f4c86ec9da80c81e9396c206d"
+    },
+    {
+      "path": "android/app/src/main/java/org/nexusanalyzer/UsbRxPump.java",
+      "sha256": "ae42b5a033e7c4b2085a300409f46d58fbb4e1f05067ee8da0de5cd038e77a85"
     },
     {
       "path": "android/app/src/main/res/drawable/ic_launcher.xml",
@@ -30,16 +68,16 @@
       "sha256": "ca5837997ada3e12a7069c1f7fc5ce6e2f280704fe8ee92b6483dee4e1c21af2"
     },
     {
+      "path": "android/gradle.properties",
+      "sha256": "c9bc495f5f6609d81eea74e8b945bfb69f31326d4c698a2dd87f73a41956a335"
+    },
+    {
       "path": "android/gradle/wrapper/gradle-wrapper.jar",
       "sha256": "81a82aaea5abcc8ff68b3dfcb58b3c3c429378efd98e7433460610fecd7ae45f"
     },
     {
       "path": "android/gradle/wrapper/gradle-wrapper.properties",
       "sha256": "1b9cd6961ee86eea17b2f912bddb22030492db23fc6dff07da6c30eccaaab0c4"
-    },
-    {
-      "path": "android/gradle.properties",
-      "sha256": "c9bc495f5f6609d81eea74e8b945bfb69f31326d4c698a2dd87f73a41956a335"
     },
     {
       "path": "android/gradlew",
@@ -60,6 +98,14 @@
     {
       "path": "ios/App/NexusAnalyzerApp.swift",
       "sha256": "026c75ea20ebfb142f483500ede934a10393016eaf6ab3d01f7e4197afd137ff"
+    },
+    {
+      "path": "ios/App/Receiver.swift",
+      "sha256": "a07123e3dca379e3e3e1e8c56b9203bd93103b1d09d6d5aa44f93d18db9ac36a"
+    },
+    {
+      "path": "ios/NexusAnalyzer.xcodeproj/project.pbxproj",
+      "sha256": "e5565942b59e5b04c214064e106f416154b6bbe1133bc99a5da532c5b18d5a6d"
     },
     {
       "path": "ios/NexusAnalyzer.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
@@ -98,8 +144,48 @@
       "sha256": "6122411f42c6e069e7abfb965b486638e1f78e1ac70d440e0853bcdeea871f91"
     },
     {
+      "path": "ios/project.yml",
+      "sha256": "d8bcd012c819de9cd419fb72a82619d902dc5a6a98c8e108e3ff249cbea6bb41"
+    },
+    {
+      "path": "licenses/AGPL-3.0.txt",
+      "sha256": "57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6"
+    },
+    {
+      "path": "licenses/ETSI.md",
+      "sha256": "37d30d6db230c40c15fcafff8d983ac1ed05c81184ab9750c533720e5d2cd1b6"
+    },
+    {
+      "path": "licenses/GPL-2.0.txt",
+      "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6"
+    },
+    {
+      "path": "licenses/GPL-3.0.txt",
+      "sha256": "8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b"
+    },
+    {
+      "path": "licenses/GRADLE-WRAPPER-LICENSE.txt",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    {
+      "path": "licenses/README.md",
+      "sha256": "34f2e49070dd686c040b450ab9a672bab0e9c7e990ad0dbc12b41533743c2497"
+    },
+    {
+      "path": "licenses/UPSTREAM-NOTICE.md",
+      "sha256": "0b317c7cdcf951e48f15d021772bac14505ff71d5d50e56fa6875b9a4761a460"
+    },
+    {
+      "path": "native/analyzer.cpp",
+      "sha256": "cc03ebcf38a2360a0a0fd7ab4e21044670edacdb6622d2fcf64c03561f54b86f"
+    },
+    {
       "path": "native/analyzer.h",
-      "sha256": "789974079e548bafef2177089db57a1156798557bdc7ae69be667615db10226f"
+      "sha256": "a9899426412c107ebc7a6738d8ba67bb01c3f0bf894f7bc4f645e00f555ecad8"
+    },
+    {
+      "path": "native/audio_route.h",
+      "sha256": "df1e8dab42cf992263be907528bd19317c822685c931d6d5dd5d0673b9e6ed38"
     },
     {
       "path": "native/compat/core.h",
@@ -115,23 +201,31 @@
     },
     {
       "path": "native/compat/volk/volk.h",
-      "sha256": "0ff0eb47942c422be9d44a25463d1c0db3656cb88e9fb0c31fa092d2a558866a"
+      "sha256": "7b64d7ea3dc923d25792f697ec38df94b9d86273b0988957dd3ba7b55d486525"
     },
     {
       "path": "native/jni.cpp",
-      "sha256": "416173994f3eb747c80cf97c818050271df09b41dd35300e545b26b101c3dfc9"
+      "sha256": "3904e2e91d52ae57f38eb805120d16a73d375983f298874d15cef75843808cf7"
+    },
+    {
+      "path": "native/slot_activity.h",
+      "sha256": "1714c3d90cdc4412411a76487731f7e092bc5df760574b21a9a5058938f17b59"
     },
     {
       "path": "package-lock.json",
       "sha256": "59d6eb1259fddc2e64511c1746893c95811bc5bb021f1fc76e5ab4861170b34a"
     },
     {
-      "path": "scripts/build_android.py",
-      "sha256": "547f8505f83a2634269eaf1361d9e3ad90222278bb695bbf8963ba3d7fe8b37f"
+      "path": "package.json",
+      "sha256": "63e86e3e86e2ffb96597ac3a997f255816ef041d6642625514762dbd05c036c8"
     },
     {
-      "path": "scripts/export_ui_previews.py",
-      "sha256": "3387bae59c97a3d472e68793f3b349d179ce45157a09bbbda79f251128c51f9a"
+      "path": "scripts/build_android.py",
+      "sha256": "82996fbc9da2cd6833e024e447173b029996d43dbaa7b458152089e3d78ef60f"
+    },
+    {
+      "path": "scripts/build_iphone.py",
+      "sha256": "2d8102c1619b90191ab9f33862248e2c6b51e26c1f48ebc283b19ddfbbaee308"
     },
     {
       "path": "scripts/package_iphone_signing.py",
@@ -150,56 +244,40 @@
       "sha256": "60351df9d831aac02c79cdd551cf28714d5caee70de1cf54c80c9b95e52a09e7"
     },
     {
-      "path": "scripts/verify_artifacts.py",
-      "sha256": "21be7ee586f101ccd71b0c9d460ae874b1385379fc206588dafaa765b99ff24d"
-    },
-    {
-      "path": "tests/fixture_generator.cpp",
-      "sha256": "60a0a0dade36a9dc212315122713664cc43ac3a5c704442736f7ea727a7c7042"
-    },
-    {
-      "path": "tests/fixtures/UPSTREAM-README.md",
-      "sha256": "9f424ea00643ee4a93de44e7776202cdce29e784892b0ac2436f7ba0263f8dd1"
-    },
-    {
-      "path": "tests/fixtures/tetra_encrypted_flag_synthetic.wav",
-      "sha256": "3962cf36d413513cee6b2b3b3f443b2d2436975d42b97d0464123fa8bae62a04"
-    },
-    {
-      "path": "tests/fixtures/tetra_synthetic.wav",
-      "sha256": "c8a15b4e4231b05fa28e2c480a36ecae116c71b4240766cd5ad8cad96b1f0ed7"
-    },
-    {
-      "path": "tests/fixtures/tetra_voice_synthetic.wav",
-      "sha256": "eecae3f3c33d35fb098c7a4ffcbfe5713b880c3887da79a89c83bc794e680fee"
-    },
-    {
-      "path": "tests/generator_shim.c",
-      "sha256": "ba814bee18ab7c26519f77c803094f660fab5e7f38d1a536b3cb3a99fac03ce3"
-    },
-    {
-      "path": "tests/test_sign_iphone.py",
-      "sha256": "5f8695388fb04ce41501776a140ca587f6a12053077f989ecabea8d3f25acc29"
-    },
-    {
-      "path": "tools/build_preview_gallery.py",
-      "sha256": "f3e8f86d8db7a3520581865e5fff2f321c5058abcf056380349e172c7b08ebfe"
-    },
-    {
-      "path": "tools/preview_contact_sheet.swift",
-      "sha256": "8d88328e156ea0ac712bb637a95612f306bbfdad5acc7b1ca375395c81e2afb2"
-    },
-    {
-      "path": "tools/render_previews.swift",
-      "sha256": "e9299b977b38ff49eda057dc287869e7117105e8efd650b938ed2a06e2776074"
+      "path": "tools/build_ui.cjs",
+      "sha256": "0235eeb3202b26411119cc757a5dac3b50e0d07937aa15e58983fb299fa5b509"
     },
     {
       "path": "ui/NOTICE.html",
       "sha256": "e32bd9881d33e049072b37bee207bff6c3645121ab76f0ae385ad62b7a8b4beb"
     },
     {
+      "path": "ui/app.js",
+      "sha256": "cc01bda41a3408b2a97cc538b4a5b60382ce3030eb5d97002dffa2aac0f3fe4a"
+    },
+    {
+      "path": "ui/i18n.js",
+      "sha256": "ce7cda95727126c5811eeae79c6bfbe50f3f3ea6e2ca1678c0c3b7874d24f6ac"
+    },
+    {
+      "path": "ui/index.html",
+      "sha256": "a89fcde0528ebeb564b2f129cf5b70108b642240fd1a908a6c85a84c718f6531"
+    },
+    {
+      "path": "ui/src/app.js",
+      "sha256": "5efc4eed9b59a61ff6eab38096c95a5512fb38ca958bb137e221a997da7b97dd"
+    },
+    {
+      "path": "ui/src/rbw_power.js",
+      "sha256": "9bdaa343aabb96ed15861b440aeb464f61fbba595e54bf553c13cb53a583bd07"
+    },
+    {
+      "path": "ui/src/spectrum.js",
+      "sha256": "eecb7f1e35584d75fa9ddb95ef2d6113586f7b39ce9a2229939bc0392d522338"
+    },
+    {
       "path": "ui/style.css",
-      "sha256": "dda94578abd55e086a16f409b15fbddc73c520e3ddda30064bc2e112bb294f03"
+      "sha256": "fd674475b6480d0925a0e8eafe10f9d9a7b117678a317d84240967d73646944f"
     },
     {
       "path": "vendor/etsi-patches/README",
@@ -618,6 +696,10 @@
       "sha256": "4b897e6993bd81aea8139846cdce003e41f273f0999b2dcc5e6c4872efc41fc6"
     },
     {
+      "path": "vendor/sdrpp/dsp/sink.h",
+      "sha256": "6ed2764228d20514d5829be3d674bae4e9cc089c8f8494e121bf304cd4bc5e5e"
+    },
+    {
       "path": "vendor/sdrpp/dsp/sink/handler_sink.h",
       "sha256": "aac05e908e1170d1f30e70f1d1047b4698c827a7649a59cf500c4572eb694762"
     },
@@ -628,10 +710,6 @@
     {
       "path": "vendor/sdrpp/dsp/sink/ring_buffer.h",
       "sha256": "5745d4edb456bfc8170ba743c99a62a543a9a894cec41ed7c46ee8dbf81ea407"
-    },
-    {
-      "path": "vendor/sdrpp/dsp/sink.h",
-      "sha256": "6ed2764228d20514d5829be3d674bae4e9cc089c8f8494e121bf304cd4bc5e5e"
     },
     {
       "path": "vendor/sdrpp/dsp/source.h",
@@ -951,11 +1029,11 @@
     },
     {
       "path": "vendor/tetra/dsp/pi4dqpsk_costas.cpp",
-      "sha256": "484f70ed62465931e001cdac94a4019166eba4255ecce1a15adface0a6272a42"
+      "sha256": "0434bc6712b169aad4d6db9048efba294da3bddb0175be9600c85e923591eac9"
     },
     {
       "path": "vendor/tetra/dsp/pi4dqpsk_costas.h",
-      "sha256": "c99e0da38236edc8abd47da400b6e85984b75ceb9493eaa64f48354fb240bba3"
+      "sha256": "c4cce26218c183f739dfa50c2dae8543da23319aa67aa4fff813494db01bc2c0"
     },
     {
       "path": "vendor/tetra/etsi_vem.h",
@@ -969,84 +1047,5 @@
       "path": "vendor/tetra/tx_analysis_math.h",
       "sha256": "152ecd413de3413641faaa2e02b653d8284b5caaa5a4a9b5c881d3fff00d2854"
     }
-  ],
-  "firmwareIncluded": false,
-  "clientTransportIncluded": true,
-  "releaseModifications": [
-    "CMakeLists.txt",
-    "README.md",
-    "android/app/build.gradle",
-    "android/app/src/androidTest/java/org/nexusanalyzer/CpuProbe.java",
-    "android/app/src/main/java/org/nexusanalyzer/AnalyzerService.java",
-    "android/app/src/main/java/org/nexusanalyzer/AudioPlayback.java",
-    "android/app/src/main/java/org/nexusanalyzer/AudioPrefs.java",
-    "android/app/src/main/java/org/nexusanalyzer/IqCapture.java",
-    "android/app/src/main/java/org/nexusanalyzer/MainActivity.java",
-    "android/app/src/main/java/org/nexusanalyzer/RxSnapshot.java",
-    "android/app/src/main/java/org/nexusanalyzer/UsbRxPipeline.java",
-    "android/app/src/main/java/org/nexusanalyzer/UsbRxPump.java",
-    "docs/ARTIFACT-VERIFICATION.json",
-    "docs/BUILD-RECEIPT.json",
-    "docs/IPHONE-SIGNING-VERIFICATION.json",
-    "docs/PROVENANCE.json",
-    "docs/VALIDATION.md",
-    "images/android-spectrum-portret.png",
-    "images/android-tetra-landscape.png",
-    "images/ios-spectrum-portret.png",
-    "images/ios-tetra-landscape.png",
-    "images/overview.png",
-    "ios/App/Receiver.swift",
-    "ios/NexusAnalyzer.xcodeproj/project.pbxproj",
-    "ios/project.yml",
-    "native/analyzer.cpp",
-    "native/audio_route.h",
-    "native/slot_activity.h",
-    "package.json",
-    "scripts/build_iphone.py",
-    "scripts/test_all.py",
-    "scripts/test_usb_rx.py",
-    "tests/aach_test.cpp",
-    "tests/analyzer_test.cpp",
-    "tests/audio_route_test.cpp",
-    "tests/fixture_generator.cpp",
-    "tests/java/org/nexusanalyzer/UsbRxTest.java",
-    "tests/slot_activity_test.cpp",
-    "tests/spectrum_test.cjs",
-    "tests/ui_test.cjs",
-    "tools/build_ui.cjs",
-    "tools/preview_fixture.js",
-    "tools/replay_iq.cpp",
-    "ui/app.js",
-    "ui/cadre/android/about-landscape.png",
-    "ui/cadre/android/about-portret.png",
-    "ui/cadre/android/settings-landscape.png",
-    "ui/cadre/android/settings-portret.png",
-    "ui/cadre/android/spectrum-landscape.png",
-    "ui/cadre/android/spectrum-portret.png",
-    "ui/cadre/android/tetra-landscape.png",
-    "ui/cadre/android/tetra-portret.png",
-    "ui/cadre/android/tracer-landscape.png",
-    "ui/cadre/android/tracer-portret.png",
-    "ui/cadre/ios/about-landscape.png",
-    "ui/cadre/ios/about-portret.png",
-    "ui/cadre/ios/settings-landscape.png",
-    "ui/cadre/ios/settings-portret.png",
-    "ui/cadre/ios/spectrum-landscape.png",
-    "ui/cadre/ios/spectrum-portret.png",
-    "ui/cadre/ios/tetra-landscape.png",
-    "ui/cadre/ios/tetra-portret.png",
-    "ui/cadre/ios/tracer-landscape.png",
-    "ui/cadre/ios/tracer-portret.png",
-    "ui/cadre/overview.png",
-    "ui/i18n.js",
-    "ui/index.html",
-    "ui/src/app.js",
-    "ui/src/spectrum.js",
-    "ui/style.css",
-    "vendor/tetra/decoder/lower_mac/tetra_lower_mac.c",
-    "vendor/tetra/decoder/lower_mac/tetra_rm3014.c",
-    "vendor/tetra/decoder/lower_mac/tetra_rm3014.h",
-    "vendor/tetra/decoder/tetra_common.h",
-    "vendor/tetra/decoder/tetra_upper_mac.c"
   ]
 }

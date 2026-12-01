@@ -26,3 +26,22 @@ android/app/.cxx/
 ui/real/
 docs/evidence/RF-*.json
 docs/evidence/android-slot-geometry-*.json
+
+# Keep signing inputs, private recordings and local settings out of releases.
+*.p8
+*.p12
+*.pfx
+*.pem
+*.key
+*.cer
+*.mobileprovision
+*.provisionprofile
+*.keystore
+*.jks
+*.pass
+.env
+.env.*
+ui/demo/
+*.n2iq
+*.iq
+*.iq16

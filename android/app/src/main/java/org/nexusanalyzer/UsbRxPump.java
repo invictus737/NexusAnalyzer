@@ -9,7 +9,7 @@ import java.util.concurrent.TimeoutException;
 
 /** USB completion owner; bounded handoff keeps DSP/audio/JSON off the USB reader. */
 final class UsbRxPump {
- static final int CAPACITY=96;
+ static final int CAPACITY=512;
  private final UsbRxPipeline pipeline;
  private final Runnable priority;
  private final ArrayBlockingQueue<UsbRxPipeline.Chunk> chunks=new ArrayBlockingQueue<>(CAPACITY);
@@ -35,7 +35,7 @@ final class UsbRxPump {
     if(chunk==null)break;
     if(chunk.count==0){pipeline.release(chunk);continue;}
     receivedBytes+=chunk.count;
-    if(!chunks.offer(chunk)){pipeline.release(chunk);throw new IOException("RX processing queue full (192 KiB); session stopped without silently dropping IQ");}
+    if(!chunks.offer(chunk)){pipeline.release(chunk);throw new IOException("RX processing queue full ("+CAPACITY+" chunks, "+receivedBytes+" bytes received); IQ continuity lost");}
     highWater=Math.max(highWater,chunks.size());
    }
   }catch(Exception e){if(!canceled)failure=e instanceof IOException?(IOException)e:new IOException("USB RX completion owner failed",e);}

@@ -34,7 +34,7 @@ final class Receiver {
     func number(_ key:String,_ fallback:Double)->Double{(config[key] as? NSNumber)?.doubleValue ?? fallback}
     let frequency=number("frequency",435),gain=number("gain",36),ppm=number("ppm",0)
     let rate=Int(number("rate",250000)),fft=Int(number("fft",2048)),fps=Int(number("fps",10))
-    guard frequency.isFinite,(400.1...509.9).contains(frequency),gain.isFinite,(0...78).contains(gain),ppm.isFinite,abs(ppm)<=100,[250000,500000].contains(rate),[1024,2048,4096].contains(fft),[5,10,15].contains(fps) else{throw AnalyzerError(message:"Invalid RF settings")}
+    guard frequency.isFinite,(400.1...509.9).contains(frequency),gain.isFinite,(0...78).contains(gain),ppm.isFinite,abs(ppm)<=100,rate==250000,[1024,2048,4096].contains(fft),[5,10,15].contains(fps) else{throw AnalyzerError(message:"Invalid RF settings")}
     let channel=frequency*1e6,center=channel,lo=center*(1+ppm/1e6)
     let session=try USBNetworkSession(address:"192.168.7.1");link=session
     let ready=DispatchSemaphore(value:0)
@@ -46,7 +46,7 @@ final class Receiver {
     guard ready.wait(timeout:.now()+16) == .success else{throw AnalyzerError(message:"NexusSDR USB Ethernet is not responding")}
     try check(generation)
     let caps=try command(1,bytes:64)
-    guard caps.u32(0)==0x5043324e,caps[4]==1,caps[5]==0,caps[6]==64,caps[7]==0,caps.u32(12)==32000000,caps.u32(8)&16 != 0,caps.u32(16)&(rate==250000 ? 1:2) != 0,caps.u32(20)&1 != 0,caps.u32(28)==40 else{throw AnalyzerError(message:"Incompatible NexusSDR capabilities")}
+    guard caps.u32(0)==0x5043324e,caps[4]==1,caps[5]==0,caps[6]==64,caps[7]==0,caps.u32(12)==32000000,caps.u32(8)&16 != 0,caps.u32(16)&1 != 0,caps.u32(20)&1 != 0,caps.u32(28)==40 else{throw AnalyzerError(message:"Incompatible NexusSDR capabilities")}
     var cf=Data();for v:UInt32 in [0x4643324e,0x00200001,32000000,UInt32(rate),2,256,0,0]{var x=v.littleEndian;withUnsafeBytes(of:&x){cf.append(contentsOf:$0)}}
     _=try command(4)
     _=try command(2,payload:cf) // CONFIG claims the UDP owner before SPI writes.
